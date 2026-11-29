@@ -41,10 +41,10 @@
   const CTX = new Set(['affil', 'contract', 'rd', 'npc']);
   const CHIPS = [['patent', ['patent'], 'Patent records, VA on title', '']];
   const kcol = k => cssv('--k-' + k) || '#888';
-  const TIELABEL = {}, FLAGNAME = {};
+  const TIELABEL = {};
 
-  const S = { groups: new Set(['patent']), low: false, minw: 3, flagged: false, site: '', view: '2d', layout: 'geo', labels: true, sel: null, zoom: 'region' };
-  let D = null, SITE = {}, VAS = {}, ORG = {}, LINKS = [], ITEMS = {}, PEOPLE = {}, FLAGS = {}, VIS = [], GCOUNT = {}, CRADAS = [];
+  const S = { groups: new Set(['patent']), low: false, minw: 3, site: '', view: '2d', layout: 'geo', labels: true, sel: null, zoom: 'region' };
+  let D = null, SITE = {}, VAS = {}, ORG = {}, LINKS = [], ITEMS = {}, VIS = [], GCOUNT = {}, CRADAS = [];
   let stage, svgEl, globeEl, tipEl, side, toolbar, R2 = {}, G = null, stateFeat = null;
 
   async function load() {
@@ -53,14 +53,14 @@
     applyScope(window.SCOPE ? window.SCOPE.current.sites : null);
     Object.entries(D.orgs).forEach(([id, o]) => { ORG[id] = { id, name: o[0], kind: (o[1] === 'co' || o[1] === 'large') && /\b(universit|college|regents|trustees of|hospital|medical center|clinic\b|institute of technology)/i.test(o[0]) ? (/hospital|medical center|clinic/i.test(o[0]) && !/universit|college/i.test(o[0]) ? 'hosp' : 'univ') : o[1], city: o[2], state: o[3], country: o[4] || 'US', lat: o[5], lon: o[6], approx: !!o[7], site: o[8], npc: o[9] }; });
     LINKS = D.links.map(l => ({ src: l[0], dst: l[1], type: l[2], items: l[3] }));
-    ITEMS = D.items; PEOPLE = D.people; FLAGS = D.flags || {};
+    ITEMS = D.items;
     Object.values(ORG).filter(o => o.npc).forEach(o => LINKS.push({ src: o.site, dst: o.id, type: 'npc', items: [o.npc] }));
   }
   function applyScope(ids) {
     SITE = {}; VAS = {};
     D.vasites.forEach(s => { VAS[s[0]] = { id: s[0], name: s[1], city: s[2], state: s[3], lat: s[4], lon: s[5] }; });
     D.sites.forEach(s => {
-      if (!ids || ids.has(s[0])) SITE[s[0]] = { id: s[0], name: s[1], short: s[2], station: s[3], visn: s[4], city: s[5], state: s[6], lat: s[7], lon: s[8], research: !!s[9], people: s[10], current: s[11] };
+      if (!ids || ids.has(s[0])) SITE[s[0]] = { id: s[0], name: s[1], short: s[2], station: s[3], visn: s[4], city: s[5], state: s[6], lat: s[7], lon: s[8], research: !!s[9] };
       else VAS[s[0]] = { id: s[0], name: s[1], city: s[5], state: s[6], lat: s[7], lon: s[8] };
     });
     if (S.site && !SITE[S.site]) { S.site = ''; S.sel = null; }
@@ -70,7 +70,7 @@
     applyScope(ids);
     if (R2.proj) { placeSites(); Object.values(ORG).forEach(o => { delete o._p2; }); }
     const ss = toolbar && toolbar.querySelector('#rm-site');
-    if (ss) { ss.replaceChildren(el('option', { value: '' }, `All ${Object.keys(SITE).length} centers`)); Object.values(SITE).sort((a, b) => a.short.localeCompare(b.short)).forEach(x => ss.append(el('option', { value: x.id }, x.short))); ss.value = S.site; }
+    if (ss) { const SEL = Object.values(SITE).filter(x => x.research); ss.replaceChildren(el('option', { value: '' }, `All ${SEL.length} centers`)); SEL.sort((a, b) => a.short.localeCompare(b.short)).forEach(x => ss.append(el('option', { value: x.id }, x.short))); ss.value = S.site; }
     if (stage) { draw(); if (S.view === '2d' && S.zoom === 'region') zoomTo('region', 300); }
     try { pairsTable(); } catch (e) { }
   }
@@ -85,10 +85,8 @@
   }
   const facLL = id => SITE[id] ? [SITE[id].lat, SITE[id].lon] : VAS[id] ? [VAS[id].lat, VAS[id].lon] : null;
   const facName = id => SITE[id] ? SITE[id].short : VAS[id] ? VAS[id].name : id;
-  function flagOf(id) { const it = ITEMS[id]; if (!it) return null; if (FLAGS[id]) return FLAGS[id]; if (it.pid && FLAGS[it.pid]) return FLAGS[it.pid]; return null; }
   function itemPass(id) {
     const it = ITEMS[id]; if (!it) return false;
-    if (!S.flagged && flagOf(id)) return false;
     if ((it.t === 'T' || it.t === 'R') && it.cf === 'low' && !S.low) return false;
     return true;
   }
@@ -420,13 +418,12 @@
   }
   function sideNote(t) { const n = side.querySelector('.rm-note'); if (n) n.textContent = t; }
 
-  function flagLine(id) { const f = FLAGS[id]; return f ? `<div class="rm-flag">⚑ ${esc(FLAGNAME[f[0]] || f[0])}: ${esc(f[1])}</div>` : ''; }
   function renderItem(id) {
     const it = ITEMS[id]; if (!it) return '';
     const m = s => `<div class="rm-m">${s}</div>`;
     if (it.t === 'P') {
       const num = it.pat || it.pub || it.app; const links = [it.pat || it.pub ? lk(gp(it.pat || it.pub), 'Google Patents') : '', it.app ? lk(pc(it.app), 'Patent Center') : '', it.app ? lk(ac(it.app), 'Assignment Center') : ''].filter(Boolean).join(' · ');
-      return `<div class="rm-item"><div class="rm-ti">${esc(it.ti)}</div>${m(`${esc(num)}${/^H/.test(it.pat || '') ? ' (statutory invention registration)' : ''} · filed ${esc(it.f || '?')}${it.i ? (/^H/.test(it.pat || '') ? ', published ' : ', issued ') + esc(it.i) : ''} · ${links}`)}${(it.ev || []).map(e => m(`Assignment: ${esc(e[2])}, recorded ${esc(e[3])}, reel/frame ${esc(e[0])}; from ${esc(e[4])} to ${esc(e[5])}`)).join('')}${flagLine(id)}</div>`;
+      return `<div class="rm-item"><div class="rm-ti">${esc(it.ti)}</div>${m(`${esc(num)}${/^H/.test(it.pat || '') ? ' (statutory invention registration)' : ''} · filed ${esc(it.f || '?')}${it.i ? (/^H/.test(it.pat || '') ? ', published ' : ', issued ') + esc(it.i) : ''} · ${links}`)}${(it.ev || []).map(e => m(`Assignment: ${esc(e[2])}, recorded ${esc(e[3])}, reel/frame ${esc(e[0])}; from ${esc(e[4])} to ${esc(e[5])}`)).join('')}</div>`;
     }
     if (it.t === 'V') return `<div class="rm-item"><div class="rm-ti">${esc(it.ti)}</div>${m(`Serial ${esc(it.ser)} · filed ${esc(it.f)} · applicant ${esc(it.ap)} · assignees ${esc(it.a)} · ${lk(ac(it.ser), 'Assignment Center')}`)}</div>`;
     return '';
@@ -479,7 +476,7 @@
       h = `<div class="rm-head"><h3>${esc(CNAME[s.cc] || s.cc)}</h3>${close}</div><div class="rm-body"><h4>Lines to partners in this country</h4>${routeTable(mine)}</div>`;
     } else if (s.kind === 'link') {
       const d = s.d;
-      h = `<div class="rm-head"><h3>${esc(facName(d.src))} → ${esc(nameOf(d.b))}</h3>${close}</div><div class="rm-body"><p class="rm-m">${chip(d.type)} ${fmt(d.w)} ${d.type === 'affil' ? 'people' : 'record' + (d.w === 1 ? '' : 's')}. ${esc(TDESC[d.type] || '')}</p><div class="rm-records">${recordsBlock(d.items, 'Records')}</div></div>`;
+      h = `<div class="rm-head"><h3>${esc(facName(d.src))} → ${esc(nameOf(d.b))}</h3>${close}</div><div class="rm-body"><p class="rm-m">${chip(d.type)} ${fmt(d.w)} ${'record' + (d.w === 1 ? '' : 's')}. ${esc(TDESC[d.type] || '')}</p><div class="rm-records">${recordsBlock(d.items, 'Records')}</div></div>`;
     }
     side.innerHTML = h; bindSide();
   }
@@ -526,12 +523,11 @@
   async function start() {
     build();
     try { await load(); } catch (e) { host.append(el('p', { class: 'err' }, 'The map data could not be opened: ' + e.message)); return; }
-    const ss = host.querySelector('#rm-site'); ss.firstChild.textContent = `All ${Object.keys(SITE).length} centers`; Object.values(SITE).sort((a, b) => a.short.localeCompare(b.short)).forEach(x => ss.append(el('option', { value: x.id }, x.short)));
-    const fb = host.querySelector('#rm-flagbox span'); if (fb) fb.textContent = `Show flagged records`;
+    const ss = host.querySelector('#rm-site'), SEL = Object.values(SITE).filter(x => x.research); ss.firstChild.textContent = `All ${SEL.length} centers`; SEL.sort((a, b) => a.short.localeCompare(b.short)).forEach(x => ss.append(el('option', { value: x.id }, x.short)));
     init2D();
     draw();
     zoomTo('region', 0);
-    window.REGIONMAP = { S, get VIS() { return VIS; }, get VAS() { return VAS; }, draw, setView, setLayout, zoomTo, select, ITEMS, ORG, get SITE() { return SITE; }, FLAGS, compute, setScope, TGROUP, GKEY, TNAME, TDESC };
+    window.REGIONMAP = { S, get VIS() { return VIS; }, get VAS() { return VAS; }, draw, setView, setLayout, zoomTo, select, ITEMS, ORG, get SITE() { return SITE; }, compute, setScope, TGROUP, GKEY, TNAME, TDESC };
     pairsTable();
     const showBtn = document.getElementById('rm-show');
     if (showBtn) showBtn.onclick = () => { const open = host.classList.toggle('rm-collapsed'); showBtn.textContent = open ? 'Show the overview map' : 'Hide the overview map'; showBtn.setAttribute('aria-expanded', open ? 'false' : 'true'); if (!open) { draw(); if (S.layout !== 'ties' && S.view === '2d') zoomTo('region', 0); resize3D(); } };
@@ -573,10 +569,10 @@
     const RM = window.REGIONMAP; if (!RM || !RM.VIS) return null;
     const keep = RM.S.site; RM.S.site = ''; RM.compute(); const VIS = RM.VIS; RM.S.site = keep; RM.compute();
     const SITE = RM.SITE || {}, ORG = RM.ORG || {}; const nodes = {}, links = [];
-    for (const e of VIS) { if (!SITE[e.src]) continue; const a = 'f:' + e.src; nodes[a] = nodes[a] || { id: a, hub: !!SITE[e.src], vas: !SITE[e.src], name: (SITE[e.src] || {}).short || '', lat: (SITE[e.src] || {}).lat, lon: (SITE[e.src] || {}).lon, w: 0 }; nodes[a].w += e.w; if (e.b.kind === 'badge') continue;
-      const bk = e.b.key; nodes[bk] = nodes[bk] || { id: bk, hub: e.b.kind === 'fac' && !!SITE[e.b.id], vas: e.b.kind === 'fac' && !SITE[e.b.id], okind: e.b.kind === 'org' ? (e.b.org || {}).kind : '', name: e.b.kind === 'fac' ? ((SITE[e.b.id] || {}).short || '') : (e.b.org || {}).name, lat: e.b.kind === 'fac' ? (SITE[e.b.id] || {}).lat : undefined, lon: e.b.kind === 'fac' ? (SITE[e.b.id] || {}).lon : undefined, w: 0 }; nodes[bk].w += e.w;
+    for (const e of VIS) { if (!SITE[e.src] || (e.b.kind === 'fac' && !(SITE[e.b.id] || {}).research)) continue; const a = 'f:' + e.src; nodes[a] = nodes[a] || { id: a, hub: !!SITE[e.src], vas: !SITE[e.src], name: (SITE[e.src] || {}).short || '', lat: (SITE[e.src] || {}).lat, lon: (SITE[e.src] || {}).lon, w: 0 }; nodes[a].w += e.w; if (e.b.kind === 'badge') continue;
+      const bk = SH.same[e.b.key] || e.b.key; nodes[bk] = nodes[bk] || { id: bk, hub: e.b.kind === 'fac' && !!SITE[e.b.id], vas: e.b.kind === 'fac' && !SITE[e.b.id], okind: e.b.kind === 'org' ? (e.b.org || {}).kind : '', name: e.b.kind === 'fac' ? ((SITE[e.b.id] || {}).short || '') : (SH.oname[bk] || (e.b.org || {}).name), lat: e.b.kind === 'fac' ? (SITE[e.b.id] || {}).lat : undefined, lon: e.b.kind === 'fac' ? (SITE[e.b.id] || {}).lon : undefined, w: 0 }; nodes[bk].w += e.w;
       links.push({ a, b: bk, g: GKEY(TGROUP[e.type] || 'ctx'), w: e.w, t: e.type }); }
-    for (const sid of Object.keys(SITE)) { const a = 'f:' + sid; if (!nodes[a]) nodes[a] = { id: a, hub: true, vas: false, name: SITE[sid].short || '', lat: SITE[sid].lat, lon: SITE[sid].lon, w: 0 }; }
+    for (const sid of Object.keys(SITE)) { const a = 'f:' + sid; if (!nodes[a] && SITE[sid].research) nodes[a] = { id: a, hub: true, vas: false, name: SITE[sid].short || '', lat: SITE[sid].lat, lon: SITE[sid].lon, w: 0 }; }
     let N = Object.values(nodes); const CAP = Math.min(420, N.filter(n => n.hub).length + 260); if (N.length > CAP) { const keepN = new Set(N.filter(n => n.hub).map(n => n.id)); N.filter(n => !n.hub).sort((x, y) => y.w - x.w).slice(0, Math.max(0, CAP - keepN.size)).forEach(n => keepN.add(n.id)); N = N.filter(n => keepN.has(n.id)); }
     const ids = new Set(N.map(n => n.id)); return { nodes: N, links: links.filter(l => ids.has(l.a) && ids.has(l.b)) };
   }

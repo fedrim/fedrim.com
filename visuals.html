@@ -1072,29 +1072,7 @@ a.btn { color: var(--ink); }
   .tk-src { display: none; }
   .tk ~ main { --tk-h: 61px; }
 }
-@media print { .tk { display: none; } }
-
-.acct-wrap { max-width: 640px; }
-.acct-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; box-shadow: var(--shadow); margin: 8px 0 18px; }
-.acct-card h2 { margin: 0 0 8px; font-size: 20px; } .acct-card h3 { margin: 16px 0 6px; font-size: 16px; }
-.acct-label { display: block; font-weight: 600; margin: 12px 0 4px; }
-.acct-card input[type=email], .acct-card input[type=text] { width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg, var(--surface)); color: var(--ink); }
-.acct-prefs { border: 1px solid var(--line); border-radius: 10px; margin: 14px 0; padding: 8px 12px 10px; }
-.acct-prefs legend { padding: 0 4px; font-weight: 600; font-size: 14px; }
-.acct-check { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: start; margin: 6px 0; font-size: 14.5px; cursor: pointer; }
-.acct-check input { margin-top: 3px; }
-.acct-captcha { margin: 10px 0; }
-.acct-code { margin: 12px 0 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; } .acct-code .acct-label, .acct-code .acct-err { flex-basis: 100%; margin-bottom: 0; } .acct-code input { max-width: 220px; letter-spacing: .12em; }
-.acct-err { color: #b42318; font-weight: 600; margin: 10px 0 0; } .acct-err:empty { display: none; }
-:root[data-theme="dark"] .acct-err { color: #ff8b7e; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .acct-err { color: #ff8b7e; } }
-.acct-saved { font-weight: 400; color: var(--ink-2); margin-left: 6px; }
-.acct-note { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px; padding: 8px 12px; font-size: 14px; }
-.acct-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
-.acct-actions a.btn { text-decoration: none; }
-.acct-danger { color: #b42318; } :root[data-theme="dark"] .acct-danger { color: #ff8b7e; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .acct-danger { color: #ff8b7e; } }
-.acct-dialog { max-width: 440px; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
-.acct-dialog::backdrop { background: rgba(0, 0, 0, .45); }
-.acct-dialog h2 { margin: 0 0 8px; font-size: 19px; }
+@media print { .tk { display: none; } } @media (prefers-color-scheme: dark) { } @media (prefers-color-scheme: dark) { }
 #popfail{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;width:min(560px,calc(100vw - 24px));box-sizing:border-box;padding:10px 12px;border-radius:10px;background:#111827;color:#f9fafb;font:13.5px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}#popfail[hidden]{display:none}#popfail p{margin:0 0 6px}#popfail .pf-row{display:flex;gap:6px;align-items:center}#popfail input{flex:1;min-width:0;font:inherit;padding:5px 8px;border-radius:6px;border:1px solid #4b5563;background:#1f2937;color:#f9fafb}#popfail button{font:600 13px/1 Inter,system-ui,sans-serif;padding:7px 11px;border-radius:6px;border:1px solid #6b7280;background:#374151;color:#f9fafb;cursor:pointer}#popfail .pf-x{padding:7px 9px}
 </style>
 </head>

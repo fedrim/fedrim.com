@@ -511,7 +511,7 @@
         if (fit) et.text(fit).attr('x', x0 + w + 5); else et.remove();
       }
     }
-    if (today) { svg.append('line').attr('x1', x(today)).attr('x2', x(today)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', c.emph).attr('stroke-dasharray', '4 3'); if (!o.mini) svg.append('text').attr('x', x(today) - 4).attr('y', m.t - 4).attr('text-anchor', 'end').attr('font-size', 10.5).attr('fill', cssv('--accent') || c.emph).text("Dec 2026"); }   // site
+    if (today) { svg.append('line').attr('x1', x(today)).attr('x2', x(today)).attr('y1', m.t).attr('y2', H - m.b).attr('stroke', c.emph).attr('stroke-dasharray', '4 3'); if (!o.mini) svg.append('text').attr('x', x(today) - 4).attr('y', m.t - 4).attr('text-anchor', 'end').attr('font-size', 10.5).attr('fill', cssv('--accent') || c.emph).text("Nov 2026"); }   // site
     if (!o.mini) svg.selectAll('text.vz-gonew').raise();
   }
   function refbar(host, o, R, ref, refLabel) {
@@ -694,7 +694,7 @@
       el('input', { class: 'vz-q', type: 'search', placeholder: 'Search the charts', 'aria-label': 'Search the charts', oninput: e => qfilt(e.target.value) }), el('div', { class: 'vz-chips', role: 'group', 'aria-label': 'Show a group' }, el('button', { class: 'vz-chip on', 'data-g': '', onclick: e => filt(e, '') }, 'All'), el('button', { class: 'vz-chip', 'data-g': '*key', onclick: e => filt(e, '*key') }, 'Key charts'), groups.map(([g, n]) => el('button', { class: 'vz-chip', 'data-g': g, onclick: e => filt(e, g) }, n))),
       el('div', { class: 'vz-acts' }, el('button', { class: 'btn sm', id: 'vz-cmp', disabled: true, onclick: () => openStage(picked.slice()) }, 'Tick 2 to 4 charts to compare'), el('button', { class: 'btn sm ghost', id: 'vz-clr', style: 'display:none', onclick: () => { picked.length = 0; syncBar(); } }, 'Clear')));
     root.replaceChildren();
-    if (G) $('#vz-scope', host0).textContent = `${charts.length} charts.`;
+    if (G) $('#vz-scope', host0).textContent = `${charts.length} charts, drawn from public records.`;
     for (const [g, name] of groups) {
       const sec = el('section', { class: 'vz-sec', 'data-g': g }, el('h2', { class: 'vz-h' }, name));
       const grid = el('div', { class: 'vz-cards' });

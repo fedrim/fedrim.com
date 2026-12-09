@@ -1,0 +1,1481 @@
+<!doctype html>
+<html lang="en" data-has="va nasa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · FedRIM</title>
+<meta name="description" content="VA sites and their partners, from the patent records that name VA as an applicant or owner.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{var m=localStorage.getItem("fedrim-theme");if(m==="light"||m==="dark")document.documentElement.setAttribute("data-theme",m)}catch(e){}</script>
+<script>(function(){var R=document.documentElement,K=["va","nasa"],B=["va","nasa"],O=false,H=0,h=(R.getAttribute("data-has")||"").split(" "),o=R.getAttribute("data-own"),z=R.hasAttribute("data-swap"),s,q,b,n,c,t;function g(x){return x.split(".")[0]}function f(l,y){return l.filter(function(k){return y.indexOf(k)>-1})}function p(v){var t=String(v||"").trim().toLowerCase().split(/[\s,;+]+/),r=[];K.forEach(function(k){t.forEach(function(x){x=x.replace(/\.+$/,"");if(g(x)===k&&(x===k||/^[a-z]+\.[a-z0-9-]+$/.test(x))&&r.indexOf(x)<0)r.push(x)})});r=r.filter(function(x){return x===g(x)||r.indexOf(g(x))<0});if(O&&r.length)r=r.filter(function(x){return g(x)===g(r[0])});return r.length?r:null}function S(x,v){var c=x||[K[0]],a=f(K,c.map(g)),y=f(K,h),i=f(a,y),u=!!o||y.length>0&&!i.length,w=o?[o]:y.length?(i.length?(z?i.slice(0,1):i):y):a,e=u?w:a,L=o&&!v?(O||!x?w:p(x.concat(w.filter(function(k){return a.indexOf(k)<0})).join())):c;R.setAttribute("data-agency",e.join(" "));R.setAttribute("data-shown",w.join(" "));R.setAttribute("data-nav",f(K,L.map(g)).join(" "));var m=f(f(K,L.map(g)),B);R.setAttribute("data-band",m.join(" "));R.toggleAttribute("data-band-off",!m.length);return window.FEDRIM_CHOICE={agency:e[0],agencies:e,shown:w,tokens:c,parts:c.filter(function(k){return k.indexOf(".")>0}),links:L,own:u,set:!!x}}S.p=p;S.h=h;window.FEDRIM_SET=S;try{s=p(localStorage.getItem("fedrim-agencies"))}catch(x){}try{n=performance.getEntriesByType("navigation")[0];b=n&&n.type==="back_forward"}catch(x){}try{q=p(new URLSearchParams(location.search).get("agencies"))}catch(x){}c=S(b&&s||q||s||null);if(H&&q&&q.join()!==c.tokens.join())try{var u=new URLSearchParams(location.search);if(c.tokens.length===1&&c.tokens[0]===K[0])u.delete("agencies");else u.set("agencies",c.tokens.join());u=u.toString().replace(/%2C/gi,",");history.replaceState(history.state,"",location.pathname+(u?"?"+u:"")+location.hash)}catch(x){}t=R.getAttribute("data-t-"+c.shown.join("-"));if(t)document.title=t})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&family=Inter:wght@400..700&display=swap">
+<style>:root { --font: var(--text); --radius: 12px; --signal: var(--fill); --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #8c8a99; --seq-1: #184f95; --seq-2: #3987e5; --seq-3: #86b6ef; --ctx-soft: #d4d3dc; --cds-chart-grid: #e4e2da; --cds-chart-axis: #8a897f; --stage: #05070b; --stage-ink: #e8edf5; --stage-muted: #8da0b8; --stage-line: rgba(255,255,255,.1); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #9b99a8; --seq-1: #86b6ef; --seq-2: #3987e5; --seq-3: #1c5cab; --ctx-soft: #4b4f5a; --cds-chart-grid: #2e2e2b; --cds-chart-axis: #8f8e85; --surface-2: #232426; --s1: #2f6fc7; } }
+:root[data-theme="dark"] { --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #9b99a8; --seq-1: #86b6ef; --seq-2: #3987e5; --seq-3: #1c5cab; --ctx-soft: #4b4f5a; --cds-chart-grid: #2e2e2b; --cds-chart-axis: #8f8e85; --surface-2: #232426; --s1: #2f6fc7; }
+
+.kpi-hero { position: relative; overflow: hidden; background: radial-gradient(circle var(--hgr, 640px) at var(--hx, 72%) var(--hy, 45%), #0f1a2a 0%, var(--stage) 62%); color: var(--stage-ink); border-radius: 14px; margin: 0 0 18px; min-height: 560px; }
+.kpi-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 36%, #000 64%); mask-image: linear-gradient(90deg, transparent 0, transparent 36%, #000 64%); }
+.kpi-hero .ov { position: relative; padding: 40px 48px 34px; display: flex; flex-direction: column; justify-content: space-between; min-height: 560px; pointer-events: none; }
+.kpi-hero .ov a, .kpi-hero .ov button { pointer-events: auto; } .kpi-hero .eyebrow { font: 600 11.5px/1.4 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--stage-muted); }
+.kpi-hero h1 { font: 500 40px/1.14 var(--display); letter-spacing: -.01em; max-width: min(880px, 62%); margin: 14px 0 0; color: var(--stage-ink); text-shadow: 0 2px 18px rgba(5,7,11,.9); } .kpi-hero h1 em { font-style: italic; color: #ff8a4c; }
+.kpi-hero .sub { max-width: min(720px, 62%); color: #b7c2d2; font-size: 15px; margin-top: 12px; }
+.kpi-hero .hk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 22px; max-width: min(820px, 66%); margin-top: 26px; } .kpi-hero .hk .v { font: 600 40px/1 var(--font); font-variant-numeric: tabular-nums; color: var(--stage-ink); text-shadow: 0 2px 14px rgba(5,7,11,.9); } .kpi-hero .hk .l { font-size: 12.5px; color: #b7c2d2; margin-top: 7px; line-height: 1.35; max-width: 250px; } .kpi-hero .hk .l .sub { color: var(--stage-muted); }
+.kpi-hero .firsts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 22px; } .kpi-hero .fc { min-width: 0; background: rgba(13,17,24,.72); backdrop-filter: blur(6px); border: 1px solid var(--stage-line); border-radius: 10px; padding: 11px 13px; color: var(--stage-ink); text-decoration: none; pointer-events: auto; }
+.kpi-hero .fc b { display: block; font: 600 13.5px var(--font); } .kpi-hero .fc span { display: block; font-size: 12px; color: #b7c2d2; margin-top: 3px; font-variant-numeric: tabular-nums; } .kpi-hero .fc i { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-style: normal; font-size: 11.5px; line-height: 1.3; color: var(--stage-muted); margin-top: 3px; overflow: hidden; }
+.kpi-hero .cue { font: 600 11px/1.4 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--stage-muted); margin-top: 18px; }
+.has-hero #ov-title, .has-hero #ov-lede, .has-hero #ov-kpis { display: none; }
+@media (max-width: 900px) { .kpi-hero .hk { grid-template-columns: repeat(2, 1fr); max-width: none; } .kpi-hero .firsts { grid-template-columns: repeat(2, 1fr); } .kpi-hero h1 { font-size: 30px; max-width: none; } .kpi-hero .sub { max-width: none; } .kpi-hero .ov { padding: 26px 20px; } .kpi-hero canvas { -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent 40%, #000 80%); mask-image: linear-gradient(180deg, transparent 0, transparent 40%, #000 80%); } }
+#ov-hero-tip { position: absolute; z-index: 3; max-width: 320px; padding: 8px 10px; border-radius: 8px; background: rgba(10, 16, 28, .95); color: #eef2f8; border: 1px solid rgba(255, 255, 255, .2); font: 12.5px/1.4 var(--font); pointer-events: none; box-shadow: 0 6px 20px rgba(0, 0, 0, .4); } #ov-hero-tip b { display: block; font-size: 13px; margin-bottom: 2px; } #ov-hero-tip .m { color: #b9c3d3; margin-top: 2px; } #ov-hero-tip[hidden] { display: none; }
+@media print { #ov-hero-tip { display: none; } }
+@media print { .kpi-hero { background: none; color: var(--ink); border: 1px solid var(--line); min-height: 0; } .kpi-hero canvas { display: none; } .kpi-hero h1, .kpi-hero .hk .v { color: var(--ink); } .kpi-hero .fc { background: none; color: var(--ink); } .has-hero #ov-kpis { display: none; } .tscroll { overflow: visible; } }
+
+@media (max-width: 640px) { #view-overview { overflow-x: hidden; } .kpi-hero .ov { display: block; } .kpi-hero .hk { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); } #view-overview table { display: block; overflow-x: auto; } }
+
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .lg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--ink-2); margin: 4px 0 8px; }
+.chart .lg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.chart text { fill: var(--ink-2); font-size: 12px; }
+.chart text.v { fill: var(--ink); font-variant-numeric: tabular-nums; }
+.chart text.hl { fill: var(--ink); font-weight: 650; }
+.chart .hit { fill: transparent; }
+.chart .gridl { stroke: var(--cds-chart-grid); }
+.tip { position: fixed; z-index: 60; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12.5px; padding: 6px 9px; border-radius: 6px;
+  max-width: 320px; box-shadow: var(--shadow); display: none; line-height: 1.4; }
+
+
+
+.hb { display: grid; gap: 6px; }
+.hb-row { display: grid; grid-template-columns: minmax(110px, 230px) 1fr 76px; gap: 10px; align-items: center; font-size: 13px; }
+.hb.compact .hb-row { grid-template-columns: minmax(170px, 300px) 1fr 56px; }
+.hb.compact .hb-l { white-space: normal; line-height: 1.3; }
+.hb-l { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hb-row.hl .hb-l { color: var(--ink); font-weight: 650; }
+.hb-t { height: 16px; display: flex; gap: 2px; align-items: stretch; }
+.hb-t span { display: block; border-radius: 0 4px 4px 0; min-width: 2px; }
+.hb-t.stack span { border-radius: 0; }
+.hb-t.stack span + span { box-shadow: inset 1px 0 0 var(--surface); }
+.hb-t.stack span:last-child { border-radius: 0 4px 4px 0; }
+.hb-v { font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); font-size: 12.5px; }
+.hb-row:hover .hb-t span { filter: brightness(1.08); }
+.hb-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+details.twin { margin: 6px 0 2px; } details.twin > summary { cursor: pointer; font-size: 12px; color: var(--accent); padding: 4px 0; }
+table.twin { font-size: 12px; margin: 4px 0 6px; border-collapse: collapse; } table.twin th, table.twin td { padding: 3px 8px; border-bottom: 1px solid var(--line); text-align: left; } table.twin td.num, table.twin th:not(:first-child) { text-align: right; }
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 6px 0 18px; }
+.how a.card { text-decoration: none; color: inherit; display: block; transition: border-color .15s; }
+.how a.card:hover { border-color: var(--accent); }
+.how .k { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--accent); font-weight: 650; }
+@media (max-width: 900px) { .how { grid-template-columns: 1fr; } .hb-row { grid-template-columns: minmax(90px, 36%) 1fr 64px; } }
+
+.chart .hint { margin-top: 8px; }
+
+.dt td.nw { white-space: nowrap; }
+@media (max-width: 900px) {
+  .report table { font-size: 12.5px; }
+  .report th, .report td { min-width: 110px; }
+  .report td.num, .report th.num { min-width: 70px; }
+  .tracker { position: static; }
+}
+
+
+.n38-story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px); gap: 18px; align-items: start; } .n38-cap { border-left: 3px solid var(--signal, #d4541f); padding: 2px 0 2px 14px; min-height: 130px; } .n38-cap .n { font: 500 32px/1.05 var(--display, Georgia, serif); font-variant-numeric: tabular-nums; } .n38-cap .l { color: var(--ink-2); margin-top: 6px; font-size: 14px; } .n38-cap .sn { font-size: 11.5px; color: var(--ink-2); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+.n38-dots { display: flex; gap: 6px; margin: 12px 0 10px; } .n38-dots span { width: 22px; height: 4px; border-radius: 2px; background: var(--line-strong, var(--line)); } .n38-dots span.on { background: var(--signal, #d4541f); }
+.n38 svg { display: block; width: 100%; height: auto; overflow: visible; } .n38 svg text { font-size: 11px; fill: var(--ink-2); } #ov-flow-c svg text, #ov-rate-c svg text { font-size: var(--fs38, 13px); } .n38 svg .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.n38-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-2); margin: 4px 0 6px; } .n38-leg i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; } .n38-leg i.ln { height: 0; width: 20px; border-top: 2px dashed var(--ink-2); border-radius: 0; vertical-align: 4px; }
+#n38-tip { position: fixed; z-index: 60; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong, var(--line)); border-radius: 8px; box-shadow: 0 6px 22px rgba(0,0,0,.18); padding: 8px 10px; font-size: 12.5px; line-height: 1.4; max-width: 300px; } #n38-tip b { display: block; }
+abbr[title] { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
+.n38-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 6px; overflow: auto; } .n38-tiles.mini { grid-template-columns: repeat(4, 1fr); overflow: hidden; } .n38-tile { border: 1px solid var(--line); border-radius: 8px; padding: 5px 7px 3px; background: var(--surface); } .n38-tile .nm { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .n38-tile .ct { font-size: 11px; color: var(--ink-2); }
+.n38-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 8px; font-size: 13px; } .n38-bar input[type=range] { flex: 1 1 160px; max-width: 320px; } .n38-year { font: 500 26px/1 var(--display, Georgia, serif); font-variant-numeric: tabular-nums; min-width: 62px; }
+.n38-pfh { margin: 2px 0 10px; font-size: 16px; } .n38-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-bottom: 12px; } .n38-stat { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; } .n38-stat .v { font-size: 21px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.15; } .n38-stat .l { font-size: 12px; color: var(--ink-2); line-height: 1.3; } .n38-stat .r { font-size: 11.5px; color: var(--ink-2); margin-top: 3px; }
+.n38-pfg { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; } .n38-pfg h4 { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 6px; font-weight: 600; }
+.n38-plist { list-style: none; margin: 0 0 12px; padding: 0; } .n38-plist li { display: grid; grid-template-columns: minmax(0, 1fr) 80px 44px; gap: 8px; align-items: center; font-size: 13px; padding: 2px 0; } .n38-plist .b { display: block; height: 8px; border-radius: 0 4px 4px 0; background: var(--s1); } .n38-plist .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); } .n38-ask { margin: 0; padding-left: 18px; font-size: 13px; }
+@media (max-width: 860px) { .n38-pfg { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .n38-story { grid-template-columns: minmax(0, 1fr); } .n38-cap { min-height: 0; } }
+@media print { .n38-ctl { display: none !important; } }
+
+
+:root {
+  --rm-space: #e8edf4; --rm-ocean: #bcd3ea; --rm-land: #fbfcfd; --rm-gline: #9aa7b5; --rm-atmo: #8fb8f0; --rm-sel: #d97706; --rm-va: #1f4e8c;
+  --rm-state: #eef1f4; --rm-stateline: #c9d0d8; --rm-region: #e4ecf6;
+  --k-univ: #6d28d9; --k-hosp: #0f766e; --k-co: #c2410c; --k-large: #9a3412; --k-fed: #475569; --k-npc: #1f4e8c; --k-found: #6d28d9; --k-npo: #0f766e;
+  --g-patent: #2a78d6; --g-emph: #eb6834; --g-tie: #1a9c74; --g-ctx: #8c8a99; --g-crada: #7c3aed;
+  --t-affil: #6d28d9; --t-joint: #1d4ed8; --t-affil_to_va: #0e7490; --t-late_add: #0369a1; --t-release: #b91c1c; --t-gov_license: #64748b; --t-later_va: #0f766e; --t-va_owned: #1e3a8a;
+  --t-cross_site: #7c3aed; --t-company: #be123c;
+ --t-va_licensee: #15803d;
+
+  --t-contract_staff: #9a3412; --t-contract_tt: #9a3412; --t-contract_ord: #1e3a8a; --t-contract_rd: #0f172a; --t-contract_sub: #525252; --t-npc: #1f4e8c; --t-crada: #0f766e;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    --rm-space: #04070c; --rm-ocean: #0d2136; --rm-land: #223040; --rm-gline: #465a70; --rm-atmo: #3b7bd8; --rm-sel: #fbbf24; --rm-va: #7fb0ff;
+    --rm-state: #1c252f; --rm-stateline: #33404e; --rm-region: #23303f;
+    --k-univ: #a78bfa; --k-hosp: #5eead4; --k-co: #fdba74; --k-large: #fb923c; --k-fed: #94a3b8; --k-npc: #7fb0ff; --k-found: #a78bfa; --k-npo: #5eead4;
+    --g-patent: #60a5fa; --g-emph: #fb923c; --g-tie: #34d399; --g-ctx: #9ca3af; --g-crada: #a78bfa;
+    --t-affil: #a78bfa; --t-joint: #60a5fa; --t-affil_to_va: #22d3ee; --t-late_add: #38bdf8; --t-release: #f87171; --t-gov_license: #a8b3c2; --t-later_va: #2dd4bf; --t-va_owned: #93c5fd;
+    --t-cross_site: #c4b5fd; --t-company: #fb7185;
+ --t-va_licensee: #4ade80;
+
+    --t-contract_staff: #fdba74; --t-contract_tt: #fdba74; --t-contract_ord: #93c5fd; --t-contract_rd: #f1f5f9; --t-contract_sub: #a3a3a3; --t-npc: #7fb0ff; --t-crada: #2dd4bf;
+  }
+}
+:root[data-theme="dark"] {
+  --rm-space: #04070c; --rm-ocean: #0d2136; --rm-land: #223040; --rm-gline: #465a70; --rm-atmo: #3b7bd8; --rm-sel: #fbbf24; --rm-va: #7fb0ff;
+  --rm-state: #1c252f; --rm-stateline: #33404e; --rm-region: #23303f;
+  --k-univ: #a78bfa; --k-hosp: #5eead4; --k-co: #fdba74; --k-large: #fb923c; --k-fed: #94a3b8; --k-npc: #7fb0ff; --k-found: #a78bfa; --k-npo: #5eead4;
+  --t-affil: #a78bfa; --t-joint: #60a5fa; --t-affil_to_va: #22d3ee; --t-late_add: #38bdf8; --t-release: #f87171; --t-gov_license: #a8b3c2; --t-later_va: #2dd4bf; --t-va_owned: #93c5fd;
+  --t-cross_site: #c4b5fd; --t-company: #fb7185;
+ --t-va_licensee: #4ade80;
+
+  --t-contract_staff: #fdba74; --t-contract_tt: #fdba74; --t-contract_ord: #93c5fd; --t-contract_rd: #f1f5f9; --t-contract_sub: #a3a3a3; --t-npc: #7fb0ff; --t-crada: #2dd4bf;
+}
+.rm { position: relative; }
+.rm.full { background: var(--bg); padding: 14px 18px; overflow: auto; }
+.rm-toolbar, .rm-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 8px; }
+.rm-toolbar select { font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--ink); max-width: 100%; }
+.rm-seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
+.rm-seg button { font: inherit; font-size: 13px; padding: 5px 11px; border: 0; background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.rm-seg button + button { border-left: 1px solid var(--line); }
+.rm-seg button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.rm-check { font-size: 13px; color: var(--ink-2); display: inline-flex; gap: 5px; align-items: center; }
+.rm-sp { flex: 1; }
+.rm-btn { font: inherit; font-size: 13px; padding: 5px 11px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.rm-btn.sm { font-size: 12px; padding: 3px 8px; }
+.rm-btn:hover { border-color: var(--accent); color: var(--accent); }
+.rm-gchip { font: inherit; font-size: 12.5px; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.rm-gchip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.rm-gchip .n { font-weight: 500; opacity: .75; font-variant-numeric: tabular-nums; }
+.rm-main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 12px; align-items: start; }
+#rm.rm-collapsed { display: none; } .rm-actions { margin: 8px 0 4px; display: flex; gap: 8px; flex-wrap: wrap; } .rm-actions .btn { font: inherit; font-size: 13px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; text-decoration: none; }
+#rm-pairs table { width: 100%; font-size: 13px; } #rm-pairs tr.click { cursor: pointer; } #rm-pairs tr.click:hover td { background: var(--surface-2, rgba(127,127,127,.08)); } #rm-pairs .k { color: var(--ink-3); font-size: 12px; }
+.rm-stage { position: relative; background: var(--rm-space); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; width: 100%; height: clamp(360px, 44vw, 80vh); }
+.rm.tall .rm-stage, .rm.full .rm-stage { height: calc(100vh - 230px); }
+.rm.full .rm-main { grid-template-columns: minmax(0, 1fr) 380px; }
+.rm-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.rm-globe { position: absolute; inset: 0; display: none; }
+.rm-stage.three .rm-svg { display: none; }
+.rm-stage.three .rm-globe { display: block; }
+.rm-stage.ties { background: var(--surface); }
+.rm-stage.ties .rm-lbl.org { font-weight: 500; }
+.rm-ring { fill: none; stroke: var(--line-strong); stroke-dasharray: 4 4; opacity: .6; }
+.rm-viewseg button, .rm-layseg button { font-size: 12.5px; padding: 5px 9px; }
+.rm-seg button:disabled { opacity: .45; cursor: not-allowed; }
+.rm-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 9px; font-size: 12.5px; max-width: 300px; box-shadow: var(--shadow); display: none; line-height: 1.4; }
+.rm-gtip { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 9px; font-size: 12.5px; max-width: 300px; line-height: 1.4; }
+.rm-side { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: auto; height: clamp(360px, 44vw, 80vh); font-size: 13px; }
+.rm.tall .rm-side, .rm.full .rm-side { height: calc(100vh - 230px); }
+.rm-head { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 2; }
+.rm-head h3 { margin: 0; font-size: 15px; flex: 1; line-height: 1.3; }
+.rm-body { padding: 10px 12px; }
+.rm-body h4 { margin: 12px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .4px; color: var(--ink-3); }
+.rm-m { color: var(--ink-2); font-size: 12.5px; margin: 3px 0; line-height: 1.45; word-break: break-word; }
+.rm-item { padding: 8px 0; border-top: 1px solid var(--line); }
+.rm-item:first-of-type { border-top: 0; }
+.rm-ti { font-weight: 600; color: var(--ink); line-height: 1.3; }
+.rm-chip { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 12px; background: color-mix(in srgb, var(--c) 16%, var(--surface)); color: var(--ink); border-left: 4px solid var(--c); }
+.rm-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.rm-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.rm-tbl td { padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rm-tbl td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rm-tbl tr.click { cursor: pointer; }
+.rm-tbl tr.click:hover td { background: var(--surface-2); }
+.rm-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 10px 0 2px; font-size: 11.5px; color: var(--ink-2); }
+.rm-lg::before { content: ''; display: inline-block; width: 14px; height: 3px; border-radius: 2px; background: var(--c); margin-right: 5px; vertical-align: middle; }
+
+.rm-state { fill: var(--rm-state); stroke: var(--rm-stateline); stroke-width: .6; }
+.rm-state.region { fill: var(--rm-region); }
+.rm-inset { fill: none; stroke: var(--rm-stateline); stroke-dasharray: 2 2; }
+.rm-ringtitle { fill: var(--ink-3); font-size: 10px; letter-spacing: .4px; text-transform: uppercase; }
+.rm-link { fill: none; stroke-linecap: round; opacity: .55; cursor: pointer; }
+.rm-link.ctx { opacity: .28; }
+.rm-link:hover { opacity: 1; }
+.rm-opts { position: relative; }
+.rm-opts > summary { list-style: none; cursor: pointer; font-size: 13px; padding: 5px 11px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface); color: var(--ink-2); }
+.rm-opts > summary::-webkit-details-marker { display: none; }
+.rm-opts[open] > summary { background: var(--accent-soft); color: var(--accent); }
+.rm-opts > div { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; min-width: 300px; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.14); }
+.rm-gchip { display: inline-flex; align-items: center; gap: 6px; }
+.rm-gchip i { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--c); border-radius: 2px; }
+.rm-gchip i.thin { border-top-width: 1.5px; }
+.rm-gchip i.dash { border-top-style: dashed; }
+.rm-gchip i.dot { border-top-style: dotted; border-top-width: 3px; }
+.rm-tbl tr.grp td { font-weight: 600; padding-top: 8px; }
+.rm-tbl tr.sub td:first-child { padding-left: 22px; color: var(--ink-2); }
+.dim .rm-link { opacity: .07; }
+.dim .rm-link.hl { opacity: .95; }
+.rm-org { cursor: pointer; stroke: var(--surface); stroke-width: .6; }
+.rm-org.npc { fill-opacity: .25; stroke: var(--k-npc); stroke-width: 1.2; stroke-dasharray: 2 1.5; }
+.rm-fac { cursor: pointer; }
+.rm-fac.site { fill: var(--rm-va); stroke: var(--surface); stroke-width: 1.2; }
+.rm-fac.site.zero { fill-opacity: .45; }
+.rm-fac.site.sel { fill: var(--rm-sel); }
+.rm-fac.site.foc { stroke: var(--rm-sel); stroke-width: 2; }
+.rm-fac.other { fill: var(--ink-3); fill-opacity: .35; }
+.rm-fac.other.linked { fill-opacity: .8; cursor: pointer; }
+.rm-port { fill: var(--k-fed); fill-opacity: .8; stroke: var(--surface); }
+.rm-portlbl { fill: var(--ink-2); font-size: 11px; }
+.rm-lbl { fill: var(--ink); font-size: 10.5px; pointer-events: none; paint-order: stroke; stroke: var(--rm-space); stroke-width: 2.5px; stroke-linejoin: round; }
+.rm-lbl.org { fill: var(--ink-2); }
+@media (max-width: 900px) {
+  .rm-main { grid-template-columns: 1fr; }
+  .rm-stage { height: min(70vw, 62vh); }
+  .rm-side { height: auto; max-height: 50vh; }
+  .rm.full .rm-main { grid-template-columns: 1fr; }
+}
+
+
+
+.vz-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 4px 0 6px; position: sticky; top: var(--stack-h, 105px); z-index: 5; background: var(--bg); padding: 8px 0; }
+.vz-chips { display: flex; flex-wrap: wrap; gap: 6px; } .vz-acts { display: flex; gap: 8px; align-items: center; }
+.vz-chip { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+.vz-chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.vz-h { font: 500 19px/1.3 var(--display); color: var(--ink); margin: 20px 0 10px; }
+.vz-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.vz-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; cursor: zoom-in; box-shadow: var(--shadow); transition: border-color .15s, transform .15s; display: flex; flex-direction: column; }
+.vz-card:hover, .vz-card:focus-visible { border-color: var(--accent); transform: translateY(-1px); } .vz-card.picked { outline: 2px solid var(--accent); outline-offset: -1px; }
+.vz-thumb { aspect-ratio: 16 / 10; overflow: hidden; padding: 8px 8px 2px; pointer-events: none; background: var(--surface); position: relative; }
+.vz-thumb > svg { width: 100%; height: 100%; } .vz-thumb .vz-repwrap { width: 860px; transform-origin: 0 0; } .vz-thumb figcaption, .vz-thumb .lg { display: none; }
+.vz-cap { padding: 8px 12px 10px; border-top: 1px solid var(--line); flex: 1; }
+.vz-t { font-weight: 600; font-size: 13.5px; line-height: 1.3; color: var(--ink); }
+.vz-n { font-size: 12px; line-height: 1.4; color: var(--ink-3); margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.vz-pick { display: inline-flex; gap: 5px; align-items: center; font-size: 12px; margin-top: 8px; border: 1px solid var(--line-strong); border-radius: 999px; padding: 2px 10px 2px 7px; color: var(--ink-2); cursor: pointer; background: var(--surface); }
+.vz-card.picked .vz-pick { border-color: var(--accent); color: var(--ink); } .vz-part + .vz-part { margin-top: 2px; }
+.vz-repfig { margin: 0; } .vz-pbox .vz-repfig { max-width: 1100px; }
+.vz-stage { position: fixed; inset: 0; z-index: 1000; background: var(--bg); display: none; flex-direction: column; } .vz-stage.on { display: flex; } body.vz-locked { overflow: hidden; }
+.vz-shead { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface); } .vz-shead .sp { flex: 1; }
+.vz-panels { flex: 1; display: grid; gap: 12px; padding: 12px; min-height: 0; }
+.vz-panels.n1 { grid-template-columns: 1fr; } .vz-panels.n2 { grid-template-columns: 1fr 1fr; } .vz-panels.n3 { grid-template-columns: 1fr 1fr 1fr; } .vz-panels.n4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.vz-panel { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.vz-panels.n1 .vz-panel { padding: 14px 20px; } .vz-panel .vz-t { font-size: 15px; } .vz-panel .vz-n { -webkit-line-clamp: 3; font-size: 12.5px; }
+.vz-ctr { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--ink-2); margin: 6px 0 2px; } .vz-ctr:empty { display: none; } .vz-ctr select { font: inherit; padding: 2px 4px; }
+.vz-pbox { flex: 1; min-height: 0; overflow: auto; margin-top: 6px; }
+.vz-tip { position: fixed; z-index: 1100; pointer-events: none; display: none; max-width: 340px; background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; line-height: 1.45; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+@media (max-width: 900px) { .vz-panels.n2, .vz-panels.n3, .vz-panels.n4 { grid-template-columns: 1fr; grid-template-rows: none; overflow: auto; } .vz-panel { min-height: 72vh; } .vz-bar { position: static; } }
+@media print { #view-visuals, .vz-stage { display: none !important; } }
+
+
+.vz-q{flex:1 1 220px;min-width:160px;max-width:340px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.vz-src{font-size:11.5px;color:var(--ink-3);margin-top:4px;line-height:1.35}.vz-links{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:6px;font-size:12.5px}
+.vz-tbl{overflow:auto;font-size:12.5px}.vz-tbl table{border-collapse:collapse;width:100%}.vz-tbl th,.vz-tbl td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}.vz-tbl th{position:sticky;top:0;background:var(--surface);font-weight:600}
+.vz-tbl.mini{font-size:10.5px;max-height:240px;overflow:hidden;pointer-events:none}
+.mm-more{margin-top:28px}.mm-more-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:14px}
+.vz-mbox{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface);min-width:0}.vz-mbox > h4{margin:0 0 4px;font-size:14.5px;line-height:1.3}.vz-mbox>p{margin:0 0 8px;font-size:12.5px;color:var(--ink-2);line-height:1.4}.vz-mchart{min-height:300px}
+
+table.sortable > thead > tr:last-child > th:not(:empty) { cursor: pointer; user-select: none; }
+table.sortable > thead > tr:last-child > th:not(:empty)::after { content: " \2195"; color: var(--ink-3); font-size: 11px; }
+table.sortable > thead > tr:last-child > th.asc::after { content: " \2191"; color: var(--accent); }
+table.sortable > thead > tr:last-child > th.desc::after { content: " \2193"; color: var(--accent); }
+
+:root[data-theme="dark"] { --g-patent: #60a5fa; --g-emph: #fb923c; --g-tie: #34d399; --g-ctx: #9ca3af; --g-crada: #a78bfa; }
+
+
+
+.kpi-hero { background-color: var(--stage); margin: 22px 0 22px; }
+.kpi-hero .eyebrow { display: block; margin: 0; }   
+.kpi-hero .eyebrow::before { content: none; }
+.kpi-hero h1 { font-weight: 600; }
+
+.kpi-hero .sub, .kpi-hero .hk .l { text-shadow: 0 1px 2px rgba(5, 7, 11, .95), 0 0 8px rgba(5, 7, 11, .9), 0 2px 18px rgba(5, 7, 11, .9); }
+
+@media (min-width: 901px) { .kpi-hero .sub { max-width: min(640px, 54%); } .kpi-hero .hk { max-width: min(760px, 60%); } }
+.kpi-hero .fc:hover { border-color: rgba(255, 255, 255, .32); }
+.kpi-hero .fc:focus-visible { outline-color: #ff8a4c; }
+
+
+.vcard .num, .vz-mbox .num, .vz-panel .num, .vz-card .num, #rm .num, table.twin .num { font-weight: inherit; color: inherit; }
+
+
+.vrow { display: grid; gap: 18px; margin: 22px 0 0; }
+.vcard { padding: 20px 22px 18px; min-width: 0; }
+.vcard > h2, .vcard h2 { font: 750 24px/1.2 var(--display); letter-spacing: -.012em; margin: 0 0 6px; }
+.vnote { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); margin: 0 0 12px; max-width: 92ch; }
+.vnote a { color: var(--accent); }
+#rm-pairs { overflow-x: auto; }
+#rm-pairs table { border-collapse: collapse; }
+#rm-pairs th, #rm-pairs td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--card-line); vertical-align: top; }
+#rm-pairs th { font: 650 11px/1.2 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+#rm-pairs th.num, #rm-pairs td.num { text-align: right; }
+#rm-pairs .k { color: var(--ink-2); }
+
+.con-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 6px 0 16px; }
+.con-kpi { border: 1px solid var(--card-line); border-radius: 12px; padding: 12px 14px; }
+.con-kpi .v { font: 750 26px/1.1 var(--display); letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.con-kpi .l { font-size: 13px; line-height: 1.4; color: var(--ink-2); margin-top: 4px; }
+.con-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 10px; }
+.con-row .hint { font-size: 13px; color: var(--ink-3); }
+.con-seg { display: inline-flex; border: 1px solid var(--rule, var(--card-line)); border-radius: 999px; overflow: hidden; }
+.con-seg button { border: 0; background: var(--card); color: var(--ink-2); padding: 6px 12px; cursor: pointer; font: 600 12.5px/1 var(--text); }
+.con-seg button + button { border-left: 1px solid var(--rule, var(--card-line)); }
+.con-seg button.on { background: var(--accent-soft); color: var(--ink); }
+#ov-con-table { overflow-x: auto; }
+#ov-con-table table { border-collapse: collapse; width: 100%; margin: 6px 0 14px; }
+#ov-con-table th, #ov-con-table td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--card-line); vertical-align: top; font-size: 14px; }
+#ov-con-table th { font: 650 11px/1.2 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+#ov-con-table th.num, #ov-con-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+#ov-con-table a { color: var(--accent); }
+.con-src { font-size: 13px; line-height: 1.5; color: var(--ink-3); margin: 10px 0 0; max-width: 100ch; }
+.con-more > summary { cursor: pointer; font: 600 14px/1.4 var(--text); color: var(--ink); margin: 12px 0 4px; }
+
+.rm-rowbtn { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; }
+.rm-rowbtn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rm-rowbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.rm-actions .btn { font: 600 12.5px/1 var(--text); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--card-line); background: var(--card); color: var(--ink); box-shadow: inset 0 1px 0 var(--card-hi); }
+.rm-actions .btn:hover { border-color: var(--ink-3); }
+#ov-pat .hb-l { color: var(--ink-2); }
+.chart .lg i { border-radius: 2px; }
+
+
+.vz-card, .vz-mbox, .vz-panel { background: var(--card); border: 1px solid var(--card-line); border-radius: 16px; box-shadow: inset 0 1px 0 var(--card-hi), var(--card-shadow); }
+.vz-card:hover, .vz-card:focus-visible { border-color: var(--ink-3); }
+.vz-thumb { background: var(--card); }
+.vz-cap { border-top-color: var(--card-line); }
+.vz-t { font: 700 14.5px/1.3 var(--display); letter-spacing: -.005em; }
+.vz-n, .vz-src { color: var(--ink-2); }
+.vz-where { display: inline-block; margin-top: 7px; font-size: 12.5px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.vz-where:hover { text-decoration: underline; text-underline-offset: 3px; }
+.vz-h { font: 750 22px/1.2 var(--display); letter-spacing: -.012em; margin: 26px 0 12px; }
+.vz-chip { border-color: var(--card-line); background: var(--card); color: var(--ink); }
+.vz-chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.vz-q { border-color: var(--card-line); background: var(--card); }
+.vz-pick { border-color: var(--card-line); background: var(--card); color: var(--ink-2); }
+.vz-page { padding-bottom: 64px; }
+.vz-page h1.page { margin-top: 30px; }
+.vz-inline { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 540px), 1fr)); gap: 16px; margin: 6px 0 26px; }
+.vz-inline .vz-mbox { padding: 16px 18px 14px; }
+.vz-mbox > h4 { font: 700 17px/1.3 var(--display); letter-spacing: -.01em; margin: 0 0 4px; }   
+.vz-mbox > p { font-size: 13.5px; color: var(--ink-2); margin: 0 0 10px; }
+.vz-mbox[data-id="map-lapse38"], .vz-mbox[data-id="ov-prof38"], .vz-mbox[data-id="ov-tiles38"], .vz-mbox[data-id="pl-heat"], .vz-mbox[data-id="vl-v04"] { grid-column: 1 / -1; }
+
+.vz-mchart.vz-wide, .vz-pbox.vz-wide { overflow-x: auto; overflow-y: hidden; }
+.vz-wide > svg { max-width: none !important; min-width: var(--vz-w, 0); }
+.vz-shead { background: var(--card); border-bottom-color: var(--card-line); }
+.vz-ctr select, .n38-bar select { font: inherit; font-size: 13px; padding: 4px 6px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); color: var(--ink); max-width: 100%; }
+.n38-tile { background: var(--card); border-color: var(--card-line); }
+.n38-stat { border-color: var(--card-line); }
+.fx-h2 { font: 750 22px/1.2 var(--display); letter-spacing: -.012em; margin: 20px 0 10px; }
+#ov-flow { margin: 0 0 16px; }
+@media (max-width: 640px) {
+  #rm-pairs th:nth-child(3), #rm-pairs td:nth-child(3) { display: none; }   
+  .vcard { padding: 16px 14px 14px; }
+  .vcard > h2, .vcard h2 { font-size: 21px; }
+  .kpi-hero { margin-top: 16px; }
+  .vz-inline .vz-mbox { padding: 14px 12px 12px; }
+  
+  #ov-flow-c { min-width: 0; overflow-x: auto; }
+  #ov-flow-c > svg { min-width: 520px; }
+  .n38-scroll { overflow-x: auto; }
+  .n38-scroll > .n38-strips { min-width: 600px; }
+  .vz-mchart .n38-scroll > .n38-tmap, .vz-pbox .n38-scroll > .n38-tmap { min-width: 540px; max-height: none !important; }
+  
+  #fx-view-centers:not([hidden]) { display: flex; flex-direction: column; }
+  #fx-view-centers > * { min-width: 0; }
+  #fx-view-centers > .fx-cv-charts { order: 2; }
+}
+
+.vz-panels.n1 .vz-panel .vz-n { -webkit-line-clamp: unset; line-clamp: unset; display: block; overflow: visible; }
+@media (max-width: 640px) { .vz-panels.n1 { overflow-y: auto; } .vz-panels.n1 .vz-panel { min-height: auto; } .vz-panels.n1 .vz-pbox { flex: none; height: max(520px, calc(100vh - 200px)); } }
+
+.vz-tbl.mini table { table-layout: fixed; }
+.vz-tbl.mini th, .vz-tbl.mini td { overflow-wrap: anywhere; }
+.vz-panels .vz-panel.vz-short { min-height: 0; align-self: start; }
+.vz-panels.n1 .vz-panel.vz-short .vz-pbox { flex: none; height: auto; }
+</style>
+<style>:root { --k-npo: #243408; --k-fed: #1c2438; --nasa: #9f1239; } @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { --k-npo: #a3b31d; --k-fed: #94a3b8; --nasa: #d21e60; } } :root[data-theme="dark"] { --k-npo: #a3b31d; --k-fed: #94a3b8; --nasa: #d21e60; } #rmn { --rm-va: var(--nasa); } html[data-shown]:not([data-shown~="va"]) [data-for="va"], html:not([data-shown~="nasa"]) [data-for="nasa"] { display: none !important; } .ov-both, .ov-ag { display: none; } html[data-shown~="va"][data-shown~="nasa"] .ov-both { display: grid; } html[data-shown~="va"][data-shown~="nasa"] .ov-ag { display: block; } .ov-both { gap: 22px 28px; align-items: start; margin-top: 28px; } @media (min-width: 1100px) { .ov-both { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } } .ov-both table { width: 100%; } .ov-figs th[scope="row"] { text-align: left; } .ov-ag h2 { margin-top: 36px; } html[data-shown~="va"][data-shown~="nasa"] .ov-both { margin-top: 28px; } .ov-both th, .ov-both td { text-align: left; } .ov-both .num { text-align: right; font-variant-numeric: tabular-nums; } .ov-figs { border-collapse: collapse; } .ov-figs .num { padding-left: 14px; } @media (min-width: 1100px) { .ov-both { align-items: stretch; } .ov-both > .card:first-child { display: flex; flex-direction: column; } .ov-figs { flex: 1 1 auto; } .ov-figs tbody th, .ov-figs tbody td { border-top: 1px solid var(--line, rgba(127,127,127,.25)); vertical-align: middle; } .ov-figs tbody th { font-size: 16px; } .ov-figs tbody td.num { font-size: 22px; font-weight: 650; } } .kw-d { display: none; } @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) .kw-l { display: none; } :root:where(:not([data-theme="light"])) .kw-d { display: inline; } } :root[data-theme="dark"] .kw-l { display: none; } :root[data-theme="dark"] .kw-d { display: inline; }
+#ovn-hero-tip { position: absolute; z-index: 3; max-width: 320px; padding: 8px 10px; border-radius: 8px; background: rgba(10, 16, 28, .95); color: #eef2f8; border: 1px solid rgba(255, 255, 255, .2); font: 12.5px/1.4 var(--font); pointer-events: none; box-shadow: 0 6px 20px rgba(0, 0, 0, .4); }
+#ovn-hero-tip b { display: block; font-size: 13px; margin-bottom: 2px; }
+#ovn-hero-tip .m { color: #b9c3d3; margin-top: 2px; }
+#ovn-hero-tip[hidden] { display: none; }
+@media print { #ovn-hero-tip { display: none; } }
+@media (max-width: 640px) { #view-overview-nasa { overflow-x: hidden; } #view-overview-nasa table { display: block; overflow-x: auto; } }
+#rmn.rm-collapsed { display: none; }
+#rmn-pairs table { width: 100%; font-size: 13px; }
+#rmn-pairs tr.click { cursor: pointer; }
+#rmn-pairs tr.click:hover td { background: var(--surface-2, rgba(127,127,127,.08)); }
+#rmn-pairs .k { color: var(--ink-3); font-size: 12px; }
+#rmn .num { font-weight: inherit; color: inherit; }
+#rmn-pairs { overflow-x: auto; }
+#rmn-pairs table { border-collapse: collapse; }
+#rmn-pairs th, #rmn-pairs td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--card-line); vertical-align: top; }
+#rmn-pairs th { font: 650 11px/1.2 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+#rmn-pairs th.num, #rmn-pairs td.num { text-align: right; }
+#rmn-pairs .k { color: var(--ink-2); }
+#ovn-pat .hb-l { color: var(--ink-2); }
+@media (max-width: 640px) { #rmn-pairs th:nth-child(3), #rmn-pairs td:nth-child(3) { display: none; } }
+@media (min-width: 901px) { #ovn-hero .hk { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 2200px) { #view-overview-nasa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; align-items: start;
+    padding: 0 var(--gutter); } #view-overview-nasa > .wrap, #view-overview-nasa > section.wrap { padding-left: 0; padding-right: 0; } #view-overview-nasa > * { margin-left: 0; margin-right: 0; } #view-overview-nasa > :first-child { grid-column: 1 / -1; } #view-overview-nasa > .ov-cards, #view-overview-nasa .vrow { display: contents; } #ovn-pat-card { grid-column: 1; grid-row: 2; } #rmn-card { grid-column: 2; grid-row: 2; } #records-nasa { grid-column: 1 / -1; grid-row: 4; padding-top: 48px; } #records-nasa .items { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 3400px) { #view-overview-nasa { grid-template-columns: repeat(3, minmax(0, 1fr)); } #ovn-pat-card { grid-column: 1; grid-row: 2; } #rmn-card { grid-column: 2; grid-row: 2; } #records-nasa { grid-column: 1 / -1; grid-row: 3; padding-top: 48px; } }
+@media (min-width: 901px) { #rmn-card { container-type: inline-size; } }
+@media (min-width: 2200px) { #records-nasa .items { grid-template-columns: repeat(3, minmax(0, 1fr)); } #records-nasa .item.wide { grid-column: span 2; } #records-nasa .item.wide p { max-width: none; columns: 2 34ch; column-gap: 32px; } }
+#records-nasa .items > .item:last-child { grid-column: 1 / -1; }
+@media (min-width: 2200px) { #records-nasa .items > .item:last-child { grid-column: span 2; } }
+@media (min-width: 2200px) { #records-nasa { grid-row: 3; } }
+@media (min-width: 3400px) { #rmn-card { grid-column: 2 / -1; } }
+</style>
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --mast-bg: #ffffff;
+  --card: #ffffff;
+  --card-line: #e4e2db;
+  --card-hi: rgba(255, 255, 255, .9);
+  --card-shadow: 0 1px 2px rgba(17, 17, 17, .04), 0 14px 34px -24px rgba(17, 17, 17, .30);
+  --surface: #efede7;
+  --rule: #e2e1dc;
+  --ink: #111111;
+  --ink-2: #48484d;
+  --ink-3: #616166;
+  --fill: #c8401a;            
+  --accent: #c8401a;          
+  --accent-big: #c8401a;
+  --accent-ink: #ffffff;      
+  --accent-soft: #fbece6;
+  --link-2: #2563eb;          
+  --hover: #f3f1ea;
+  --strip-bg: #111111;
+  --strip-ink: #f2f1ec;
+  --strip-ink-2: #bdbcb6;
+  --map-edge: #111111;
+  --display: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f1012;
+    --mast-bg: #0f1012;
+    --card: #17181b;
+    --card-line: rgba(255, 255, 255, .08);
+    --card-hi: rgba(255, 255, 255, .05);
+    --card-shadow: 0 24px 60px -36px rgba(0, 0, 0, .9);
+    --surface: #141518;
+    --rule: #2b2c31;
+    --ink: #ededea;
+    --ink-2: #b9b9b3;
+    --ink-3: #93938e;
+    --fill: #ff8a5c;
+    --accent: #ff8a5c;
+    --accent-big: #ff8a5c;
+    --accent-ink: #111111;
+    --accent-soft: #2a1912;
+    --link-2: #5b8dff;
+    --hover: rgba(255, 255, 255, .05);
+    --strip-bg: #1b1c1f;
+    --strip-ink: #ededea;
+    --strip-ink-2: #a3a39d;
+    --map-edge: #2b2c31;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1012;
+  --mast-bg: #0f1012;
+  --card: #17181b;
+  --card-line: rgba(255, 255, 255, .08);
+  --card-hi: rgba(255, 255, 255, .05);
+  --card-shadow: 0 24px 60px -36px rgba(0, 0, 0, .9);
+  --surface: #141518;
+  --rule: #2b2c31;
+  --ink: #ededea;
+  --ink-2: #b9b9b3;
+  --ink-3: #93938e;
+  --fill: #ff8a5c;
+  --accent: #ff8a5c;
+  --accent-big: #ff8a5c;
+  --accent-ink: #111111;
+  --accent-soft: #2a1912;
+  --link-2: #5b8dff;
+  --hover: rgba(255, 255, 255, .05);
+  --strip-bg: #1b1c1f;
+  --strip-ink: #ededea;
+  --strip-ink-2: #a3a39d;
+  --map-edge: #2b2c31;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 16px/1.6 var(--text); -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+a { color: inherit; }
+p a, li a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--accent-big); outline-offset: 3px; border-radius: 4px; }
+
+:root { --gutter: 48px; --hero-cx: .72; }
+@media (min-width: 1441px) { :root { --gutter: clamp(48px, 3.2vw, 128px); } }
+.wrap { margin: 0 auto; padding: 0 var(--gutter); }
+body { min-height: 100vh; display: flex; flex-direction: column; } main { flex: 1 0 auto; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.skip { position: absolute; left: 8px; top: -64px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--ink); color: var(--bg);
+  font: 600 14px/1.2 var(--text); text-decoration: none; }
+.skip:focus { top: 8px; }
+#main:focus { outline: 0; }
+
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 16px;
+  box-shadow: inset 0 1px 0 var(--card-hi), var(--card-shadow);
+}
+
+
+.strip { background: var(--strip-bg); color: var(--strip-ink); font-size: 13px; line-height: 1.4; }
+.strip-in { display: flex; align-items: center; gap: 12px; min-height: 38px; padding-top: 7px; padding-bottom: 7px; }
+.tag {
+  flex: none; font: 700 10.5px/1 var(--text); letter-spacing: .1em; text-transform: uppercase;
+  background: var(--fill); color: var(--accent-ink); padding: 5px 7px 4px; border-radius: 3px;
+}
+.strip-date { margin-left: auto; color: var(--strip-ink-2); white-space: nowrap; }
+
+
+.mast { border-bottom: 1px solid var(--rule); background: var(--mast-bg); }
+.mast-in { display: flex; align-items: stretch; gap: 22px; min-height: 84px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); flex: none; }
+.mark { width: 46px; height: 46px; flex: none; color: var(--ink); }   
+.mark .m-line { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.mark .m-o { fill: currentColor; }
+.mark .m-a { fill: var(--fill); }
+.mark .m-b { fill: var(--link-2); }
+.brand-text { display: flex; flex-direction: column; gap: 5px; }
+
+.word { font: 400 29px/.95 var(--display); letter-spacing: -.018em; }
+.word .rim { color: var(--ink); font-weight: 800; letter-spacing: -.022em; }
+
+.word .logof { overflow: visible; margin-right: -.13em; }
+.word .logof path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.word .tm { font-size: .36em; font-weight: 600; vertical-align: super; line-height: 0; margin-left: .1em; letter-spacing: 0; color: var(--ink-2); }
+.full { font: 650 10.5px/1.2 var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.brand-sub {
+  display: flex; align-items: center;
+  padding-left: 20px; border-left: 1px solid var(--rule); margin: 22px 0; min-width: 0;
+}
+.tagline { font-size: 13.5px; line-height: 1.35; color: var(--ink-2); max-width: 30ch; }
+.nav { margin-left: auto; margin-bottom: -1px; display: flex; align-items: stretch; gap: 28px; }
+.nav a {
+  display: flex; align-items: center; gap: 7px; white-space: nowrap;
+  font: 600 15px/1 var(--text); text-decoration: none; color: var(--ink);
+  border-bottom: 3px solid transparent; padding-top: 3px;
+}
+.nav a:hover { border-bottom-color: var(--rule); }
+.nav a[aria-current="page"] { border-bottom-color: var(--accent-big); }
+.theme {
+  align-self: center; flex: none; display: inline-flex; align-items: center; gap: 6px;
+  background: none; border: 1px solid var(--rule); color: var(--ink-2);
+  font: 500 12.5px/1 var(--text); padding: 7px 11px; border-radius: 999px; cursor: pointer;
+}
+.theme:hover { border-color: var(--ink); color: var(--ink); }
+.theme svg { width: 13px; height: 13px; }
+
+
+.eyebrow {
+  display: flex; align-items: center; gap: 9px; margin: 0 0 14px;
+  font: 700 12px/1 var(--text); letter-spacing: .11em; text-transform: uppercase; color: var(--accent);
+}
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--fill); flex: none; }
+h1 { margin: 0; font: 800 clamp(36px, 4.1vw, 58px)/1.04 var(--display); letter-spacing: -.021em; text-wrap: balance; }
+h2 { margin: 0; font: 800 34px/1.1 var(--display); letter-spacing: -.012em; }
+.intro { margin: 16px 0 0; max-width: 62ch; font-size: 18.5px; line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 48px; align-items: end; padding-top: 44px; padding-bottom: 30px; }
+.stats { padding: 16px 20px 18px; }
+.stats-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 0 14px; font: 650 11px/1.2 var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.stats dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stats dl div { display: flex; flex-direction: column; padding: 0 14px; border-left: 1px solid var(--rule); }
+.stats dl div:first-child { padding-left: 0; border-left: 0; }
+.stats dd { order: 1; margin: 0; font: 750 34px/1 var(--display); letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
+.stats dt { order: 2; margin-top: 7px; font-size: 12.5px; line-height: 1.3; color: var(--ink-2); }
+.stats dl div:first-child dd { color: var(--accent-big); }
+
+
+.mapbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 0 0 12px; font-size: 13.5px; color: var(--ink-2); }
+.mapbar b { color: var(--ink); font-weight: 650; }
+.mapbar .sep { color: var(--ink-3); }
+.tools { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 600 12.5px/1 var(--text); color: var(--ink); background: var(--card);
+  border: 1px solid var(--card-line); padding: 8px 12px; border-radius: 999px; cursor: pointer; text-decoration: none;
+  box-shadow: inset 0 1px 0 var(--card-hi);
+}
+.btn:hover { border-color: var(--ink-3); }
+.btn svg { width: 12px; height: 12px; }
+.mapfig { margin: 0; padding: 6px; }
+.mapfig iframe {
+  display: block; width: 100%; height: clamp(620px, 82vh, 920px); border: 0;
+  background: #0d1117; border-radius: 11px;
+}
+.mapfig.tall iframe { height: calc(100vh - 24px); }
+.mapfig figcaption {
+  display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px;
+  padding: 14px 14px 10px; font-size: 14px; line-height: 1.55; color: var(--ink-2);
+}
+.mapfig figcaption b { color: var(--ink); font-weight: 650; }
+.mapfig figcaption p { margin: 0; max-width: 92ch; }
+
+
+.about { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 48px; padding-top: 72px; padding-bottom: 88px; }
+.sec-head { position: sticky; top: 24px; align-self: start; }
+.sec-note { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-3); max-width: 30ch; }
+.items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.item { padding: 22px 24px 24px; }
+.item.wide { grid-column: 1 / -1; }
+.item h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; font: 700 17px/1.35 var(--display); letter-spacing: -.012em; }
+.item h3 .i { font: 700 12px/1 var(--text); color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.item p { margin: 0; max-width: 72ch; font-size: 16px; line-height: 1.65; color: var(--ink-2); }
+.num { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+
+
+.foot { border-top: 1px solid var(--rule); background: var(--surface); }
+.foot-in { display: grid; grid-template-columns: minmax(18rem, 1fr) minmax(0, auto); gap: 18px 56px; padding-top: 36px; padding-bottom: 44px; }   
+.foot-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.foot-brand .mark { width: 34px; height: 34px; }
+.foot-brand .word { font-size: 21px; }
+.foot-brand .full { font-size: 9.5px; }
+.foot p { margin: 0; max-width: 72ch; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.foot .built { margin-top: 10px; font-size: 12.5px; color: var(--ink-3); }
+.foot-nav { display: flex; flex-wrap: wrap; align-content: start; gap: 8px 22px; font: 600 14px/1.4 var(--text); }
+.foot-nav a { text-decoration: none; }
+.foot-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+
+.page-head { padding-top: 52px; padding-bottom: 36px; }
+.page-head .intro { font-size: 20px; }
+.std { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 0 56px; align-items: start; padding-bottom: 88px; }
+.toc { position: sticky; top: 24px; padding: 14px 8px 10px; }
+.toc-label { margin: 0 0 8px; padding: 0 10px; font: 700 11px/1 var(--text); letter-spacing: .11em; text-transform: uppercase; color: var(--ink-3); }
+.toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+.toc li { counter-increment: t; }
+.toc a { display: flex; gap: 10px; padding: 8px 10px; border-radius: 9px; font-size: 14px; line-height: 1.35; text-decoration: none; color: var(--ink-2); }
+.toc a::before { content: counter(t, decimal-leading-zero); font-variant-numeric: tabular-nums; color: var(--ink-3); font-weight: 600; }
+.toc a:hover { color: var(--ink); background: var(--hover); }
+.toc a.on { color: var(--ink); background: var(--accent-soft); }
+.toc a.on::before { color: var(--accent); }
+.std-body { max-width: 820px; }
+.std-body section { padding: 4px 0 36px; }
+.std-body h2 { display: flex; align-items: baseline; gap: 14px; font-size: 28px; margin-bottom: 14px; scroll-margin-top: 20px; }
+.std-body h2 .n { font: 700 14px/1 var(--text); color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: .02em; transform: translateY(-4px); }
+.std-body p, .std-body li { font-size: 17px; line-height: 1.65; }
+.std-body p { margin: 0 0 14px; max-width: 68ch; }
+.std-body ul { margin: 0 0 14px; padding-left: 1.2em; max-width: 68ch; }
+.std-body li { margin-bottom: 6px; }
+.std-body li::marker { color: var(--accent-big); }
+.sources { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 6px 0 18px !important; padding: 0 !important; max-width: none !important; }
+.sources li { margin: 0 !important; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px !important; line-height: 1.5 !important; }
+.sources b { font: 700 15.5px/1.3 var(--display); }
+.sources span { color: var(--ink-2); }
+.rulebox { margin: 18px 0 6px; padding: 18px 22px 4px; border-left: 3px solid var(--fill); }
+.rulebox .label { margin: 0 0 6px; font: 700 11px/1 var(--text); letter-spacing: .11em; text-transform: uppercase; color: var(--accent); }
+.placeholder { white-space: nowrap; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .9em; background: var(--card); border: 1px dashed var(--card-line); padding: 1px 6px; border-radius: 6px; }
+
+
+@media (max-width: 1300px) {
+  .mast-in { flex-wrap: wrap; gap: 0 22px; }
+  .brand { padding: 16px 0; }
+  .brand-sub { margin: 16px 0; }
+  .theme { margin-left: auto; }
+  .nav { order: 9; flex-basis: 100%; margin-left: 0; gap: 28px; height: 48px; border-top: 1px solid var(--rule); }
+}
+@media (min-width: 1301px) and (max-width: 1599px) {
+  .nav { gap: 20px; }
+  .nav svg { display: none; }
+}
+
+
+@media (max-width: 1180px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+  .stats { max-width: 640px; }
+}
+@media (max-width: 900px) {
+  .wrap { padding: 0 24px; }
+  .foot-in { padding-top: 36px; padding-bottom: 44px; } .page-head { padding-top: 52px; padding-bottom: 36px; }   
+  .about { padding-top: 72px; padding-bottom: 88px; }   
+  .about { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .items { grid-template-columns: minmax(0, 1fr); }
+  .std { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .toc { margin: 0 0 24px; }
+  .sec-head, .toc { position: static; }
+  .sources { grid-template-columns: minmax(0, 1fr); }
+  .mapfig figcaption { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .strip { font-size: 12.5px; }
+  .strip-date { display: none; }
+  .mast-in { gap: 0 12px; }
+  .brand { padding: 14px 0 12px; gap: 10px; }
+  .mark { width: 40px; height: 40px; }
+  .word { font-size: 26px; }
+  .full { font-size: 9px; letter-spacing: .1em; }
+  .brand-sub { display: none; }
+  .nav { flex-basis: calc(100% + 32px); margin: 0 -16px -1px; padding: 0 16px; gap: 0; justify-content: space-between; height: 50px; }
+  .nav a { font-size: 14.5px; }
+  .hero { padding-top: 28px; padding-bottom: 22px; gap: 22px; }
+  h1 { font-size: 36px; }
+  h2 { font-size: 28px; }
+  .intro { font-size: 16.5px; }
+  .page-head .intro { font-size: 17.5px; }
+  .stats { padding: 14px 16px 16px; }
+  .stats dl { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+  .stats dl div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .stats dd { font-size: 30px; }
+  .mapbar { font-size: 13px; }
+  .tools { margin-left: 0; }
+  .tools .opt { display: none; }
+  .mapfig { padding: 4px; }
+  .mapfig iframe { height: 76vh; min-height: 560px; border-radius: 9px; }
+  .about { padding-top: 56px; padding-bottom: 60px; }
+  .item { padding: 18px 18px 20px; }
+  .item p { font-size: 15.5px; }
+  .foot-in { grid-template-columns: minmax(0, 1fr); padding-top: 28px; padding-bottom: 32px; }
+  .page-head { padding-top: 32px; padding-bottom: 24px; }
+  .std-body h2 { font-size: 24px; }
+  .std-body p, .std-body li { font-size: 16px; }
+}
+
+
+:root { --surface: var(--card); --surface-2: var(--hover); --line: var(--card-line); --line-strong: #cfccc3; --shadow: var(--card-shadow);
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace; --warn-bg: #fdf3d6; --warn-line: #e5b34d; --accent-mark: var(--fill); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --line-strong: rgba(255, 255, 255, .18); --warn-bg: #2b2412; --warn-line: #6b5520; } }
+:root[data-theme="dark"] { --line-strong: rgba(255, 255, 255, .18); --warn-bg: #2b2412; --warn-line: #6b5520; }
+h1.page { margin: 34px 0 10px; font: 800 clamp(30px, 3.4vw, 46px)/1.06 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+.lede { margin: 0 0 16px; max-width: 74ch; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+.small { font-size: 13.5px; } .muted { color: var(--ink-2); } .hint { font-size: 13px; color: var(--ink-2); }
+.btn.sm { padding: 6px 11px; font-size: 12px; } .btn.ghost { background: transparent; box-shadow: none; }
+.btn:disabled { opacity: .55; cursor: default; }
+a.btn { color: var(--ink); }
+.nav svg { width: 16px; height: 16px; flex: none; opacity: .72; }
+.nav a[aria-current="page"] svg { opacity: 1; }
+.nav a[data-acct] { color: var(--ink); }
+.foot-nav a { color: var(--ink); }
+.fx { padding-bottom: 40px; }
+.fx-n { color: var(--accent-ink); }
+.fx-head h1.page { margin: 0; }
+.fx-views a.on { box-shadow: inset 0 1px 0 var(--card-hi), var(--card-shadow); }
+.rp { padding-bottom: 48px; }
+.rp-box { border-radius: 16px; box-shadow: inset 0 1px 0 var(--card-hi), var(--card-shadow); }
+.rp-box h2 { font: 700 12.5px/1.2 var(--text); letter-spacing: .1em; }
+.fx-card, .fx-center { border-radius: 16px; box-shadow: inset 0 1px 0 var(--card-hi), var(--card-shadow); }
+.page-wrap { padding-bottom: 64px; }
+.std-body .sources li.card { list-style: none; }
+@media (max-width: 1300px) { .nav { overflow-x: auto; scrollbar-width: none; } }
+@media (max-width: 640px) {
+  .nav { gap: 0 18px; justify-content: flex-start; overflow-x: auto; }
+  .nav svg { display: none; }
+  h1.page { margin-top: 24px; }
+}
+
+.brand-sub { display: none; }
+.fx-head { margin-top: 30px; }
+.rp-box { overflow-x: auto; }
+.rp-ev td { overflow-wrap: anywhere; }
+
+
+.drawer-tab { position: fixed; left: 0; top: 50%; z-index: 40; transform: translateY(-50%); width: 22px; height: 72px; padding: 0;
+  display: grid; place-items: center; border: 1px solid var(--card-line); border-left: 0; border-radius: 0 12px 12px 0;
+  background: var(--card); color: var(--ink-2); box-shadow: var(--card-shadow); cursor: pointer; transition: width .15s, color .15s; }
+.drawer-tab:hover, .drawer-tab[aria-expanded="true"] { width: 28px; color: var(--accent-big); }
+.drawer-tab svg { width: 12px; height: 24px; }
+.drawer { position: fixed; left: 0; top: 0; bottom: 0; z-index: 50; width: 290px; max-width: 86vw; overflow-y: auto; padding: 16px 12px 24px;
+  background: var(--card); border-right: 1px solid var(--card-line); box-shadow: 0 0 60px -20px rgba(0, 0, 0, .55);
+  transform: translateX(-102%); transition: transform .2s ease; }
+.drawer.open { transform: none; }
+.drawer-head { display: flex; align-items: center; gap: 10px; padding: 2px 6px 14px; border-bottom: 1px solid var(--card-line); margin-bottom: 8px; }
+.drawer-head .mark { width: 34px; height: 34px; } .drawer-head .word { font-size: 22px; }
+.drawer-x { margin-left: auto; background: none; border: 0; color: var(--ink-2); font-size: 24px; line-height: 1; cursor: pointer; padding: 2px 6px; }
+.drawer-links a { display: flex; align-items: center; gap: 11px; padding: 10px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.drawer-links a svg { width: 18px; height: 18px; opacity: .75; flex: none; }
+.drawer-links a:hover { background: var(--hover); }
+.drawer-links a[aria-current="page"] { background: var(--accent-soft); }
+
+@media (max-width: 640px) {
+  .drawer-tab { width: 7px; height: 60px; border: 0; border-radius: 0 6px 6px 0; background: var(--ink-2); color: var(--card); opacity: .45; box-shadow: none; }   
+  .drawer-tab svg { display: none; }
+  .drawer-tab::after { content: ""; position: absolute; left: 0; top: -10px; bottom: -10px; width: 18px; }
+  .drawer-tab:hover, .drawer-tab[aria-expanded="true"] { width: 7px; opacity: .8; }
+}
+@media (prefers-reduced-motion: reduce) { .drawer, .drawer-tab { transition: none; } }
+@media print { .drawer, .drawer-tab { display: none; } }
+
+.mapfig.money { padding: 0; }
+.mapfig.money iframe { height: calc(100vh - 160px); min-height: 640px; background: transparent; border-radius: 0; }
+.fby { display: grid; grid-template-columns: clamp(232px, 13vw, 310px) minmax(0, 1fr); gap: 0 clamp(20px, 2vw, 48px); align-items: start; padding-bottom: 36px; }
+.fby-rail { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; scrollbar-width: thin; padding: 2px 14px 16px 0; border-right: 1px solid var(--rule); }
+.fby-rail .g { font: 700 11px/1.3 var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin: 20px 10px 6px; }
+.fby-rail .g:first-child { margin-top: 6px; }
+.fby-rail a { display: flex; align-items: baseline; gap: 8px; font: 500 14px/1.3 var(--text); color: var(--ink-2); text-decoration: none; padding: 8px 10px; border-radius: 8px; }
+.fby-rail a .i { flex: none; min-width: 10px; font: 700 12px/1 var(--text); color: var(--accent); font-variant-numeric: tabular-nums; }
+.fby-rail a:hover { background: var(--hover); color: var(--ink); }
+.fby-rail a[aria-current] { background: var(--accent-soft); color: var(--ink); font-weight: 650; }
+.fby-rail .fby-out { color: var(--accent); margin-top: 16px; font-weight: 600; }
+
+.fby-sub { margin: 2px 0 8px 18px; border-left: 2px solid var(--rule); }
+.fby-sub a { display: block; font: 500 12.5px/1.3 var(--text); color: var(--ink-3); padding: 5px 10px; border-radius: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fby-sub a:hover { color: var(--ink); background: var(--hover); }
+.fby-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 4px 24px; margin: 0 0 14px; }
+.fby-head .eyebrow { grid-column: 1 / -1; margin: 0; }
+.fby-head h2 { font: 800 clamp(24px, .9vw + 14px, 36px)/1.12 var(--display); letter-spacing: -.015em; margin: 0; text-wrap: balance; }
+.fby-head .src { font-size: 13px; color: var(--ink-3); text-align: right; }
+.fby-pager { display: flex; justify-content: space-between; gap: 12px; margin: 16px 0 0; border-top: 1px solid var(--rule); padding-top: 14px; }
+.fby-pager a { font: 600 14px/1.3 var(--text); color: var(--accent); text-decoration: none; }
+.fby-pager a:hover { text-decoration: underline; }
+.fby-pager #fby-next { margin-left: auto; text-align: right; }
+
+.fby.solo { display: block; }
+.fby.solo .fby-rail, .fby.solo .fby-head, .fby.solo .fby-pager { display: none; }
+html:not([data-agency~="nasa"][data-agency~="va"]) .fby-rail [data-both] { display: none !important; }   
+
+html[data-shown]:not([data-shown~="va"]) .fby-rail [data-ag="va"], html:not([data-shown~="nasa"]) .fby-rail [data-ag="nasa"] { display: none !important; }
+.fby-rail .ag, .fby-intro [data-sh] { display: none; }
+html[data-shown~="va"][data-shown~="nasa"] .fby-rail .g .ag { display: inline; }
+html:not([data-shown]) .fby-intro [data-sh="va"], html[data-shown="va"] .fby-intro [data-sh="va"], html[data-shown="nasa"] .fby-intro [data-sh="nasa"],
+html[data-shown="va nasa"] .fby-intro [data-sh="va nasa"] { display: inline; }
+
+@media (max-width: 1440px) {
+  html[data-shown~="va"][data-shown~="nasa"] .fby-rail { display: block; }
+  html[data-shown~="va"][data-shown~="nasa"] .fby-rail a { display: inline-flex; margin: 0 6px 6px 0; vertical-align: middle; }
+  html[data-shown~="va"][data-shown~="nasa"] .fby-rail .g:has(> .gm), html[data-shown~="va"][data-shown~="nasa"] .fby-rail .g[data-both] { display: inline; margin: 0 8px 0 0; line-height: 34px; vertical-align: middle; }
+  html[data-shown~="va"][data-shown~="nasa"] .fby-rail .g .gm { display: none; }
+  html[data-shown~="va"][data-shown~="nasa"] .fby-rail .g:has(> .gm) ~ .g:has(> .gm)::before, html[data-shown~="va"][data-shown~="nasa"] .fby-rail .g[data-both]::before { content: "\A"; white-space: pre; }
+  html[data-shown~="va"][data-shown~="nasa"] .fby-rail .fby-out { display: flex; width: max-content; margin: 4px 0 0 auto; }
+}
+@media (max-width: 700px) {
+  html[data-shown~="va"][data-shown~="nasa"] .fby-rail { display: flex; }
+  html[data-shown~="va"][data-shown~="nasa"] .fby-rail a { margin: 0; }
+  html[data-shown~="va"][data-shown~="nasa"] .fby-rail .g:has(> .gm), html[data-shown~="va"][data-shown~="nasa"] .fby-rail .g[data-both] { display: block; flex: none; align-self: center; white-space: nowrap; margin: 0 2px 0 12px; line-height: 1.3; }
+  html[data-shown~="va"][data-shown~="nasa"] .fby-rail .g:has(> .gm):first-child { margin-left: 0; }
+  html[data-shown~="va"][data-shown~="nasa"] .fby-rail .g::before { content: none; }
+  html[data-shown~="va"][data-shown~="nasa"] .fby-rail .fby-out { margin: 0 0 0 auto; }
+}
+
+@media (min-width: 3600px) and (max-width: 4599.98px) {
+  .fbn-p1 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fbn-p1 > :nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; } .fbn-p1 > :nth-child(2) { grid-column: 3; grid-row: 1; }
+  .fbn-p1 > :nth-child(3) { grid-column: 3; grid-row: 2; } .fbn-p1 > :nth-child(4) { grid-column: 1 / 3; grid-row: 3; } .fbn-p1 > :nth-child(5) { grid-column: 3; grid-row: 3; }
+}
+@media (min-width: 4600px) {
+  .fbn-p1 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fbn-p1 > :nth-child(1) { grid-column: 1 / 3; grid-row: 1 / 3; } .fbn-p1 > :nth-child(2) { grid-column: 3; grid-row: 1; }
+  .fbn-p1 > :nth-child(3) { grid-column: 4; grid-row: 1; } .fbn-p1 > :nth-child(5) { grid-column: 3 / 5; grid-row: 2; } .fbn-p1 > :nth-child(4) { grid-column: 1 / 5; grid-row: 3; }
+}
+.fbn { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 980px), 1fr)); grid-auto-flow: dense; gap: 22px; align-items: start; }
+@media (min-width: 2300px) { .fbn-b.w { grid-column: span 2; } }
+.fbn-b { min-width: 0; background: var(--card); border: 1px solid var(--card-line); border-radius: 14px; padding: 18px 20px 14px; box-shadow: var(--card-shadow); }
+.fbn-b h3 { font: 700 17px/1.3 var(--display); letter-spacing: -.005em; margin: 0 0 12px; }
+.fbn-s { font-size: 12.5px; color: var(--ink-3); margin: 12px 0 0; }
+.fbn-s a { color: inherit; }
+.fbn-n { font-size: 13.5px; color: var(--ink-2); margin: 0 0 10px; }
+.fbn-tw { overflow: auto; max-height: max(420px, 72vh); }
+.fbn-t { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+.fbn-t th { position: sticky; top: 0; background: var(--card); text-align: left; font-weight: 620; color: var(--ink-2); border-bottom: 1px solid var(--line-strong); padding: 6px 8px; white-space: nowrap; }
+.fbn-t td { padding: 5px 8px; border-bottom: 1px solid var(--line); }
+.fbn-t .n { text-align: right; white-space: nowrap; }
+.fbn-t tr.t td { font-weight: 650; border-top: 1px solid var(--line-strong); }
+.fbn-lg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin: 0 0 6px; }
+.fbn-lg i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.fbn-lg i.ln { width: 16px; height: 3px; border-radius: 2px; background: var(--ink); vertical-align: 3px; }
+.fbn-c, .fbn-k { display: block; width: 100%; height: auto; max-height: max(360px, calc(100vh - 200px)); }
+.fbn-c .gr { stroke: var(--line); }
+.fbn-c .ax { fill: var(--ink-3); font: 12px var(--text); text-anchor: end; }
+.fbn-c .ax.x { text-anchor: middle; }
+.fbn-c polyline.ln { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.fbn-c circle.ln { fill: var(--ink); }
+.fbn .c0 { fill: #3f6fb5; background: #3f6fb5; } .fbn .c1 { fill: #c9843a; background: #c9843a; } .fbn .c2 { fill: #9aa3b2; background: #9aa3b2; }
+.fbn .c3 { fill: #2f8a6b; background: #2f8a6b; } .fbn .c4 { fill: #8a63b8; background: #8a63b8; }
+.fbn-k .bd { fill-opacity: .32; } .fbn-k .bd:hover { fill-opacity: .55; }
+.fbn-k .nd.m { fill: var(--ink-2); }
+.fbn-k .lb { font: 600 14px var(--text); fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
+.fbn-k .v { font-weight: 500; fill: var(--ink-2); }
+.fbn-yb { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.fbn-yb button { font: 600 13px/1 var(--text); padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2); cursor: pointer; }
+.fbn-yb button[aria-pressed="true"] { background: var(--accent-soft); color: var(--ink); border-color: transparent; }
+.fbn-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; }
+.fbn-bars li { display: grid; grid-template-columns: minmax(0, 24em) minmax(40px, 1fr) 6.4em; gap: 10px; align-items: center; }
+.fbn-bars .l { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fbn-bars .b { height: 12px; background: var(--hover); border-radius: 3px; overflow: hidden; }
+.fbn-bars .b i { display: block; height: 100%; background: #3f6fb5; }
+.fbn-bars .v { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) {
+  .fbn-b { padding: 14px 12px; }
+  .fbn-bars li { grid-template-columns: minmax(0, 1fr) 6em; gap: 3px 10px; }
+  .fbn-bars .b { grid-column: 1 / -1; grid-row: 2; }
+  .fbn-ky, .fbn-cw { overflow-x: auto; }
+  .fbn-ky svg { min-width: 860px; }
+  .fbn-cw svg { min-width: 640px; }
+}
+@media (max-width: 1440px) {   
+  .fby { grid-template-columns: minmax(0, 1fr); }
+  .fby-rail { position: static; max-height: none; display: flex; flex-wrap: wrap; gap: 6px; overflow: visible; border-right: 0;
+    border-bottom: 1px solid var(--rule); padding: 2px 0 14px; margin-bottom: 18px; }
+  .fby-rail .g, .fby-sub { display: none; }
+  .fby-rail a { flex: none; white-space: nowrap; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--rule); }
+  .fby-rail a[aria-current] { border-color: transparent; }
+  .fby-rail .fby-out { margin: 0 0 0 auto; border-color: transparent; }
+  .fby-head { grid-template-columns: minmax(0, 1fr); }
+  .fby-head .src { text-align: left; }
+}
+@media (max-width: 700px) {   
+  .fby-rail { position: sticky; top: 0; z-index: 25; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; background: var(--bg); padding: 8px 0; margin-bottom: 14px; }
+  .fby-rail a { border-color: transparent; }
+  html { scroll-padding-top: 60px; }
+}
+
+
+@media (min-width: 901px) { #ov-hero .hk { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.kpi-hero .sub a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .45); text-underline-offset: 3px; }
+.kpi-hero .sub a:hover { text-decoration-color: #fff; }
+
+
+.rimsec { padding-top: 44px; padding-bottom: 36px; }
+.rim-body p { margin: 0 0 16px; max-width: 64ch; font-size: 17px; line-height: 1.65; color: var(--ink-2); text-wrap: pretty; }
+.rim-body .rim-lede { font: 500 22px/1.45 var(--display); letter-spacing: -.01em; color: var(--ink); }
+@media (max-width: 640px) { .rimsec { padding-top: 32px; padding-bottom: 20px; } .rim-body .rim-lede { font-size: 19px; } .rim-body p { font-size: 16px; } }
+
+
+.mapwrap { padding: 14px clamp(10px, 1.6vw, 24px) 0; }
+.mapbar-t { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.mapbar-t h1 { margin: 0; font: 650 13.5px/1.3 var(--text); letter-spacing: 0; color: var(--ink); text-wrap: initial; }
+.mapfig.mapfull { padding: 4px; }
+.mapfig.mapfull iframe { height: calc(100vh - 196px - var(--tk-h, 0px)); min-height: 600px; }
+@media (max-width: 640px) {   
+  .mapwrap { padding: 10px 8px 0; }
+  .mapfig.mapfull iframe { height: calc(100vh - 292px - var(--tk-h, 0px)); min-height: 480px; }
+}
+
+.scope:has(.scope-btn[aria-expanded="true"]) { z-index: 45; }
+
+
+.scope { border-bottom: 1px solid var(--rule); background: var(--mast-bg); position: relative; z-index: 30; }
+.scope-in { display: flex; align-items: center; gap: 12px; min-height: 46px; }
+.scope-lab { font: 650 11px/1 var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.scope-pick { position: relative; }
+.scope-btn {
+  display: inline-flex; align-items: center; gap: 8px; background: var(--card); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 999px; padding: 7px 12px; font: 600 13.5px/1 var(--text); cursor: pointer;
+}
+.scope-btn:hover, .scope-btn[aria-expanded="true"] { border-color: var(--ink-3); }
+.scope-btn svg { width: 12px; height: 12px; color: var(--ink-2); transition: transform .15s; }
+.scope-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.scope-panel {
+  position: absolute; left: 0; top: calc(100% + 8px); width: min(400px, calc(100vw - 32px)); max-height: min(70vh, 560px); max-height: min(70vh, 560px, calc(100dvh - 184px)); overflow-y: auto;
+  background: var(--card); border: 1px solid var(--card-line); border-radius: 12px; box-shadow: 0 18px 50px -18px rgba(0, 0, 0, .45);
+  padding: 12px 12px 10px;
+}
+.scope-panel fieldset { border: 0; margin: 0; padding: 0; }
+.scope-panel legend { padding: 0 6px 8px; font: 650 11px/1 var(--text); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.scope-opt { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 6px; border-radius: 8px; font-size: 14px; line-height: 1.3; cursor: pointer; }
+.scope-opt:hover { background: var(--hover); }
+.scope-opt input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent-big); }
+@media (max-width: 640px) {   
+  .scope-in { min-height: 44px; position: relative; } .scope-pick { position: static; }
+  .scope-panel { left: 10px; right: 10px; width: auto; top: calc(100% - 2px); max-height: min(70vh, 560px, calc(100dvh - 199px)); }
+}
+@media (prefers-reduced-motion: reduce) { .scope-btn svg { transition: none; } }
+
+
+
+@media (min-width: 1441px) {
+  .kpi-hero, .kpi-hero .ov { min-height: clamp(560px, 25vw, calc(100vh - 250px - var(--tk-h, 0px))); }   
+  .kpi-hero .ov { padding: clamp(40px, 2vw, 80px) clamp(48px, 2.6vw, 112px); }
+  .kpi-hero h1 { font-size: clamp(40px, 1vw + 26px, 60px); max-width: min(1100px, 50%); }
+  .kpi-hero .sub { font-size: clamp(15px, .25vw + 11px, 18px); max-width: min(820px, 46%); }
+  .kpi-hero .hk { max-width: min(1040px, 50%); }
+  .kpi-hero .hk .v { font-size: clamp(40px, 1vw + 26px, 56px); }
+  .kpi-hero .hk .l { font-size: clamp(12.5px, .2vw + 9px, 14.5px); max-width: 300px; }
+  .kpi-hero .firsts { max-width: min(1700px, 62%); }
+}
+
+@media (min-width: 901px) and (max-width: 1900px) {
+  .kpi-hero:not(.home-hero) canvas { --hero-cx: .78; -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 54%, #000 64%); mask-image: linear-gradient(90deg, transparent 0, transparent 54%, #000 64%); }
+}
+
+@media (min-width: 3400px) {
+  :root { --hero-cx: .55; }
+  .kpi-hero canvas { -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 27%, #000 40%, #000 70%, transparent 82%);
+    mask-image: linear-gradient(90deg, transparent 0, transparent 27%, #000 40%, #000 70%, transparent 82%); }
+  .kpi-hero .ov { display: grid; grid-template-columns: minmax(0, 30%) minmax(0, 1fr) minmax(0, 20%); grid-template-rows: auto 1fr auto auto; column-gap: 48px; }
+  .kpi-hero .ov > div:first-child { grid-column: 1; grid-row: 1; }
+  .kpi-hero .ov > div:last-child { display: contents; }
+  .kpi-hero h1, .kpi-hero .sub, .kpi-hero .hk, .kpi-hero .firsts { max-width: none; }
+  .kpi-hero .hk { grid-column: 1; grid-row: 3; }   
+  .kpi-hero .firsts { grid-column: 3; grid-row: 1 / 5; grid-template-columns: minmax(0, 1fr); align-content: center; margin: 0; }
+  .kpi-hero .cue { grid-column: 1; grid-row: 4; }
+}
+
+
+@media (min-width: 2200px) {
+  #view-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; align-items: start;
+    padding: 0 var(--gutter); }
+  #view-overview > .wrap, #view-overview > section.wrap { padding-left: 0; padding-right: 0; }
+  #view-overview > * { margin-left: 0; margin-right: 0; }                    
+  #view-overview > :first-child { grid-column: 1 / -1; }                    
+  #view-overview > .ov-cards, #view-overview .vrow { display: contents; }
+  
+  #ov-pat-card { grid-column: 1; grid-row: 2; }
+  #rm-card { grid-column: 2; grid-row: 2; }
+  #ov-con-card { grid-column: 1 / -1; grid-row: 3; }
+  #records { grid-column: 1 / -1; grid-row: 4; padding-top: 48px; }
+  #records .items { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .vcard { margin: 0; }
+}
+@media (min-width: 3400px) {
+  #view-overview { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #ov-pat-card { grid-column: 1; grid-row: 2; }
+  #rm-card { grid-column: 2; grid-row: 2; }
+  #ov-con-card { grid-column: 3; grid-row: 2; }
+  #records { grid-column: 1 / -1; grid-row: 3; padding-top: 48px; }
+}
+
+
+@media (min-width: 1441px) {
+  .vz-cards { grid-template-columns: repeat(auto-fill, minmax(clamp(270px, 12vw, 440px), 1fr)); }
+  .vz-inline { grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(540px, 22vw, 820px)), 1fr)); }
+  .vz-mbox[data-id="map-lapse38"], .vz-mbox[data-id="ov-prof38"], .vz-mbox[data-id="ov-tiles38"], .vz-mbox[data-id="pl-heat"], .vz-mbox[data-id="vl-v04"] { grid-column: span 2; }
+  .vz-panels.n1 .vz-pbox { width: 100%; max-width: 2400px; margin-left: auto; margin-right: auto; }
+  .vz-mchart > svg.n38-tmap { margin-left: auto; margin-right: auto; }   
+}
+
+@media (min-width: 2200px) { .vz-inline { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+
+@media (min-width: 901px) {
+  #rm-card { container-type: inline-size; }
+  .rm-stage, .rm-side { height: clamp(360px, calc((100cqw - 352px) * .63), 80vh); }
+  .rm.tall .rm-stage, .rm.full .rm-stage, .rm.tall .rm-side, .rm.full .rm-side { height: calc(100vh - 230px); }
+}
+
+
+.wrap.rp, .rp { max-width: none; }
+
+@media (min-width: 2200px) { .rp-grid { grid-template-columns: minmax(0, 1fr) clamp(300px, 20vw, 520px); }
+  .rp-grid > div:first-child { columns: 2 720px; column-gap: 20px; } .rp-box { break-inside: avoid; } }
+
+
+@media (min-width: 1441px) {
+  .fx-grid { grid-template-columns: clamp(280px, 13vw, 360px) minmax(0, 1fr); }
+  #fx-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 620px), 1fr)); column-gap: 12px; align-items: start; }
+  #fx-tree { height: clamp(220px, 10vw, 400px); }
+  .fx-centers { grid-template-columns: repeat(auto-fill, minmax(clamp(270px, 12vw, 380px), 1fr)); }
+}
+
+
+@media (min-width: 1800px) {
+  .std-body { max-width: none; columns: 34em; column-gap: 56px; }
+  .std-body section { padding-bottom: 24px; break-inside: avoid; }   
+  .std-body h2 { break-after: avoid; }
+  .std-body p, .std-body li, .rulebox, .sources li { break-inside: avoid; }
+  .sources { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+}
+
+
+
+@media (min-width: 2200px) {
+  #vz-grid { display: flex; flex-wrap: wrap; column-gap: 40px; align-items: flex-start; --vz-cb: calc(.8 * clamp(270px, 12vw, 440px)); }
+  
+  #vz-grid .vz-sec { --n: 1; flex: var(--n) 1 calc(var(--n) * var(--vz-cb) + (var(--n) - 1) * 12px); min-width: 0; max-width: 100%; }
+  #vz-grid .vz-sec:has(.vz-card:nth-child(2)) { --n: 2; } #vz-grid .vz-sec:has(.vz-card:nth-child(3)) { --n: 3; }
+  #vz-grid .vz-sec:has(.vz-card:nth-child(4)) { --n: 4; } #vz-grid .vz-sec:has(.vz-card:nth-child(5)) { --n: 5; }
+  #vz-grid .vz-sec:has(.vz-card:nth-child(6)) { --n: 6; } #vz-grid .vz-sec:has(.vz-card:nth-child(7)) { --n: 7; }
+  #vz-grid .vz-sec:has(.vz-card:nth-child(8)) { --n: 8; } #vz-grid .vz-sec:has(.vz-card:nth-child(9)) { --n: 9; }
+  #vz-grid .vz-sec:has(.vz-card:nth-child(10)) { --n: 10; } #vz-grid .vz-sec:has(.vz-card:nth-child(11)) { --n: 11; }
+  #vz-grid .vz-sec:has(.vz-card:nth-child(12)) { --n: 12; }
+  #vz-grid .vz-sec .vz-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--vz-cb)), 1fr)); gap: 12px; }
+  #vz-grid .vz-sec .vz-card { width: auto; min-width: 0; }
+}
+
+@media (min-width: 1800px) { .std { grid-template-columns: minmax(0, 1fr); } .std .toc { display: none; } }
+@media (min-width: 3400px) { .std-body { columns: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(30em, 1fr)); gap: 0 56px; align-items: start; } }
+
+@media (min-width: 3400px) { .rp-grid > div:first-child { columns: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(600px, 1fr)); gap: 0 20px; align-items: start; }
+  .rp-box { break-inside: avoid; } }
+.rp-box td:first-child { white-space: nowrap; }
+
+@media (min-width: 2200px) {
+  #records .items { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #records .item.wide { grid-column: span 2; }
+  #records .item.wide p { max-width: none; columns: 2 34ch; column-gap: 32px; }
+}
+
+@media (min-width: 1441px) { #ov-flow-c > svg { width: 100%; max-height: calc(100vh - 240px); } }
+
+@media (min-width: 3400px) {
+  .kpi-hero h1 { font-size: clamp(60px, 1.6vw, 96px); }
+  .kpi-hero .sub { font-size: 22px; max-width: 60ch; }
+  .kpi-hero .hk .v { font-size: 80px; }
+  .kpi-hero .hk .l { font-size: 16px; }
+}
+
+.fx-tn { overflow-wrap: normal; word-break: normal; hyphens: auto; }
+@media (min-width: 1441px) { #fx-tree { height: clamp(260px, 12vw, 440px); } }
+
+@media (min-width: 1200px) and (max-width: 1440px) {
+  #fx-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); column-gap: 12px; align-items: start; }
+}
+
+
+#records .items > .item:last-child { grid-column: 1 / -1; }
+@media (min-width: 2200px) { #records .items > .item:last-child { grid-column: span 2; } }
+
+
+:root { --tk-bg: var(--strip-bg); --tk-ink: var(--strip-ink); --tk-ink-2: var(--strip-ink-2); --tk-accent: #ff8a5c; --tk-line: rgba(255, 255, 255, .4); --tk-edge: #000000; }
+
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --tk-bg: var(--stage, #05070b); --tk-accent: #ff8a5c; --tk-line: rgba(255, 255, 255, .4); --tk-edge: var(--rule); } }
+:root[data-theme="dark"] { --tk-bg: var(--stage, #05070b); --tk-accent: #ff8a5c; --tk-line: rgba(255, 255, 255, .4); --tk-edge: var(--rule); }
+.tk { background: var(--tk-bg); color: var(--tk-ink); border-bottom: 1px solid var(--tk-edge); font-size: 13.5px; line-height: 1.3; }
+.tk ~ main { --tk-h: 41px; }
+.tk-in { display: flex; align-items: center; gap: 14px; height: 40px; }
+
+.tk .tk-lab { flex: none; margin: 0; font-size: 11px; color: var(--tk-accent); white-space: nowrap; }
+.tk .tk-lab::before { background: var(--tk-accent); }
+.tk-btn {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 76px; height: 26px; margin-bottom: 0; padding: 0 11px 0 9px;
+  background: none; color: var(--tk-ink); border: 1px solid var(--tk-line); border-radius: 999px; font: 600 12px/1 var(--text); cursor: pointer;
+}
+.tk-btn[hidden] { display: none; }
+.tk-btn svg { width: 11px; height: 11px; }
+.tk-btn .tk-il, .tk-btn.paused .tk-ip { display: none; }
+.tk-btn.paused .tk-il { display: block; }
+.tk-btn:hover { border-color: var(--tk-ink); }
+.tk-view { flex: 1 1 0; min-width: 0; height: 100%; padding-top: var(--tk-sb, 0px); overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--tk-line) transparent; }
+.tk-sbp { scrollbar-width: thin; }   
+@supports selector(::-webkit-scrollbar) {
+  .tk-view, .tk-sbp { scrollbar-width: auto; scrollbar-color: auto; }
+  .tk-view::-webkit-scrollbar, .tk-sbp::-webkit-scrollbar { height: 4px; width: 4px; }
+  .tk-view::-webkit-scrollbar-track { background: transparent; }
+  .tk-view::-webkit-scrollbar-thumb { background: var(--tk-line); border-radius: 2px; }
+}
+.tk.on .tk-view { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 40px), transparent); }
+.tk.on.held .tk-view { overflow-x: auto; }   
+
+.tk.on:not(.held) .tk-view { padding-bottom: var(--tk-sb, 0px); }
+
+.tk.on .tk-track { padding-left: 18px; }
+.tk-track { display: flex; width: max-content; height: 100%; }
+.tk-list { display: flex; align-items: center; height: 100%; margin: 0; padding: 0; list-style: none; }
+.tk-list li { position: relative; flex: none; display: flex; align-items: center; height: 100%; padding-right: 34px; white-space: nowrap; }
+.tk-list li::after { content: ""; position: absolute; right: 15px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: var(--tk-ink-2); }
+.tk:not(.on) .tk-list li:last-child { padding-right: 2px; }
+.tk:not(.on) .tk-list li:last-child::after { content: none; }
+.tk-list a { display: inline-block; line-height: 28px; padding: 0 2px; color: var(--tk-ink); text-decoration: none; border-radius: 4px; }
+.tk-list a:hover .tk-t { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.tk-list time, .tk-n { color: var(--tk-accent); font-weight: 650; font-variant-numeric: tabular-nums; }
+.tk-s, .tk-o { color: var(--tk-ink-2); }
+.tk-x { width: 10px; height: 10px; margin-left: 6px; vertical-align: -1px; color: var(--tk-ink-2); }   
+
+.tk-src { flex: none; margin: 0; padding-left: 14px; border-left: 1px solid var(--tk-line); font-size: 12.5px; line-height: 18px; color: var(--tk-ink-2); white-space: nowrap; }
+.tk :focus-visible { outline-color: var(--tk-accent); outline-offset: 2px; }
+.tk-list a:focus-visible { outline-offset: -2px; }   
+@media (prefers-reduced-motion: reduce) { .tk-copy { display: none; } }
+@media (forced-colors: active) { .tk-list li::after, .tk .tk-lab::before { forced-color-adjust: none; background: CanvasText; } }   
+@media (max-width: 640px) {   
+  .tk-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 26px 34px; gap: 0 10px; height: auto; }
+  .tk .tk-lab { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+  .tk-btn { grid-column: 2; grid-row: 1; height: 24px; margin-bottom: 0; }   
+  .tk-view { grid-column: 1 / -1; grid-row: 2; }
+  .tk-list a { line-height: 24px; }
+  .tk-src { display: none; }
+  .tk ~ main { --tk-h: 61px; }
+}
+@media print { .tk { display: none; } }
+
+
+.home-sec { margin-top: 56px; }
+.home > :last-child { margin-bottom: 56px; }
+.home-head { margin: 0 0 18px; }
+
+.kpi-hero.home-hero { margin: 22px 0 0; }
+.kpi-hero.home-hero, .kpi-hero.home-hero .ov { min-height: clamp(520px, calc(100vh - 290px), 760px); }
+.kpi-hero.home-hero .ov { justify-content: center; }
+.kpi-hero.home-hero canvas { --hero-cx: .70; }
+.home-hero-t { max-width: 44%; }
+.kpi-hero.home-hero .eyebrow { color: var(--stage-muted, #8da0b8); font-size: 11.5px; font-weight: 600; letter-spacing: .14em; }
+.kpi-hero.home-hero h1 { max-width: none; margin: 16px 0 0; font: 600 clamp(36px, 4.1vw, 58px)/1.06 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+.home-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.hbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .34); background: rgba(13, 17, 24, .6); color: #f2f4f8; font: 600 15px/1.2 var(--text);
+  text-decoration: none; white-space: nowrap; pointer-events: auto; }
+.hbtn:hover { border-color: #ffffff; }
+.hbtn.hbtn-1 { background: #ff8a5c; border-color: #ff8a5c; color: #111111; }
+.hbtn.hbtn-1:hover { background: #ffa47f; border-color: #ffa47f; }
+.kpi-hero .hbtn:focus-visible { outline: 2px solid #ff8a5c; outline-offset: 3px; }
+#home-hero-tip { position: absolute; z-index: 3; max-width: 320px; padding: 8px 10px; border-radius: 8px; background: rgba(10, 16, 28, .95); color: #eef2f8;
+  border: 1px solid rgba(255, 255, 255, .2); font: 12.5px/1.4 var(--text); pointer-events: none; box-shadow: 0 6px 20px rgba(0, 0, 0, .4); }
+#home-hero-tip b { display: block; font-size: 13px; margin-bottom: 2px; }
+#home-hero-tip .m { color: #b9c3d3; margin-top: 2px; }
+#home-hero-tip[hidden] { display: none; }
+@media print { #home-hero-tip { display: none; } .hbtn { background: none; color: var(--ink); border-color: var(--rule); } }
+
+.home-why .rim-body p { max-width: 64ch; }
+
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.tile { display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 16px; min-width: 0; }
+.tile p { margin: 0; }
+.tile .tv { font: 650 32px/1.05 var(--display); letter-spacing: -.015em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.tile-first .tv { color: var(--accent-big); }
+.tile .tl { font-size: 14.5px; line-height: 1.4; font-weight: 600; color: var(--ink); }
+.tile .ts { font-size: 12.5px; line-height: 1.45; color: var(--ink-3); }
+.tile .tsrc { margin-top: auto; padding-top: 6px; font-size: 12.5px; line-height: 1.4; color: var(--ink-3); }
+.tile .tsrc a, .tdef a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.tsrc .nw { white-space: nowrap; } .tsrc .nw a { white-space: normal; }   
+.tdef a.nw, .home-hero-t .eyebrow .nw { white-space: nowrap; }   
+.tdef { font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.tdef summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 24px; font-weight: 600; color: var(--ink-2); }
+.tdef p { margin: 4px 0 0; }
+
+@media (min-width: 901px) { .home-btns { flex-wrap: nowrap; width: max-content; } }
+@media (min-width: 641px) and (max-width: 900px) { .home-btns { width: max(100%, 340px); } }
+
+.home-how .eyebrow { margin-bottom: 14px; }
+.how-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.how-card { display: flex; flex-direction: column; gap: 8px; min-height: 150px; padding: 22px 24px; color: var(--ink); text-decoration: none; }
+.how-card:hover { border-color: var(--ink-3); }
+.how-t { font: 700 19px/1.3 var(--display); letter-spacing: -.01em; }
+.how-d { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+
+.scope-foot { margin: 10px 6px 4px; }
+.scope-foot[hidden] { display: none; }
+
+.scope-end { position: sticky; bottom: -10px; margin: 0 -12px -10px; padding: 2px 12px 10px; background: var(--card); border-radius: 0 0 12px 12px; }
+@media (max-width: 1180px) {
+  .home-hero-t { max-width: 55%; }
+  .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tile-first { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .kpi-hero.home-hero canvas { -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 36%, #000 64%); mask-image: linear-gradient(90deg, transparent 0, transparent 36%, #000 64%); }
+  .kpi-hero.home-hero .ov { padding: 32px 24px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .how-cards { grid-template-columns: minmax(0, 1fr); }
+  .how-card { min-height: 96px; }
+}
+
+@media (max-width: 640px) {
+  .home-sec { margin-top: 40px; }
+  .home > :last-child { margin-bottom: 40px; }
+  .kpi-hero.home-hero { margin-top: 16px; }
+  .kpi-hero.home-hero, .kpi-hero.home-hero .ov { min-height: 0; }
+  .kpi-hero.home-hero canvas { position: relative; display: block; width: 100%; height: 220px; -webkit-mask-image: none; mask-image: none; --hero-cx: .5; }
+  .kpi-hero.home-hero .ov { display: block; padding: 18px 16px 20px; }
+  .home-hero-t { max-width: none; }
+  .kpi-hero.home-hero .eyebrow { font-size: 11px; }
+  .kpi-hero.home-hero h1 { margin-top: 10px; font-size: 30px; line-height: 1.1; }
+  .home-btns { flex-direction: column; gap: 10px; margin-top: 18px; }
+  .hbtn { width: 100%; }
+  .tiles { gap: 12px; }
+  .tile { padding: 14px 14px 12px; }
+  .tile .tv { font-size: 28px; }
+  .tile-first .tv { font-size: 36px; }
+  .tile .tl { font-size: 13.5px; }
+  .tdef summary { min-height: 44px; }   
+  .tile .tsrc a { display: inline-flex; align-items: center; min-height: 44px; }
+  #scope-go { min-height: 44px; padding: 0 16px; font-size: 14px; }
+  .sources b a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }   
+}
+@media (min-width: 1800px) { .tile .tv { font-size: clamp(32px, .9vw + 16px, 56px); } }
+
+@media (min-width: 3400px) {
+  .home-sec { margin-top: 72px; }
+  .home > :last-child { margin-bottom: 72px; }
+  .kpi-hero.home-hero, .kpi-hero.home-hero .ov { min-height: min(calc(100vh - 300px), 1200px); }
+  .kpi-hero.home-hero .ov { display: flex; }
+  .kpi-hero.home-hero .ov > div { display: block; grid-column: auto; grid-row: auto; }
+  .kpi-hero.home-hero canvas { --hero-cx: .6; -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 22%, #000 40%); mask-image: linear-gradient(90deg, transparent 0, transparent 22%, #000 40%); }
+  .home-hero-t { max-width: 30%; }
+  .kpi-hero.home-hero h1 { font-size: clamp(60px, 1.6vw, 96px); }
+  .hbtn { min-height: 52px; padding: 0 26px; font-size: 17px; }
+  .home-why h2 { font-size: 40px; }
+  .home-why .rim-body p { font-size: 19px; }
+  .home-why .rim-body .rim-lede { font-size: 26px; }
+  .tile .tv { font-size: 56px; }
+  .tile .tl { font-size: 17px; } .tile .ts, .tile .tsrc, .tdef { font-size: 14px; }
+  .how-card { min-height: 180px; }
+}
+
+html[data-band-off] .tk { display: none !important; }
+html[data-band-off] .tk ~ main { --tk-h: 0px; }
+
+html:not([data-nav~="va"]) [data-only="va"], html[data-nav~="va"] [data-only="nasa"] { display: none !important; }
+html[data-nav~="va"][data-nav~="nasa"] span[data-only="va"] { display: none !important; }
+html[data-nav~="va"][data-nav~="nasa"] span[data-only="nasa"] { display: inline !important; }
+
+.home-brand { display: flex; align-items: center; gap: 16px; margin: 0 0 24px; color: #ededea; }
+.home-brand .mark { width: 68px; height: 68px; margin-left: -9px; color: #ededea; }
+.home-brand .mark .m-a { fill: #ff8a5c; }
+.home-brand .mark .m-b { fill: #5b8dff; }
+.home-brand .word { font-size: 44px; }
+.home-brand .word .rim { color: #ededea; }
+.home-brand .word .tm { color: #b6c4d6; }
+@media (max-width: 640px) { .home-brand { gap: 12px; margin-bottom: 12px; } .home-brand .mark { width: 50px; height: 50px; margin-left: -6px; } .home-brand .word { font-size: 32px; } }
+@media (min-width: 3400px) { .home-brand { gap: 22px; margin-bottom: 34px; } .home-brand .mark { width: 100px; height: 100px; margin-left: -13px; } .home-brand .word { font-size: 64px; } } @media (prefers-color-scheme: dark) { } @media (prefers-color-scheme: dark) { }
+#popfail{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483000;width:min(560px,calc(100vw - 24px));box-sizing:border-box;padding:10px 12px;border-radius:10px;background:#111827;color:#f9fafb;font:13.5px/1.4 Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}#popfail[hidden]{display:none}#popfail p{margin:0 0 6px}#popfail .pf-row{display:flex;gap:6px;align-items:center}#popfail input{flex:1;min-width:0;font:inherit;padding:5px 8px;border-radius:6px;border:1px solid #4b5563;background:#1f2937;color:#f9fafb}#popfail button{font:600 13px/1 Inter,system-ui,sans-serif;padding:7px 11px;border-radius:6px;border:1px solid #6b7280;background:#374151;color:#f9fafb;cursor:pointer}#popfail .pf-x{padding:7px 9px}
+
+.scope-on>[data-show]{display:none}html:not([data-shown]) .scope-on>[data-show="va"],html[data-shown="va"] .scope-on>[data-show="va"],html[data-shown="nasa"] .scope-on>[data-show="nasa"],html[data-shown="va nasa"] .scope-on>[data-show="va nasa"]{display:inline}
+
+.sp-findw { padding: 0 6px 10px; }
+.sp-find { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper, var(--card)); color: var(--ink); }
+.sp-find:focus-visible { outline: 2px solid var(--accent-big); outline-offset: 1px; }
+.sp-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 2px; padding-left: calc(var(--lv) * 16px); border-radius: 8px; }
+.sp-row:hover { background: var(--hover); }
+.sp-row[hidden], .sp-kids[hidden], .scope-panel [hidden] { display: none; }
+.sp-row .sp-lab:hover { background: none; }
+.sp-lab { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 6px; font-size: 14px; line-height: 1.3; cursor: pointer; min-width: 0; }
+.sp-lab input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent-big); }
+.sp-c { font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sp-tw { width: 26px; height: 26px; display: inline-grid; place-items: center; border: 0; background: none; color: var(--ink-2); border-radius: 6px; padding: 0; cursor: pointer; }
+button.sp-tw:hover { background: var(--hover); color: var(--ink); }
+.sp-tw svg { width: 12px; height: 12px; transition: transform .15s; }
+.sp-tw[aria-expanded="true"] svg { transform: rotate(90deg); }
+.sp-only { font: 600 12px/1 var(--text); border: 1px solid var(--rule); background: var(--card); color: var(--ink-2); border-radius: 999px; padding: 5px 9px; margin-right: 4px; cursor: pointer; opacity: 0; }
+.sp-only:hover { border-color: var(--ink-3); color: var(--ink); }
+.sp-row:hover .sp-only, .sp-row:focus-within .sp-only { opacity: 1; }
+.sp-grey .sp-n, .sp-grey .sp-c { color: var(--ink-3); }
+.sp-ag .sp-lab { font-weight: 600; }
+.scope-part { display: inline-block; max-width: min(46vw, 420px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+html[data-parts] .scope-btn .scope-on { display: none; }
+.scope-panel.sp-wide { width: min(1560px, calc(100vw - 64px)); max-height: min(78vh, 980px); }
+.sp-wide .sp-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px 14px; align-items: start; }
+.sp-wide .sp-cols > .sp-row { grid-column: auto; }
+.sp-wide .sp-kids:not([hidden]) + .sp-row.sp-ag { position: sticky; bottom: 0; z-index: 1; background: var(--card); box-shadow: 0 -1px 0 var(--rule); }
+.sp-wide .sp-col > .sp-row { padding-left: 0; border-bottom: 1px solid var(--rule); border-radius: 8px 8px 0 0; margin-bottom: 2px; }
+.sp-wide .sp-col > .sp-row > .sp-tw { visibility: hidden; }
+.sp-wide .sp-col .sp-kids .sp-row { padding-left: calc((var(--lv) - 2) * 16px); }
+@media (min-width: 2200px) { .scope-panel.sp-wide { width: min(2200px, calc(100vw - 96px)); } }
+@media (hover: none), (max-width: 640px) { .sp-only { opacity: 1; } }
+@media (max-width: 640px) {
+  .sp-row { grid-template-columns: 44px minmax(0, 1fr) auto; padding-left: calc(var(--lv) * 10px); }
+  .sp-tw { width: 44px; height: 44px; }
+  .sp-lab { min-height: 44px; box-sizing: border-box; }
+  .sp-only { min-height: 44px; padding: 0 12px; }
+  .sp-find { min-height: 44px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .sp-tw svg { transition: none; } }
+.tk [data-b]{display:none}html:not([data-band]) .tk [data-b="va"],html[data-band="va"] .tk [data-b="va"],html[data-band="nasa"] .tk [data-b="nasa"],html[data-band="va nasa"] .tk [data-b="va nasa"]{display:inline}html:not([data-band]) .tk-list>li:not([data-ag="va"]),html[data-band]:not([data-band~="va"]) .tk-list>li[data-ag="va"],html[data-band]:not([data-band~="nasa"]) .tk-list>li[data-ag="nasa"]{display:none}html:not([data-band]) .tk:not(.on) .tk-list>li:not(:has(~ li:is([data-ag="va"]))),html[data-band="va"] .tk:not(.on) .tk-list>li:not(:has(~ li:is([data-ag="va"]))),html[data-band="nasa"] .tk:not(.on) .tk-list>li:not(:has(~ li:is([data-ag="nasa"]))),html[data-band="va nasa"] .tk:not(.on) .tk-list>li:not(:has(~ li:is([data-ag="va"],[data-ag="nasa"]))){padding-right:2px}html:not([data-band]) .tk:not(.on) .tk-list>li:not(:has(~ li:is([data-ag="va"])))::after,html[data-band="va"] .tk:not(.on) .tk-list>li:not(:has(~ li:is([data-ag="va"])))::after,html[data-band="nasa"] .tk:not(.on) .tk-list>li:not(:has(~ li:is([data-ag="nasa"])))::after,html[data-band="va nasa"] .tk:not(.on) .tk-list>li:not(:has(~ li:is([data-ag="va"],[data-ag="nasa"])))::after{content:none}.tk-ag{display:none;margin-right:8px;padding:0 5px;border:1px solid var(--tk-line);border-radius:3px;color:var(--tk-ink);font-size:10.5px;font-weight:650;letter-spacing:.05em;line-height:16px;vertical-align:1px}html[data-band="va nasa"] .tk-ag{display:inline-block}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-in">
+  <a class="brand" href="index.html" aria-label="FedRIM, Federal Research and Innovation Mapped: home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="m-line" d="M7.5 26C7.5 14 11 6.5 21 6.5"/><path class="m-line" d="M7.5 26C8 20 10.5 16.5 16 16.5"/><circle class="m-o" cx="7.5" cy="26" r="3.4"/><circle class="m-a" cx="24.3" cy="6.5" r="3.6"/><circle class="m-b" cx="19" cy="16.5" r="2.9"/></svg><span class="brand-text"><span class="word"><svg class="logof" viewBox="5.620 4.620 20.561 25.261" style="height:0.7508em;width:0.6111em;vertical-align:-0.0119em" aria-hidden="true"><path d="M7.5 28 L7.5 26 C7.5 14 11 6.5 21 6.5 L24.3 6.5" stroke-width="2.961"/><path d="M7.5 26 C8 20 10.5 16.5 16 16.5 L19 16.5" stroke-width="2.961"/></svg><span class="vh">F</span>ed<span class="rim">RIM</span><sup class="tm" title="Trademark">™</sup></span><span class="full">Federal Research and Innovation Mapped</span></span></a>
+  <div class="brand-sub"><span class="tagline">Federal research, contracts and inventions.</span></div>
+  <nav class="nav" aria-label="Sections"><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h5v-6h3v6h5V10"/></svg><span>Home</span></a><a href="overview.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span>Overview</span></a><a href="map.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></a><a href="records.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Records</span></a><a href="visuals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg><span>Visuals</span></a><a href="money.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M15 11.5c3.3.2 6 1.4 6 3V18c0 1.7-2.7 3-6 3-1.6 0-3-.3-4.1-.8"/></svg><span>Funded by You</span></a><a href="standards.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19V5M8 7h8M8 11h6"/></svg><span>Standards</span></a></nav>
+  <button class="theme" type="button" title="Light, dark or automatic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg><span>Auto</span></button>
+</div></header>
+<div class="scope"><div class="wrap scope-in"><span class="scope-lab" id="scope-lab">Agencies</span><div class="scope-pick"><button class="scope-btn" type="button" aria-expanded="false" aria-controls="scope-panel" aria-describedby="scope-lab"><span class="scope-on"><span data-show="va">VA</span><span data-show="nasa">NASA</span><span data-show="va nasa">VA and NASA</span></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="scope-panel" id="scope-panel" hidden><fieldset><legend>Show records from</legend><label class="scope-opt"><input type="checkbox" name="agency" value="va" autocomplete="off" checked><span>Department of Veterans Affairs (VA)</span></label><label class="scope-opt"><input type="checkbox" name="agency" value="nasa" autocomplete="off"><span>National Aeronautics and Space Administration (NASA)</span></label></fieldset></div></div></div></div>
+<section class="tk" aria-labelledby="tk-lab"><div class="wrap tk-in"><span class="eyebrow tk-lab" id="tk-lab"><span data-b="va">Newly issued to VA</span><span data-b="nasa">Newly issued to NASA</span><span data-b="va nasa">Newly issued to VA and NASA</span></span><button class="tk-btn" type="button" aria-label="Pause" hidden><svg class="tk-ip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14" stroke-width="3.4"/></svg><svg class="tk-il" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5v15L20 12z" fill="currentColor" stroke-width="1.6"/></svg><span>Pause</span></button><div class="tk-view"><div class="tk-track"><ul class="tk-list"><li data-ag="va"><a href="patent/US20240242344.html"><span class="tk-ag">VA</span><time datetime="2026-12-01">Dec 1, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,818,475</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">AUTOMATED ANALYSIS OF COMPUTERIZED MORPHOLOGICAL FEATURES OF CELL CLUSTERS ASSOCIATED WITH MALIGNANCY ON BILE DUCT BRUSHING IMAGES</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-o">with Case Western Reserve University</span></a></li><li data-ag="va"><a href="patent/US20220054311.html"><span class="tk-ag">VA</span><time datetime="2026-12-01">Dec 1, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,814,010</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">Eye Drop Dispensing Apparatus</span></a></li><li data-ag="nasa"><a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12814578" target="_blank" rel="noopener"><span class="tk-ag">NASA</span><time datetime="2026-12-01">Dec 1, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,814,578</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">FRICTION STIR EXTRUSION SYSTEM AND METHOD</span><svg class="tk-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18"/></svg></a></li><li data-ag="va"><a href="patent/US20240290473.html"><span class="tk-ag">VA</span><time datetime="2026-11-24">Nov 24, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,810,997</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">BIOPSY-FREE IN VIVO VIRTUAL HISTOLOGY OF TISSUE USING DEEP LEARNING</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-o">with Regents of the University of California</span></a></li><li data-ag="va"><a href="patent/US20230285217.html"><span class="tk-ag">VA</span><time datetime="2026-11-24">Nov 24, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,806,110</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">Magnetic Device for Ambulatory Gait Control</span></a></li><li data-ag="va"><a href="patent/US20230404824.html"><span class="tk-ag">VA</span><time datetime="2026-11-24">Nov 24, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,806,092</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">WHEEL CHAIR MULTI-MOUNT ACCESSORY</span></a></li><li data-ag="va"><a href="patent/US20240366288.html"><span class="tk-ag">VA</span><time datetime="2026-11-24">Nov 24, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,805,925</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">PERCUTANEOUS CUTTER FOR REMOVING DISEASED HEART VALVE LEAFLETS AND RELATED SYSTEMS AND METHODS</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-o">with Regents of the University of California</span></a></li><li data-ag="nasa"><a href="nasa/patent/US12806867.html"><span class="tk-ag">NASA</span><time datetime="2026-11-24">Nov 24, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,806,867</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">COMPOSITE PARTS WITH STITCHING</span></a></li><li data-ag="va"><a href="patent/US20240409176.html"><span class="tk-ag">VA</span><time datetime="2026-11-17">Nov 17, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,797,285</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">MOBILITY DEVICE</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-o">with Regents of the University of Minnesota</span></a></li><li data-ag="va"><a href="patent/US20230346405.html"><span class="tk-ag">VA</span><time datetime="2026-11-17">Nov 17, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,797,095</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">Clot Disruptor And Systems And Methods Of Using Same</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-o">with Board of Regents of the University System of Georgia by and on Behalf of Augusta University</span></a></li><li data-ag="va"><a href="patent/US20230126533.html"><span class="tk-ag">VA</span><time datetime="2026-11-10">Nov 10, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,788,799</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">Method of treating an inflammatory disorder</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-o">with University of Miami</span></a></li><li data-ag="va"><a href="patent/US20260114649.html"><span class="tk-ag">VA</span><time datetime="2026-11-10">Nov 10, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,788,169</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">SLEEVE FOR DONNING GARMENT ON RESIDUAL LIMB</span></a></li><li data-ag="va"><a href="patent/US20250069290.html"><span class="tk-ag">VA</span><time datetime="2026-11-03">Nov 3, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,784,311</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">FUSION OF DEEP-LEARNING BASED IMAGE RECONSTRUCTION WITH NOISY IMAGE MEASUREMENTS</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-o">with Regents of the University of California</span></a></li><li data-ag="va"><a href="patent/US20250252561.html"><span class="tk-ag">VA</span><time datetime="2026-11-03">Nov 3, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,784,211</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">RETINAL DISTANCE-SCREENING USING MACHINE LEARNING</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-o">with University of Miami</span></a></li><li data-ag="va"><a href="patent/US12781286.html"><span class="tk-ag">VA</span><time datetime="2026-11-03">Nov 3, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,781,286</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">METHODS TO DETECT AND TREAT SARS-COV-2 (COVID19) INFECTION</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-o">with Duke University</span></a></li><li data-ag="va"><a href="patent/US20250277016.html"><span class="tk-ag">VA</span><time datetime="2026-11-03">Nov 3, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,780,906</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">ANTIBODIES AND METHODS OF USE</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-o">with Research Foundation for the State University of New York</span></a></li><li data-ag="va"><a href="patent/US20250041366.html"><span class="tk-ag">VA</span><time datetime="2026-11-03">Nov 3, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,778,997</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">BACTERIOPHAGE COMPOSITIONS AND METHODS FOR TREATMENT OF BACTERIAL INFECTIONS</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-o">with Baylor College of Medicine</span></a></li><li data-ag="va"><a href="patent/US20230040418.html"><span class="tk-ag">VA</span><time datetime="2026-10-27">Oct 27, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,774,303</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">COMPOSITIONS AND METHODS FOR IN SITU-FORMING GELS FOR WOUND HEALING AND TISSUE REGENERATION</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-o">with Board of Trustees of the Leland Stanford Junior University</span></a></li><li data-ag="va"><a href="patent/US20250073129.html"><span class="tk-ag">VA</span><time datetime="2026-10-20">Oct 20, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,766,074</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">Medication Container And Lid Therefor</span></a></li><li data-ag="va"><a href="patent/US20250032127.html"><span class="tk-ag">VA</span><time datetime="2026-10-20">Oct 20, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,765,881</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">Patient Specific Instrumentation For Surgical Implantation Of A Femoral Component</span></a></li><li data-ag="va"><a href="patent/US20250248603.html"><span class="tk-ag">VA</span><time datetime="2026-10-13">Oct 13, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,758,103</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">Apparatus and Method for Characterizing Arterial Stiffness</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-o">with Wisconsin Alumni Research Foundation</span></a></li><li data-ag="nasa"><a href="nasa/patent/US12763173.html"><span class="tk-ag">NASA</span><time datetime="2026-10-13">Oct 13, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,763,173</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">Determining Molecules to Implement in Refrigeration Systems</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-o">with Nissan North America, Inc.</span></a></li><li data-ag="nasa"><a href="nasa/patent/US12762494.html"><span class="tk-ag">NASA</span><time datetime="2026-10-13">Oct 13, 2026</time> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-n">US 12,762,494</span> <span class="tk-s" aria-hidden="true">·</span> <span class="tk-t">SYSTEM AND METHODS FOR RISK AND RISK PRECURSOR IDENTIFICATION IN COMMERCIAL AVIATION OPERATIONS</span></a></li></ul></div></div><span class="tk-src"><span data-b="va">USPTO, read Dec 1, 2026</span><span data-b="nasa">USPTO, read Dec 7, 2026</span><span data-b="va nasa">USPTO, read Dec 1 and Dec 7, 2026</span></span></div></section>
+<button class="drawer-tab" type="button" aria-controls="drawer" aria-expanded="false" title="All sections"><span class="vh">All sections</span><svg viewBox="0 0 12 24" aria-hidden="true"><path d="M3 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<nav class="drawer" id="drawer" aria-label="All sections"><div class="drawer-head"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="m-line" d="M7.5 26C7.5 14 11 6.5 21 6.5"/><path class="m-line" d="M7.5 26C8 20 10.5 16.5 16 16.5"/><circle class="m-o" cx="7.5" cy="26" r="3.4"/><circle class="m-a" cx="24.3" cy="6.5" r="3.6"/><circle class="m-b" cx="19" cy="16.5" r="2.9"/></svg><span class="brand-text"><span class="word"><svg class="logof" viewBox="5.620 4.620 20.561 25.261" style="height:0.7508em;width:0.6111em;vertical-align:-0.0119em" aria-hidden="true"><path d="M7.5 28 L7.5 26 C7.5 14 11 6.5 21 6.5 L24.3 6.5" stroke-width="2.961"/><path d="M7.5 26 C8 20 10.5 16.5 16 16.5 L19 16.5" stroke-width="2.961"/></svg><span class="vh">F</span>ed<span class="rim">RIM</span><sup class="tm" title="Trademark">™</sup></span></span><button class="drawer-x" type="button" aria-label="Close">×</button></div><div class="drawer-links"><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h5v-6h3v6h5V10"/></svg><span>Home</span></a><a href="overview.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span>Overview</span></a><a href="map.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span>Map</span></a><a href="records.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Records</span></a><a href="records.html#tab=patents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Patent finder</span></a><a href="records.html#view=centers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2 8 2v16"/><path d="M9 21v-5h6v5M9 8h1M14 8h1M9 12h1M14 12h1M2 21h20"/></svg><span><span data-only="va">Medical centers</span><span data-only="nasa">Centers</span></span></a><a href="records.html#view=tech"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg><span>Technology</span></a><a href="records.html#view=charts" data-only="va"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg><span>Charts</span></a><a href="visuals.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg><span>Visuals</span></a><a href="money.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M15 11.5c3.3.2 6 1.4 6 3V18c0 1.7-2.7 3-6 3-1.6 0-3-.3-4.1-.8"/></svg><span>Funded by You</span></a><a href="standards.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19V5M8 7h8M8 11h6"/></svg><span>Standards</span></a><a href="standards.html#corrections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Send a record</span></a></div></nav>
+<main id="main" tabindex="-1">
+<section class="wrap ov-both">
+  <div class="card vcard"><table class="ov-figs"><thead><tr><td></td><th class="num" scope="col">VA</th><th class="num" scope="col">NASA</th></tr></thead><tbody><tr><th scope="row">Records</th><td class="num">1,880</td><td class="num">2,431</td></tr><tr><th scope="row">Granted patents</th><td class="num">1,241</td><td class="num">2,176</td></tr><tr><th scope="row">Published applications</th><td class="num">638</td><td class="num">255</td></tr><tr><th scope="row">Statutory invention registrations</th><td class="num">1</td><td class="num">0</td></tr><tr><th scope="row">In force</th><td class="num">846</td><td class="num">877</td></tr><tr><th scope="row">Partner organizations</th><td class="num">108</td><td class="num">152</td></tr><tr><th scope="row">Centers</th><td class="num">78</td><td class="num">10</td></tr></tbody></table></div>
+  <div class="card vcard"><h2 id="ov-shared-h">Partners they share</h2><table class="sortable"><thead><tr><th>Partner</th><th class="num">VA records</th><th class="num">NASA records</th></tr></thead><tbody><tr><td>Regents of the University of California</td><td class="num">258</td><td class="num">3</td></tr><tr><td>Board of Trustees of the Leland Stanford Junior University</td><td class="num">147</td><td class="num">3</td></tr><tr><td>University of South Florida</td><td class="num">68</td><td class="num">5</td></tr><tr><td>Case Western Reserve University</td><td class="num">40</td><td class="num">3</td></tr><tr><td>Regents of the University of Minnesota</td><td class="num">21</td><td class="num">2</td></tr><tr><td>Board of Trustees of the University of Illinois</td><td class="num">18</td><td class="num">1</td></tr><tr><td>Arizona Board of Regents on Behalf of the University of Arizona</td><td class="num">15</td><td class="num">1</td></tr><tr><td>President and Fellows of Harvard College</td><td class="num">11</td><td class="num">1</td></tr><tr><td>Board of Trustees of the University of Arkansas</td><td class="num">9</td><td class="num">1</td></tr><tr><td>University of Florida Research Foundation, Inc.</td><td class="num">1</td><td class="num">8</td></tr><tr><td>George Washington University</td><td class="num">3</td><td class="num">1</td></tr><tr><td>Rochester Institute of Technology</td><td class="num">1</td><td class="num">3</td></tr><tr><td>Texas A&amp;M University System</td><td class="num">1</td><td class="num">3</td></tr><tr><td>Georgia Tech Research Corporation</td><td class="num">1</td><td class="num">2</td></tr><tr><td>Johns Hopkins University</td><td class="num">1</td><td class="num">1</td></tr><tr><td>Trustees of Dartmouth College</td><td class="num">1</td><td class="num">1</td></tr><tr><td>University of Massachusetts</td><td class="num">1</td><td class="num">1</td></tr></tbody></table></div>
+</section>
+<div class="wrap ov-ag" data-for="va"><h2>Department of Veterans Affairs (VA)</h2></div>
+<div id="view-overview" class="on" data-for="va">
+<div class="wrap">
+  <div class="kpi-hero" id="ov-hero"><canvas id="ov-hero-c" aria-hidden="true"></canvas><div class="ov"><div><div class="eyebrow" id="ov-hero-eyebrow">FedRIM · VA patent records · 78 VA medical centers · USPTO data read Sept 28 to Dec 1, 2026</div><h1 id="ov-hero-h"><em>VA sites</em> and their partners</h1><div class="sub">The patent records that name the U.S. Department of Veterans Affairs as an applicant or owner, and the universities, hospitals and companies that own them with VA.</div></div><div><div class="hk" id="ov-hero-k"></div><div class="firsts" id="ov-hero-first"></div><div class="cue" id="ov-hero-cue"></div></div></div></div></div>
+<div class="wrap ov-cards">
+  <div class="vrow">
+  <div class="card vcard" id="rm-card"><h2>Centers and their partners</h2><div class="small muted vnote">The strongest links between VA medical centers and partner organizations on the map, from USPTO application and assignment records, by how VA came onto the title. A partner that transferred a share to VA may not be a current owner.</div><div id="rm-pairs"><p class="small muted">Reading the records…</p></div><p class="rm-actions"><button type="button" class="btn" id="rm-show" aria-expanded="false" aria-controls="rm">Show the overview map</button> <a class="btn" href="map.html">Open the full map</a></p><div id="rm" class="rm-collapsed"></div></div>
+  <div class="card vcard" id="ov-pat-card"><h2 id="ov-pat-h">Patent records naming VA as an applicant or owner, by VA medical center</h2><div class="small muted vnote">Each record once at each of its VA medical centers, by how VA came onto the title. The 25 centers with the most records are shown; the patent finder&#x27;s Medical centers view has all 78.</div><div id="ov-pat"></div></div>
+  <div class="card vcard" id="ov-con-card"><h2 id="ov-con-h">Research-support contracts by VA medical center</h2><div class="small muted vnote">VA medical centers obligated $65.5M to date across 514 USAspending contract awards whose descriptions match research-support keywords (research support, research associate or assistant, statistical and others), so some buy services rather than staff. VA Boston HCS accounts for $22.6M, most of it to Trustees Of Boston University and President And Fellows Of Harvard College.</div><div class="con-kpis"><div class="con-kpi"><div class="v">$65.5M</div><div class="l">obligated to date in research-support contracts at 44 VA medical centers (awards starting 2007–2026)</div></div><div class="con-kpi"><div class="v">514</div><div class="l">awards, chosen by keywords in their descriptions</div></div><div class="con-kpi"><div class="v">$47.4M</div><div class="l">more across 405 awards filed under no medical center: VA central, regional and network offices, or none identified</div></div></div><div id="ov-contracts"></div><details class="con-more"><summary>The table: 44 VA medical centers, then the awards not at a medical center</summary><div id="ov-con-table"><table class="sortable"><thead><tr><th>VA medical center</th><th class="num">Awards</th><th class="num">Obligated to date</th><th>Award start years</th><th class="num">Ending Oct 1, 2025 or later</th><th>Largest recipients</th></tr></thead><tbody><tr><td>VA Boston HCS</td><td class="num">84</td><td class="num">$22,613,449</td><td>2010–2026</td><td class="num">15</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24122P0057_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Trustees Of Boston University</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C24123C0107_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">President And Fellows Of Harvard College</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C24123N0791_3600_36C24120D0029_3600/" target="_blank" rel="noopener">Northeastern University</a></td></tr><tr><td>VA Connecticut HCS</td><td class="num">40</td><td class="num">$6,211,036</td><td>2010–2026</td><td class="num">4</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24125N0010_3600_36C24124D0084_3600/" target="_blank" rel="noopener">Yale Univ</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C24122N0090_3600_VA24117D0074_3600/" target="_blank" rel="noopener">Yale University</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA24113F1642_3600_GS02F0024R_4730/" target="_blank" rel="noopener">Chesapeake Health Education Program, Inc</a></td></tr><tr><td>Iowa City VA HCS</td><td class="num">67</td><td class="num">$5,219,091</td><td>2011–2025</td><td class="num">5</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24E25N0007_3600_36C24E23D0031_3600/" target="_blank" rel="noopener">The University Of Iowa</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA26314P0142_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Iowa, The</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA26314P0702_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Iowa Hospitals And Clinics</a></td></tr><tr><td>James A. Haley VA (Tampa)</td><td class="num">96</td><td class="num">$4,949,280</td><td>2008–2025</td><td class="num">1</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24825N0938_3600_36C24822D0096_3600/" target="_blank" rel="noopener">University Of South Florida</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C24818N1826_3600_36C24818D0030_3600/" target="_blank" rel="noopener">The Roskamp Institute, Inc.</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA248P1537_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">H. Lee Moffitt Cancer Center And Research Institute Hospital, Inc.</a></td></tr><tr><td>Louis Stokes Cleveland VAMC</td><td class="num">54</td><td class="num">$4,302,695</td><td>2008–2025</td><td class="num">3</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C25019C0177_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Case Western Reserve University</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C25021P1991_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Research Triangle Institute</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA25017C0174_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">The University Of Chicago</a></td></tr><tr><td>VA Portland HCS</td><td class="num">19</td><td class="num">$2,926,948</td><td>2010–2026</td><td class="num">6</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24E25N0254_3600_36C24E25D0033_3600/" target="_blank" rel="noopener">Oregon Health &amp; Science University</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C26021P0853_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Cancer Research &amp; Biostatistics</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C26024P0644_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Red Feather Ranch</a></td></tr><tr><td>Tennessee Valley HCS (Nashville)</td><td class="num">5</td><td class="num">$1,913,249</td><td>2010–2026</td><td class="num">2</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24E26N0089_3600_36C24E24D0015_3600/" target="_blank" rel="noopener">Vanderbilt University Medical Center</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA24913J2001_3600_VA24913C0128_3600/" target="_blank" rel="noopener">Vanderbilt University, The</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_V626D15026_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Vanderbilt University</a></td></tr><tr><td>VA Puget Sound HCS</td><td class="num">14</td><td class="num">$1,642,438</td><td>2014–2026</td><td class="num">5</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24E26N0192_3600_36C24E25D0012_3600/" target="_blank" rel="noopener">University Of Washington</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C26026P0721_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Kaiser Foundation Hospitals</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C24E24C0012_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of California, San Diego</a></td></tr><tr><td>Edith Nourse Rogers Memorial VA (Bedford)</td><td class="num">11</td><td class="num">$1,640,372</td><td>2010–2026</td><td class="num">4</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA24113J1566_3600_VA24112D0222_3600/" target="_blank" rel="noopener">University Of Massachusetts Medical School</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA241P1807_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Trustees Of Boston University</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA24112C0045_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">President And Fellows Of Harvard College</a></td></tr><tr><td>Philadelphia VAMC (Crescenz)</td><td class="num">3</td><td class="num">$1,528,881</td><td>2010–2024</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA244O1164_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Trustees Of The University Of Pennsylvania, The</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C24E24P0093_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Minnesota Physicians</a></td></tr><tr><td>Ralph H. Johnson VAMC (Charleston)</td><td class="num">8</td><td class="num">$1,519,908</td><td>2009–2026</td><td class="num">5</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24E26N0188_3600_36C24E22D0008_3600/" target="_blank" rel="noopener">The Medical University Of South Carolina</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C24E26N0271_3600_36C24E26D0003_3600/" target="_blank" rel="noopener">Medical University Of South Carolina</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA247P1063_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Beth Israel Deaconess Medical Center, Inc.</a></td></tr><tr><td>VA North Texas HCS (Dallas)</td><td class="num">5</td><td class="num">$1,355,798</td><td>2007–2019</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VATO48Y1549D75045_3600_VA549P0027_3600/" target="_blank" rel="noopener">The University Of Texas Southwestern Medical Center</a></td></tr><tr><td>VA Greater Los Angeles HCS</td><td class="num">13</td><td class="num">$1,307,803</td><td>2015–2026</td><td class="num">5</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24E26N0150_3600_36C24E23D0019_3600/" target="_blank" rel="noopener">University Of California, Los Angeles</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C24E23P0152_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Cedars-Sinai Medical Center</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA26215C0084_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Washington University, The</a></td></tr><tr><td>South Texas Veterans HCS (San Antonio)</td><td class="num">3</td><td class="num">$1,192,885</td><td>2017–2019</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24E18N0075_3600_VA24017D0107_3600/" target="_blank" rel="noopener">The University Of Texas Health Science Center At San Antonio</a></td></tr><tr><td>VA Pittsburgh HCS</td><td class="num">9</td><td class="num">$1,152,174</td><td>2013–2020</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA26815C0019_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Pittsburgh - Of The Commonwealth System Of Higher Education</a></td></tr><tr><td>VA Maryland HCS (Baltimore)</td><td class="num">7</td><td class="num">$851,761</td><td>2011–2023</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24524C0023_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Maryland, Baltimore</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA24514C0014_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Florida</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA24514P0771_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Maryland Baltimore</a></td></tr><tr><td>Washington DC VAMC</td><td class="num">4</td><td class="num">$711,344</td><td>2009–2026</td><td class="num">1</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24524P0481_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">The Henry M. Jackson Foundation For The Advancement Of Military Medicine, Inc.</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA26015P0302_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Washington</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C24526P0550_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Cancer Research &amp; Biostatistics</a></td></tr><tr><td>Richard L. Roudebush VAMC</td><td class="num">3</td><td class="num">$708,282</td><td>2011–2026</td><td class="num">1</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24E26N0147_3600_36C24E25D0018_3600/" target="_blank" rel="noopener">Trustees Of Indiana University</a></td></tr><tr><td>Wm. Jennings Bryan Dorn VAMC</td><td class="num">4</td><td class="num">$467,376</td><td>2020–2023</td><td class="num">3</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24722P0844_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of South Carolina</a></td></tr><tr><td>Minneapolis VA HCS</td><td class="num">3</td><td class="num">$451,311</td><td>2007–2023</td><td class="num">1</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA263P0188_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Regents Of The University Of Minnesota</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA263P1267_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Niatx Foundation, Inc.</a></td></tr><tr><td>White River Junction VAMC</td><td class="num">5</td><td class="num">$440,149</td><td>2017–2023</td><td class="num">1</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24123P0616_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Trustees Of Dartmouth College</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C24121P0312_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Emory University</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C24121N0007_3600_VA24117D0097_3600/" target="_blank" rel="noopener">The General Hospital Corporation</a></td></tr><tr><td>VA Salt Lake City HCS</td><td class="num">3</td><td class="num">$293,608</td><td>2022–2025</td><td class="num">2</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24E25N0198_3600_36C24E25D0019_3600/" target="_blank" rel="noopener">University Of Utah</a></td></tr><tr><td>Lexington VA HCS</td><td class="num">4</td><td class="num">$276,225</td><td>2011–2022</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24923C0027_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Kentucky Research Foundation, The</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C24921P0317_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Kentucky</a></td></tr><tr><td>Michael E. DeBakey VAMC (Houston)</td><td class="num">4</td><td class="num">$230,474</td><td>2009–2021</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24E21P0137_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Baylor College Of Medicine</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA25612J0700_3600_VA25612D0109_3600/" target="_blank" rel="noopener">Pennsylvania State University</a></td></tr><tr><td>VA Ann Arbor HCS</td><td class="num">2</td><td class="num">$220,000</td><td>2009–2014</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA251P0572_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Regents Of The University Of Michigan</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA25114P1742_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Sloan-Kettering Institute For Cancer Research</a></td></tr><tr><td>North Florida/South Georgia VHS (Gainesville)</td><td class="num">3</td><td class="num">$205,548</td><td>2008–2020</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24820C0054_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Florida</a></td></tr><tr><td>VA New York Harbor HCS</td><td class="num">6</td><td class="num">$170,582</td><td>2008–2026</td><td class="num">1</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24225N0605_3600_36C24223D0089_3600/" target="_blank" rel="noopener">The Research Foundation For The State University Of New York</a>; Individual vendor (not named)</td></tr><tr><td>Wm. S. Middleton VA Hospital (Madison)</td><td class="num">1</td><td class="num">$156,396</td><td>2024</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24E24N0122_3600_36C24E24D0006_3600/" target="_blank" rel="noopener">Trustees Of Columbia University In The City Of New York</a></td></tr><tr><td>Providence VAMC</td><td class="num">6</td><td class="num">$144,098</td><td>2010–2016</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA24116J0484_3600_VA24115D0097_3600/" target="_blank" rel="noopener">Brown University</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA241P2457_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">The Henry M. Jackson Foundation For The Advancement Of Military Medicine, Inc.</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA650C10166_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Butler Hospital</a></td></tr><tr><td>VA San Diego HCS</td><td class="num">3</td><td class="num">$139,360</td><td>2013–2024</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C26224P2055_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Beth Israel Deaconess Medical Center, Inc.</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA26214P4044_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">National Council On The Aging, Inc.</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA26214P0653_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of California, San Diego</a></td></tr><tr><td>San Francisco VA HCS</td><td class="num">5</td><td class="num">$108,452</td><td>2010–2018</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA26117P0029_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Regents Of The University Of California, San Francisco, The</a></td></tr><tr><td>VA Black Hills HCS</td><td class="num">1</td><td class="num">$73,608</td><td>2014</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA26314C0134_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Regents Of University Of Minnesota</a></td></tr><tr><td>Southern Arizona VA HCS</td><td class="num">1</td><td class="num">$68,200</td><td>2025</td><td class="num">1</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C26225P1624_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Arizona</a></td></tr><tr><td>VA Northern California HCS</td><td class="num">1</td><td class="num">$67,841</td><td>2013</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA26113C0216_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of California, Davis</a></td></tr><tr><td>Oklahoma City VA HCS</td><td class="num">1</td><td class="num">$65,267</td><td>2023</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24E23C0001_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Oklahoma</a></td></tr><tr><td>VA Nebraska-Western Iowa HCS</td><td class="num">5</td><td class="num">$44,473</td><td>2010–2012</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_V636SM0841_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Board Of Regents Of The University Of Nebraska</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA636D15019_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Regents Of The University Of California, San Francisco, The</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA6360PI103_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Southeastern University, Inc.</a></td></tr><tr><td>Miami VA HCS</td><td class="num">3</td><td class="num">$40,085</td><td>2010–2011</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA546D05046_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">South Florida Veterans Affairs Foundation For Research And Education, Inc.</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA546D12070_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Miami</a></td></tr><tr><td>Cincinnati VAMC</td><td class="num">2</td><td class="num">$25,026</td><td>2022–2023</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C25023P1173_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">The Univeristy Of Texas M.D. Anderson Cancer Center</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C25022P0521_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Cincinnati Univ Of</a></td></tr><tr><td>VA Long Beach HCS</td><td class="num">1</td><td class="num">$22,503</td><td>2025</td><td class="num">1</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C26225P0916_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of California Irvine</a></td></tr><tr><td>Central Arkansas Veterans HCS</td><td class="num">1</td><td class="num">$18,000</td><td>2011</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA598D15035_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Texas Medical Branch At Galveston</a></td></tr><tr><td>VA Palo Alto HCS</td><td class="num">1</td><td class="num">$9,312</td><td>2010</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_V640D05083_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Regents Of The University Of California, San Francisco, The</a></td></tr><tr><td>Dayton VAMC</td><td class="num">1</td><td class="num">$8,213</td><td>2016</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA25016P1691_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Wright State University</a></td></tr><tr><td>Lebanon VAMC</td><td class="num">1</td><td class="num">$6,419</td><td>2011</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_V595C10760_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">World Institute For Action Learning</a></td></tr><tr><td>Fargo VA HCS</td><td class="num">1</td><td class="num">$3,620</td><td>2011</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_V437C10283_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">North Dakota State University</a></td></tr></tbody></table><table class="sortable"><thead><tr><th>Not at a medical center</th><th class="num">Awards</th><th class="num">Obligated to date</th><th>Award start years</th><th class="num">Ending Oct 1, 2025 or later</th><th>Largest recipients</th></tr></thead><tbody><tr><td>VA central, regional and national offices</td><td class="num">251</td><td class="num">$38,784,909</td><td>2007–2026</td><td class="num">25</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24E26N0226_3600_36C24E23D0042_3600/" target="_blank" rel="noopener">Brigham &amp; Womens Hospital Inc</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C10A20N0015_3600_36C10A20D0004_3600/" target="_blank" rel="noopener">The Mitre Corporation</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA24012C0013_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Trustees Of Boston University</a></td></tr><tr><td>VISN 21 network office</td><td class="num">33</td><td class="num">$2,178,301</td><td>2008–2022</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA26112C0014_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of California, Davis</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA612D19017_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of California Davis Medical Center</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA662D09030_3600_VA261BO0060_3600/" target="_blank" rel="noopener">Regents Of The University Of California, San Francisco, The</a></td></tr><tr><td>Medical center not identified</td><td class="num">42</td><td class="num">$2,125,242</td><td>2004–2016</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_V618P4216A_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Regents Of The University Of Minnesota</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA518D95045_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Trustees Of Boston University</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA663D86047_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Washington</a></td></tr><tr><td>VISN 1 network office</td><td class="num">6</td><td class="num">$1,390,809</td><td>2008–2012</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA241P0762_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Trustees Of Boston University</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA24112C0155_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">The General Hospital Corporation</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA241P2468_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Massachusetts Eye And Ear Infirmary</a></td></tr><tr><td>VISN 2 network office</td><td class="num">31</td><td class="num">$887,304</td><td>2008–2026</td><td class="num">1</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA561D05037_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Medicine And Dentistry Of Nj (Inc)</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C24221N0463_3600_36C24221D0038_3600/" target="_blank" rel="noopener">The Research Foundation For The State University Of New York</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA24314C0254_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Carthage College</a></td></tr><tr><td>VISN 20 network office</td><td class="num">10</td><td class="num">$698,577</td><td>2005–2016</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA260P0477_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Washington</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA648C02040_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Kaiser Foundation Hospitals</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA26015P0020_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Oregon Health &amp; Science University</a></td></tr><tr><td>VISN 22 network office</td><td class="num">7</td><td class="num">$604,389</td><td>2009–2012</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA262P0653_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">The Rand Corporation</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA258P0527_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">New Mexico Cancer Care Alliance</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_VA26212P1213_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of California, Los Angeles</a></td></tr><tr><td>VISN 8 network office</td><td class="num">3</td><td class="num">$303,902</td><td>2012–2026</td><td class="num">1</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C24826P0955_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of South Florida</a></td></tr><tr><td>VISN 7 network office</td><td class="num">11</td><td class="num">$196,230</td><td>2006–2009</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_V247P2554_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">The Medical University Of South Carolina</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_V508D97116_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Foundation For Atlanta Veterans Education And Research, Inc.</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_V508D97165_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Emory University</a></td></tr><tr><td>VISN 12 network office</td><td class="num">6</td><td class="num">$190,427</td><td>2014–2024</td><td class="num">1</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA69D14C0156_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Illinois</a>; <a href="https://www.usaspending.gov/award/CONT_AWD_36C25223C0069_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">University Of Wisconsin System</a></td></tr><tr><td>VISN 10 network office</td><td class="num">2</td><td class="num">$49,246</td><td>2018</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C25018C0075_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Case Western Reserve University</a></td></tr><tr><td>VISN 19 network office</td><td class="num">1</td><td class="num">$30,000</td><td>2008</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA259P0242_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">The Regents Of The University Of Colorado</a></td></tr><tr><td>VISN 17 network office</td><td class="num">1</td><td class="num">$4,100</td><td>2022</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_36C25722P0815_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">The University Of Texas Health Science Center At San Antonio</a></td></tr><tr><td>VISN 6 network office</td><td class="num">1</td><td class="num">$3,060</td><td>2014</td><td class="num">0</td><td><a href="https://www.usaspending.gov/award/CONT_AWD_VA24614P6143_3600_-NONE-_-NONE-/" target="_blank" rel="noopener">Duke University Health System, Inc.</a></td></tr></tbody></table></div></details><p class="con-src">Source: <a href="https://www.usaspending.gov/" target="_blank" rel="noopener">USAspending</a>, read Oct 1, 2026; each recipient named links its largest award there. Recipients are mostly universities and hospitals. Years are the years the awards started. Awards are credited to a medical center by their funding office, except 24 awards ($3.47M) for research support at Iowa City, paid through VA Nebraska-Western Iowa, which are counted at Iowa City.</p></div>
+</div>
+</div>
+<section class="wrap about" id="records" aria-labelledby="about-h">
+  <header class="sec-head"><p class="eyebrow">Method</p><h2 id="about-h">About the records</h2>
+  <p class="sec-note">USPTO assignment records read Sept 28–29, 2026, patent records read to Nov 16, 2026 (grants to Dec 1), and USPTO's Open Data Portal read Nov 27, 2026.</p></header>
+  <div class="items">
+<article class="item card wide"><h3><span class="i">01</span>What the map shows</h3><p>U.S. granted patents and published patent applications whose USPTO records
+name the U.S. Department of Veterans Affairs as an applicant or as an owner by assignment, where VA has not assigned its interest away:
+1,880 records (1,241 granted patents, 638 published applications and 1 statutory invention registration). Records where VA holds only a license, provisional applications
+and unpublished application numbers are left out. 1,863 of the records are on the map, as a line from a VA site to each partner, or as a loop beside the VA site when there is no
+partner; 182 also have a line to a second VA site their inventors are matched to. The other 17 are in the
+patent finder only.</p></article>
+<article class="item card"><h3><span class="i">02</span>Where a record is drawn from</h3><p>Each record is drawn from the VA site that PubMed, NIH RePORTER or ClinicalTrials.gov
+records give as an inventor's affiliation. Inventors are matched to those records by name, so a few matches
+may be wrong. Some records are drawn instead from the VA site nearest their partner organization or their inventors' cities; those
+are marked inferred.</p></article>
+<article class="item card"><h3><span class="i">03</span>What USPTO ownership records show</h3><p>USPTO application records name the applicants, and
+assignment records show who has recorded an ownership interest and when. Neither shows licenses or agreements between owners, and
+some interests are recorded late or never.</p></article>
+<article class="item card"><h3><span class="i">04</span>Where the records come from</h3><p>Every assignment record naming VA in the USPTO Assignment Center, read Sept 28–29, 2026
+(assignments recorded through Sept 25, 2026), and the patent records read to Nov 16, 2026 (grants to Dec 1), with each record's text from Google Patents and its status from Google Patents and USPTO.
+USPTO's Open Data Portal gives the granted patents that name VA as an applicant or owner, read Nov 27, 2026, and the inventors' cities that
+inferred sites use.</p></article>
+  </div>
+</section>
+</div>
+<div class="wrap ov-ag" data-for="nasa"><h2>National Aeronautics and Space Administration (NASA)</h2></div>
+<div id="view-overview-nasa" class="on" data-for="nasa">
+<div class="wrap">
+  <div class="kpi-hero" id="ovn-hero"><canvas id="ovn-hero-c" aria-hidden="true"></canvas><div class="ov"><div><div class="eyebrow" id="ovn-hero-eyebrow">FedRIM · NASA patent records · 10 NASA centers · USPTO data read Nov 30, 2026</div><h1 id="ovn-hero-h"><em>NASA centers</em> and their partners</h1><div class="sub">The patent records that name the National Aeronautics and Space Administration as an applicant or owner, and the companies, universities and research institutes that own them with NASA.</div></div><div><div class="hk" id="ovn-hero-k"></div><div class="firsts" id="ovn-hero-first"></div><div class="cue" id="ovn-hero-cue"></div></div></div></div></div>
+<div class="wrap ov-cards">
+  <div class="vrow">
+  <div class="card vcard" id="rmn-card"><h2>Centers and their partners</h2><div class="small muted vnote">The strongest links between NASA centers and their partner organizations, from USPTO application and assignment records, by how NASA came onto the title.</div><div id="rmn-pairs"><p class="small muted">Reading the records…</p></div><p class="rm-actions"><button type="button" class="btn" id="rmn-show" aria-expanded="false" aria-controls="rmn">Show the overview map</button></p><div id="rmn" class="rm-collapsed"></div></div>
+  <div class="card vcard" id="ovn-pat-card"><h2 id="ovn-pat-h">Patent records naming NASA as an applicant or owner, by NASA center</h2><div class="small muted vnote">Each record once, by NASA center and by how NASA came onto the title.</div><div id="ovn-pat"></div></div></div>
+</div>
+<section class="wrap about" id="records-nasa" aria-labelledby="about-h-nasa">
+  <header class="sec-head"><p class="eyebrow">Method</p><h2 id="about-h-nasa">About the records</h2>
+  <p class="sec-note">USPTO&#x27;s Open Data Portal and Google Patents read Nov 30, 2026.</p></header>
+  <div class="items">
+<article class="item card wide"><h3><span class="i">01</span>What the map shows</h3><p>U.S. granted patents and published patent applications filed from 2001 on whose USPTO records name the National Aeronautics and Space Administration as an applicant or as an owner by assignment, where NASA has not assigned its interest away: 2,431 records (2,176 granted patents and 255 published applications). Records where NASA holds only a license, provisional applications and unpublished applications are left out. 2,297 of the records are placed at a NASA center. The other 134 have no center on record.</p></article>
+<article class="item card"><h3><span class="i">02</span>Where a record is placed</h3><p>Each record is placed at the NASA center its case number names. A NASA case number begins with its center&#x27;s code, such as LAR for Langley or GSC for Goddard, and is read from the docket number on the USPTO application or on a recorded assignment. A record without one is placed by the NASA center or office named on it, or by a center&#x27;s USPTO customer number on its application. The 134 with none of these are listed under &quot;No center on record&quot;.</p></article>
+<article class="item card"><h3><span class="i">03</span>What USPTO ownership records show</h3><p>USPTO application records name the applicants, and
+assignment records show who has recorded an ownership interest and when. Neither shows licenses or agreements between owners, and
+some interests are recorded late or never.</p></article>
+<article class="item card"><h3><span class="i">04</span>Where the records come from</h3><p>USPTO&#x27;s Open Data Portal gives each record&#x27;s applicants, owners, recorded assignments, dates, status, CPC codes and abstract, and each partner organization&#x27;s city. Google Patents gives expiry dates, citation counts and the abstracts the portal does not have. On the map, each center sits at the city NASA&#x27;s own page for that center names, and each partner at its city, located with the Census Bureau&#x27;s 2025 Gazetteer of U.S. places and its geocoder.</p></article>
+  </div>
+</section>
+</div>
+</main>
+<footer class="foot"><div class="wrap foot-in"><div>
+  <div class="foot-brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path class="m-line" d="M7.5 26C7.5 14 11 6.5 21 6.5"/><path class="m-line" d="M7.5 26C8 20 10.5 16.5 16 16.5"/><circle class="m-o" cx="7.5" cy="26" r="3.4"/><circle class="m-a" cx="24.3" cy="6.5" r="3.6"/><circle class="m-b" cx="19" cy="16.5" r="2.9"/></svg><span class="brand-text"><span class="word"><svg class="logof" viewBox="5.620 4.620 20.561 25.261" style="height:0.7508em;width:0.6111em;vertical-align:-0.0119em" aria-hidden="true"><path d="M7.5 28 L7.5 26 C7.5 14 11 6.5 21 6.5 L24.3 6.5" stroke-width="2.961"/><path d="M7.5 26 C8 20 10.5 16.5 16 16.5 L19 16.5" stroke-width="2.961"/></svg><span class="vh">F</span>ed<span class="rim">RIM</span><sup class="tm" title="Trademark">™</sup></span><span class="full">Federal Research and Innovation Mapped</span></span></div>
+  <p>FedRIM is an independent project, not affiliated with or endorsed by the U.S. Department of Veterans Affairs, NASA or any other government agency. Every entry comes from a public source.</p>
+  <p class="built">Updated Dec 8, 2026. No ads and no tracking cookies.</p>
+</div>
+  <nav class="foot-nav" aria-label="Footer"><a href="index.html">Home</a><a href="overview.html">Overview</a><a href="map.html">Map</a><a href="records.html">Records</a><a href="visuals.html">Visuals</a><a href="money.html">Funded by You</a><a href="standards.html">Standards</a><a href="standards.html#corrections">Send a record</a></nav>
+</div></footer>
+<script>(function(){const $=q=>document.querySelector(q),R=document.documentElement;const SK=$(".skip"),MN=$("#main");if(SK&&MN)SK.addEventListener("click",e=>{e.preventDefault();MN.focus({preventScroll:true});window.scrollTo({left:0,top:MN.getBoundingClientRect().top+window.scrollY,behavior:"instant"})});const NV=$(".nav"),NC=NV&&NV.querySelector("[aria-current]"),NS=()=>{if(!NC||NV.scrollWidth<=NV.clientWidth+1)return;const a=NC.getBoundingClientRect(),b=NV.getBoundingClientRect();if(a.right>b.right-16)NV.scrollLeft+=a.right-b.right+16;else if(a.left<b.left+16)NV.scrollLeft-=b.left+16-a.left};NS();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(NS);const T=$(".drawer-tab"),W=$("#drawer");if(T&&W){let hov=null;W.inert=true;const op=v=>{W.classList.toggle("open",v);W.inert=!v;T.setAttribute("aria-expanded",v?"true":"false");if(v)W.querySelector("a,button").focus({preventScroll:true})};T.addEventListener("click",()=>op(!W.classList.contains("open")));if(matchMedia("(hover:hover)").matches){T.addEventListener("mouseenter",()=>{hov=setTimeout(()=>op(true),120)});T.addEventListener("mouseleave",()=>clearTimeout(hov));W.addEventListener("mouseleave",e=>{if(!T.contains(e.relatedTarget))op(false)})}$(".drawer-x").addEventListener("click",()=>{op(false);T.focus()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&W.classList.contains("open")){op(false);T.focus()}});document.addEventListener("click",e=>{if(W.classList.contains("open")&&!W.contains(e.target)&&!T.contains(e.target))op(false)});W.addEventListener("click",e=>{if(e.target.closest("a"))op(false)});window.addEventListener("blur",()=>{if(W.classList.contains("open"))op(false)})}const SB=$(".scope-btn"),SP=$("#scope-panel");if(SB&&SP){const so=v=>{SP.hidden=!v;SB.setAttribute("aria-expanded",v?"true":"false")};SB.addEventListener("click",()=>so(SP.hidden));document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!SP.hidden){so(false);SB.focus()}});document.addEventListener("click",e=>{if(!SP.hidden&&!SP.contains(e.target)&&!SB.contains(e.target))so(false)});window.addEventListener("blur",()=>{if(!SP.hidden)so(false)});SP.addEventListener("focusout",e=>{if(e.relatedTarget&&!SP.contains(e.relatedTarget)&&e.relatedTarget!==SB)so(false)});if(window.FEDRIM_SET){const ONE=false,AK=["va","nasa"],RS=window.FEDRIM_SET,HM=!!$("#scope-go"),HS=(R.getAttribute("data-has")||"").split(" ").filter(Boolean),SW=R.hasAttribute("data-swap"),PG=/(^|\/)(overview|map|map_window|records|visuals|money|standards)(\.html)?$/,BX=[...SP.querySelectorAll("input[name=agency]")],ag=t=>t.split(".")[0],qs=(s,l)=>{const p=new URLSearchParams(s);if(l.length===1&&l[0]===AK[0])p.delete("agencies");else p.set("agencies",l.join(","));const x=p.toString().replace(/%2C/gi,",");return x?"?"+x:""},fx=(a,l)=>{const h=a.getAttribute("href"),m=h&&!/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(h)&&h.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);if(!m||!PG.test(m[1]))return;const n=m[1]+qs(m[2]||"",l)+(m[3]||"");if(n!==h)a.setAttribute("href",n)},sv=l=>{try{localStorage.setItem("fedrim-agencies",l.join(","))}catch(e){}},bx=c=>c.own&&!c.set&&R.hasAttribute("data-own")?c.shown:c.tokens;let C=window.FEDRIM_CHOICE;const D0=C.shown[0];const go=(x,init)=>{if(!init)C=RS(x,1);const b=bx(C).map(ag);BX.forEach(i=>{i.checked=b.includes(i.value)});if(!init||HS.length&&!C.own)sv(C.tokens);if(SW&&!init&&C.shown[0]!==D0){history.replaceState(history.state,"",location.pathname+qs(location.search,C.tokens));location.reload();return}if(!HM&&PG.test(location.pathname)){const u=location.pathname+qs(location.search,C.tokens)+location.hash;if(u!==location.pathname+location.search+location.hash)history.replaceState(history.state,"",u)}document.querySelectorAll("a[href]").forEach(a=>{if(!(HM&&MN&&MN.contains(a)))fx(a,C.links)});if(!init)dispatchEvent(new CustomEvent("fedrim:choice",{detail:C}))};SP.addEventListener("change",e=>{const t=e.target;if(t.name!=="agency")return;if(!t.checked&&!BX.some(i=>i.checked)){t.checked=true;return}if(ONE&&t.checked)BX.forEach(i=>{if(i!==t)i.checked=false});const on=BX.filter(i=>i.checked).map(i=>i.value),old=bx(C);go(AK.filter(k=>on.includes(k)).flatMap(k=>{const p=t.value===k&&t.checked?[]:old.filter(v=>ag(v)===k);return p.length?p:[k]}))});["click","auxclick","contextmenu"].forEach(t=>document.addEventListener(t,e=>{const a=e.target.closest&&e.target.closest("a[href]");if(a)fx(a,C.links)},true));addEventListener("pageshow",e=>{if(!e.persisted)return;let s=null;try{s=RS.p(localStorage.getItem("fedrim-agencies"))}catch(x){}if(s&&s.join(",")!==(C.set?C.tokens.join(","):""))go(s)});window.FEDRIM_GO=go;go(null,true)}}const B=$(".theme"),L=B&&B.querySelector("span"),M=["auto","light","dark"];let t="auto";try{t=localStorage.getItem("fedrim-theme")||"auto"}catch(e){}const ap=()=>{if(t==="auto")R.removeAttribute("data-theme");else R.setAttribute("data-theme",t);if(L)L.textContent=t[0].toUpperCase()+t.slice(1)};if(B)B.addEventListener("click",()=>{t=M[(M.indexOf(t)+1)%3];try{localStorage.setItem("fedrim-theme",t)}catch(e){}ap()});ap();R.style.setProperty("--stack-h","0px");const f=$("#mapfig"),x=f&&f.querySelector("iframe");if(f){if($("#taller"))$("#taller").onclick=()=>f.classList.toggle("tall");if($("#fullscr"))$("#fullscr").onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(x.requestFullscreen)x.requestFullscreen()}}})();(function(){function box(u){let b=document.getElementById('popfail');if(!b){b=document.createElement('div');b.id='popfail';b.setAttribute('role','status');b.innerHTML='<p>The link did not open a new tab here. Copy its address and open it yourself.</p><div class="pf-row"><input readonly aria-label="Link address"><button type="button" class="pf-copy">Copy</button><button type="button" class="pf-x" aria-label="Close">×</button></div>';document.body.appendChild(b);b.querySelector('.pf-x').onclick=()=>{b.hidden=true};b.querySelector('.pf-copy').onclick=()=>{const i=b.querySelector('input'),c=b.querySelector('.pf-copy'),ok=()=>{c.textContent='Copied'};i.focus();i.select();const old=()=>{try{if(document.execCommand('copy'))ok()}catch(e){}};try{navigator.clipboard.writeText(i.value).then(ok,old)}catch(e){old()}}}b.hidden=false;const i=b.querySelector('input');i.value=u;b.querySelector('.pf-copy').textContent='Copy';i.focus();i.select()}document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const a=e.target.closest&&e.target.closest('a[target="_blank"][href]');if(!a||!/^https?:/.test(a.href))return;e.preventDefault();let w=null;try{w=window.open(a.href,'_blank')}catch(x){}if(w){try{w.opener=null}catch(x){}}else box(a.href)})})();</script>
+<script src="assets/scope.js"></script>
+<script src="assets/ticker.js"></script>
+<script src="assets/d3.js"></script>
+<script src="assets/topojson.js"></script>
+<script src="assets/us.js"></script>
+<script src="assets/bars.js"></script>
+<script src="assets/overview.js"></script>
+<script src="assets/hero.js"></script>
+<script>(function () {
+  const IDS = {"view-overview":"view-overview-nasa","ov-hero":"ovn-hero","ov-hero-c":"ovn-hero-c","ov-hero-eyebrow":"ovn-hero-eyebrow","ov-hero-h":"ovn-hero-h","ov-hero-k":"ovn-hero-k","ov-hero-first":"ovn-hero-first","ov-hero-cue":"ovn-hero-cue","ov-hero-tip":"ovn-hero-tip","rm-card":"rmn-card","rm-pairs":"rmn-pairs","rm-show":"rmn-show","rm":"rmn","rm-site":"rmn-site","rm-full":"rmn-full","ov-pat-card":"ovn-pat-card","ov-pat-h":"ovn-pat-h","ov-pat":"ovn-pat","records":"records-nasa","about-h":"about-h-nasa"}, AG = { va: 'VA', nasa: 'NASA' }, ON = {}, R = document.documentElement;
+  const F = { va: ['assets/constellation.js', 'assets/overview_va.js'], nasa: ['assets/overview_nasa.js'] };
+  const load = f => new Promise((ok, no) => { const s = document.createElement('script'); s.src = f; s.onload = ok; s.onerror = no; document.body.append(s); });
+  const pk = a => window.FEDRIM_PARTKEY ? window.FEDRIM_PARTKEY(a) : '';
+  function draw(a, first) {
+    const ids = a === 'va' ? {} : IDS, $ = k => document.getElementById(ids[k] || k);
+    const X = window.FEDRIM_OVX ? window.FEDRIM_OVX(a, window.OV_BY[a]) : window.OV_BY[a];
+    ON[a] = { k: pk(a) };
+    if (first) { window.FEDRIM_HERO(X.sh); window.FEDRIM_RM({ D: X.rm, ids, key: a, labels: X.lb }); }
+    const pat = $('ov-pat'), con = $('ov-contracts');
+    if (pat && window.SITEBARS && X.pat) pat.replaceChildren(window.SITEBARS.stacked(X.pat.rows.map(r => ({ label: r[0], parts: r[1] })), X.pat.series.map(s => ({ name: s[0], color: s[1] })), {}));
+    if (con && X.con && window.SITEBARS && window.SITEBARS.contracts) { window.SITEVIZ = { con: X.con }; window.SITEBARS.contracts(con, 10, false); }
+    if (window.FEDRIM_OVPAINT) window.FEDRIM_OVPAINT(a, X, ids, first);
+  }
+  function start(a) {
+    if (!F[a]) return;
+    if (ON[a]) { if (ON[a] !== 1 && ON[a].k !== pk(a)) draw(a, false); return; }
+    ON[a] = 1;
+    const ids = a === 'va' ? {} : IDS, $ = k => document.getElementById(ids[k] || k);
+    F[a].reduce((p, f) => p.then(() => load(f)), Promise.resolve()).then(() => draw(a, true), () => { const b = $('rm-pairs'); if (b) b.textContent = AG[a] + "'s overview data did not load. Reload the page to try again."; });
+  }
+  const go = () => (R.getAttribute('data-shown') || 'va').split(' ').forEach(start);
+  go(); addEventListener('fedrim:choice', go);
+})();</script>
+</body>
+</html>

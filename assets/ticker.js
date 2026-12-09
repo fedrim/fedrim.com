@@ -9,7 +9,7 @@
   try { paused = localStorage.getItem(KEY) === 'paused'; } catch (e) {}
 
   const dur = () => anim.effect.getTiming().duration;
-  const keys = a => { try { return a.matches(':focus-visible'); } catch (e) { return true; } };   // focus that came by keyboard, not by a click
+  const keys = a => { try { return a.matches(':focus-visible'); } catch (e) { return true; } };
   const run = () => { if (anim) { if (paused || hover || focus) anim.pause(); else anim.play(); } };
   const share = () => !anim ? 0 : held ? (V.scrollLeft % w) / w : (anim.currentTime % dur()) / dur();
   const size = () => L.getBoundingClientRect().width.toFixed(1) + '/' + V.clientWidth;
@@ -53,7 +53,7 @@
       const x = share() * w;
       held = true;
       B.classList.add('held');
-      anim.pause();   // paused first: a running animation set to 0 runs on a frame before a pause takes hold, and the row would stand 1-2 px off
+      anim.pause();
       anim.currentTime = 0;
       V.scrollLeft = x;
       const to = whole();
@@ -82,19 +82,19 @@
   function set() {
     const fits = L.getBoundingClientRect().width <= V.clientWidth + 1;
     if (still.matches || fits || typeof T.animate !== 'function') { stop(); return; }
-    const at = share();   // a resize keeps the place
+    const at = share();
     if (anim) { anim.cancel(); anim = null; }
     held = false;
     B.classList.remove('held');
     B.classList.add('on');
     V.scrollLeft = 0;
-    const w1 = L.getBoundingClientRect().width;   // one row with its trailing gap
+    const w1 = L.getBoundingClientRect().width;
     if (!copy) dub();
     w = w1;
     anim = T.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(' + (-w) + 'px)' }], { duration: w / SPEED * 1000, iterations: Infinity });
     anim.currentTime = at * dur();
     P.hidden = false;
-    hold(paused);   // sets it running or holds it, and takes the scrollbar's measure
+    hold(paused);
     sig = size();
   }
   function bring(a) {
@@ -121,16 +121,16 @@
     focus = key;
     run();
     if (key && anim) bring(a);
-    else if (key) requestAnimationFrame(() => show(a));   // after the browser's own scroll to it
+    else if (key) requestAnimationFrame(() => show(a));
   });
   B.addEventListener('focusout', e => { if (!(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.tk-list'))) { focus = false; run(); } });
-  V.addEventListener('scroll', () => { if (anim && !held && V.scrollLeft) V.scrollLeft = 0; });   // while it moves, the band does not scroll as well
+  V.addEventListener('scroll', () => { if (anim && !held && V.scrollLeft) V.scrollLeft = 0; });
   if (window.ResizeObserver) {
     const ro = new ResizeObserver(() => { cancelAnimationFrame(rq); rq = requestAnimationFrame(() => { if (size() !== sig) set(); }); });
     ro.observe(L);
     ro.observe(V);
   } else addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(set, 150); });
   if (still.addEventListener) still.addEventListener('change', set);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);   // the web font changes the row's width
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
   set();
 })();

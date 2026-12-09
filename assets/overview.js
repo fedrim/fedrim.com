@@ -1,13 +1,15 @@
-(function () {
+
+window.FEDRIM_RM = function (O) {
   'use strict';
-  const host = document.getElementById('rm');
+  const ID = k => (O.ids || {})[k] || k, LB = Object.assign({"group":"Patent records (VA on title)","chip":"Patent records, VA on title","ring":"VA on title","loopSelf":"VA-only filings: no partner.","loopInv":"Released to the inventor(s).","badgeSelf":"VA-only filings","badgeInv":"Released to inventor(s)","panel":"VA medical centers at a glance","read":"","linesTo":"Lines to VA medical centers","centers":"Medical centers","center":"Medical center","title":"Map of the VA medical centers and their partners","sub":"From USPTO assignment records. Every record links to its source."}, O.labels || {});
+  const host = document.getElementById(ID('rm'));
   if (!host) return;
   const L = window.LIB, APP = () => window.APP || {};
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = n => Number(n || 0).toLocaleString('en-US');
   const money = n => '$' + Math.round(Number(n || 0)).toLocaleString('en-US');
-  const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const cssv = v => getComputedStyle(host).getPropertyValue(v).trim();
   function el(tag, attrs, ...kids) {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs || {})) {
@@ -19,27 +21,27 @@
     return n;
   }
   const lk = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
-  const NEWPAT = ["12758103", "12765881", "12766074", "12774303", "12778997", "12780906", "12781286", "12784211", "12784311", "12788169", "12788799", "12797095", "12797285", "12805925", "12806092", "12806110", "12810997"]; const gp = num => { num = String(num || '').replace(/[^0-9A-Za-z]/g, ''); if (/^H0*\d+$/.test(num)) return 'https://patents.google.com/patent/USH' + num.replace(/^H0*/, '') + 'H1'; if (NEWPAT.indexOf(num) > -1) return 'https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/' + num; return num ? `https://patents.google.com/patent/${/^[A-Z]{2}/.test(num) ? num : 'US' + num}` : null; };
+  const NEWPAT = ["12758103", "12765881", "12766074", "12774303", "12778997", "12780906", "12781286", "12784211", "12784311", "12788169", "12788799", "12797095", "12797285", "12805925", "12806092", "12806110", "12810997", "12814010", "12818475"]; const gp = num => { num = String(num || '').replace(/[^0-9A-Za-z]/g, ''); if (/^H0*\d+$/.test(num)) return 'https://patents.google.com/patent/USH' + num.replace(/^H0*/, '') + 'H1'; if (NEWPAT.indexOf(num) > -1 || (LB.newpat || []).indexOf(num) > -1) return 'https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/' + num; return num ? `https://patents.google.com/patent/${/^[A-Z]{2}/.test(num) ? num : 'US' + num}` : null; };
   const pc = app => { app = String(app || '').replace(/[^0-9]/g, ''); return app ? `https://patentcenter.uspto.gov/applications/${app}` : null; };
   const ac = app => { app = String(app || '').replace(/[^0-9]/g, ''); return app ? `https://assignmentcenter.uspto.gov/search/patent?applicationNumber=${app}` : null; };
   const rgba = (hex, a) => { hex = (hex || '#888').replace('#', ''); if (hex.length === 3) hex = hex.split('').map(c => c + c).join(''); const n = parseInt(hex, 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; };
   const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); };
 
-  const TYPES = [
+  const TYPES = LB.types || [
     ['va_owned', 'VA-only filing', 'patent', 'A filing VA owns alone (no partner on record). Drawn as a small loop at the center.'],
     ['joint', 'Assigned to VA and the partner by the inventors', 'patent', 'The first assignment that gave VA its interest came from the inventors, before the patent issued. Each record is on one kind of line only, set by that first assignment.'],
     ['affil_to_va', 'Partner transferred a share to VA', 'patent', 'The first assignment that gave VA its interest came from an organization, usually the partner, before the patent issued.'],
     ['late_add', 'VA added after the patent issued', 'patent', 'The first assignment that gave VA its interest was recorded after the patent had issued.'],
-    ['later_va', 'VA recorded as owner later', 'patent', 'Filed without VA; a later USPTO assignment adds VA. Only filings whose assignments are not in the map data; the rest are sorted into the three kinds above.'],
+    ['later_va', 'VA recorded as owner later', 'patent', 'Filed without VA; a later USPTO assignment adds VA.'],
     ['applicant', 'VA named as applicant', 'patent', 'USPTO’s application record names VA as an applicant, and no assignment to VA is recorded.'],
-    ['cross_site', 'Records tied to two VA sites', 'patent', 'A line between two VA sites: the one a record is drawn from, and another that public records connect its inventors to.']];
+    ['cross_site', 'Records tied to two VA sites', 'patent', 'A line between two VA sites: the one a record is drawn from, and another its inventors are matched to.']];
   const TNAME = Object.fromEntries(TYPES.map(t => [t[0], t[1]])), TGROUP = Object.fromEntries(TYPES.map(t => [t[0], t[2]])), TDESC = Object.fromEntries(TYPES.map(t => [t[0], t[3]]));
-  const GROUPS = [['patent', 'Patent records (VA on title)']];
+  const GROUPS = [['patent', LB.group]];
   const EMPHS = new Set();
   const GKEY = g => g === 'patent' ? 'patent' : g === 'emph' ? 'emph' : (g === 'tie' || g === 'pay') ? 'tie' : g === 'crada' ? 'crada' : 'ctx';
   const tcol = t => cssv('--g-' + GKEY(TGROUP[t] || 'ctx')) || cssv('--t-' + t) || '#888';
   const CTX = new Set(['affil', 'contract', 'rd', 'npc']);
-  const CHIPS = [['patent', ['patent'], 'Patent records, VA on title', '']];
+  const CHIPS = [['patent', ['patent'], LB.chip, '']];
   const kcol = k => cssv('--k-' + k) || '#888';
   const TIELABEL = {};
 
@@ -48,8 +50,7 @@
   let stage, svgEl, globeEl, tipEl, side, toolbar, R2 = {}, G = null, stateFeat = null;
 
   async function load() {
-    const node = document.getElementById('data-regionmap');
-    D = JSON.parse(node.dataset.enc === 'json' ? node.textContent : await L.decodeGzipB64(node.textContent));
+    D = O.D;
     applyScope(window.SCOPE ? window.SCOPE.current.sites : null);
     Object.entries(D.orgs).forEach(([id, o]) => { ORG[id] = { id, name: o[0], kind: (o[1] === 'co' || o[1] === 'large') && /\b(universit|college|regents|trustees of|hospital|medical center|clinic\b|institute of technology)/i.test(o[0]) ? (/hospital|medical center|clinic/i.test(o[0]) && !/universit|college/i.test(o[0]) ? 'hosp' : 'univ') : o[1], city: o[2], state: o[3], country: o[4] || 'US', lat: o[5], lon: o[6], approx: !!o[7], site: o[8], npc: o[9] }; });
     LINKS = D.links.map(l => ({ src: l[0], dst: l[1], type: l[2], items: l[3] }));
@@ -69,7 +70,7 @@
     if (!D) return;
     applyScope(ids);
     if (R2.proj) { placeSites(); Object.values(ORG).forEach(o => { delete o._p2; }); }
-    const ss = toolbar && toolbar.querySelector('#rm-site');
+    const ss = toolbar && toolbar.querySelector('#' + ID('rm-site'));
     if (ss) { const SEL = Object.values(SITE).filter(x => x.research); ss.replaceChildren(el('option', { value: '' }, `All ${SEL.length} centers`)); SEL.sort((a, b) => a.short.localeCompare(b.short)).forEach(x => ss.append(el('option', { value: x.id }, x.short))); ss.value = S.site; }
     if (stage) { draw(); if (S.view === '2d' && S.zoom === 'region') zoomTo('region', 300); }
     try { pairsTable(); } catch (e) { }
@@ -189,7 +190,7 @@
   function renderTies(restyle) {
     const K = R2.K; const { facW } = weights(); const W = R2.W, H = R2.H;
     R2.gStates.style('display', 'none'); R2.gRing.style('display', 'none'); R2.gRing.selectAll('g.pt').remove();
-    R2.gOrgs.selectAll('path').remove(); R2.gFac.selectAll('circle').remove(); R2.gLbl.selectAll('text.site, text.org').remove();
+    R2.gOrgs.selectAll('path').remove(); R2.gFac.selectAll('circle, path.site').remove(); R2.gLbl.selectAll('text.site, text.org').remove();
     const hubs = Object.values(SITE).filter(f => S.site ? f.id === S.site : (facW[f.id] || 0) > 0);
     const hubSet = new Set(hubs.map(h => h.id));
     const drawn = new Map();
@@ -238,7 +239,7 @@
       if (!restyle) R2.svg.transition().duration(400).call(R2.zoom.transform, d3.zoomIdentity);
     }
     const P = TL.pos; const pos = id => P[id] || [W / 2, H / 2];
-    const sw = w => 1.5 * Math.max(0.6, Math.min(9, 0.7 + Math.log2(1 + w) * 1.1)); const Kq = 1;   // diagram scale: sizes do not shrink as you zoom
+    const sw = w => 1.5 * Math.max(0.6, Math.min(9, 0.7 + Math.log2(1 + w) * 1.1)); const Kq = 1;
     const items = list.filter(d => P['f:' + d.src] && P[d.dst]);
     const sel = d => select({ kind: 'link', d: d.base.length === 1 ? d.base[0] : { src: d.src, dst: d.dst, type: d.type, w: d.w, items: d.items, b: d.b } });
     R2.gLinks.selectAll('path').data(items, d => d.src + '|' + d.dst + '|' + d.type).join('path')
@@ -249,7 +250,7 @@
       .on('mousemove', (ev, d) => tip(ev, `<b>${esc(facName(d.src))}</b> → <b>${esc(nameOf(d.b))}</b><br>${fmt(d.w)} × ${esc(TNAME[d.type])}`))
       .on('mouseleave', hideTip).on('click', (ev, d) => { ev.stopPropagation(); sel(d); });
     R2.root.classed('dim', !!S.sel);
-    const shape = k => k === 'univ' ? d3.symbolSquare : (k === 'co' || k === 'large') ? d3.symbolDiamond : k === 'hosp' ? d3.symbolTriangle : d3.symbolCircle;
+    const shape = k => k === 'univ' ? d3.symbolSquare : (k === 'co' || k === 'large') ? d3.symbolDiamond : k === 'hosp' ? d3.symbolTriangle : k === 'fed' ? d3.symbolCross : d3.symbolCircle;
     const pn = partners.filter(p => P[p.id]);
     const gp = R2.gOrgs.selectAll('g.tnode').data(pn, d => d.id).join(en => { const g = en.append('g').attr('class', 'tnode'); g.append('path'); return g; });
     gp.attr('transform', d => `translate(${pos(d.id)[0]},${pos(d.id)[1]})`).style('cursor', 'pointer')
@@ -271,7 +272,7 @@
     R2.gLbl.selectAll('text.tl.org').data(labP, d => d.id).join('text').attr('class', 'rm-lbl org tl')
       .attr('x', d => pos(d.id)[0] + side(d) * (1.6 * Math.max(4, Math.min(16, 2 + 1.5 * Math.sqrt(d.w))) + 6)).attr('y', d => pos(d.id)[1] + 5).attr('text-anchor', d => side(d) < 0 ? 'end' : 'start')
       .style('font-size', '17px').text(d => nameOf(d.b).slice(0, 40));
-    const rings = hubs.length === 1 && TL.ringK ? [['patent', 'VA on title']].filter(([g]) => partners.some(p => p.main === g)) : [];
+    const rings = hubs.length === 1 && TL.ringK ? [['patent', LB.ring]].filter(([g]) => partners.some(p => p.main === g)) : [];
     const rf = TL.ringK || 1;
     const rg = R2.gTies.selectAll('g.ring').data(rings, d => d[0]).join(en => { const g = en.append('g').attr('class', 'ring'); g.append('circle'); g.append('text'); return g; });
     rg.select('circle').attr('cx', W / 2).attr('cy', H / 2).attr('r', d => RING[d[0]] * rf).attr('class', 'rm-ring');
@@ -308,11 +309,11 @@
       .attr('stroke-width', d => (d.petal ? Math.max(1.2, sw(d.w) * 0.8) : TGROUP[d.type] === 'affil' ? Math.max(0.8, sw(d.w) * 0.55) : sw(d.w)) / Math.sqrt(K))
       .attr('stroke-dasharray', d => { const g = TGROUP[d.type]; return g === 'contract' || g === 'rd' || d.type === 'crada' ? '6 4' : g === 'npc' ? '2 3' : null; })
       .classed('ctx', d => CTX.has(TGROUP[d.type])).classed('hl', d => isHL(d))
-      .on('mousemove', (ev, d) => tip(ev, `<b>${esc(facName(d.src))}</b> → <b>${esc(nameOf(d.b))}</b><br>${fmt(d.w)} × ${esc(TNAME[d.type])}${d.petal ? '<br><i>' + (d.b.kind === 'badge' ? (d.dst === 'self' ? 'VA-only filings: no partner.' : 'Released to the inventor(s).') : 'Same place as the center, or no separate location: drawn as a loop.') + '</i>' : ''}`))
+      .on('mousemove', (ev, d) => tip(ev, `<b>${esc(facName(d.src))}</b> → <b>${esc(nameOf(d.b))}</b><br>${fmt(d.w)} × ${esc(TNAME[d.type])}${d.petal ? '<br><i>' + (d.b.kind === 'badge' ? (d.dst === 'self' ? LB.loopSelf : LB.loopInv) : 'Same place as the center, or no separate location: drawn as a loop.') + '</i>' : ''}`))
       .on('mouseleave', hideTip).on('click', (ev, d) => { ev.stopPropagation(); sel(d); });
     R2.root.classed('dim', !!S.sel).selectAll('.rm-ringtitle').style('font-size', (10 / Math.sqrt(K)) + 'px');
     const orgs = Object.entries(orgW).map(([k, w]) => ({ o: ORG[k], w })).filter(x => x.o && x.o._p2);
-    const shape = k => k === 'univ' ? d3.symbolSquare : (k === 'co' || k === 'large') ? d3.symbolDiamond : k === 'hosp' ? d3.symbolTriangle : (k === 'npc' || k === 'found') ? d3.symbolCircle : d3.symbolCircle;
+    const shape = k => k === 'univ' ? d3.symbolSquare : (k === 'co' || k === 'large') ? d3.symbolDiamond : k === 'hosp' ? d3.symbolTriangle : k === 'fed' ? d3.symbolCross : (k === 'npc' || k === 'found') ? d3.symbolCircle : d3.symbolCircle;
     R2.gOrgs.selectAll('path').data(orgs, d => d.o.id).join('path').attr('class', d => 'rm-org' + (d.o.kind === 'npc' || d.o.kind === 'found' ? ' npc' : ''))
       .attr('d', d => d3.symbol().type(shape(d.o.kind)).size(Math.max(22, Math.min(300, 10 * d.w)) / K)())
       .attr('transform', d => `translate(${d.o._p2[0]},${d.o._p2[1]})`).attr('fill', d => S.sel && S.sel.kind === 'org' && S.sel.id === d.o.id ? cssv('--rm-sel') : kcol(d.o.kind)).attr('opacity', d => d.o.approx ? .5 : .92)
@@ -329,10 +330,10 @@
     const facs = Object.values(SITE).filter(f => R2.facPos[f.id]);
     R2.gFac.selectAll('circle.other').data(others, d => d.id).join('circle').attr('class', d => 'rm-fac other' + ((facW[d.id] || 0) ? ' linked' : ''))
       .attr('cx', d => R2.facPos[d.id][0]).attr('cy', d => R2.facPos[d.id][1]).attr('r', d => ((facW[d.id] || 0) ? Math.max(2.2, rScale(facW[d.id]) * 0.6) : 1.6) / Math.sqrt(K))
-      .on('mousemove', (ev, d) => tip(ev, `<b>${esc(d.name)}</b> (outside the scope)<br>${fmt(facW[d.id] || 0)} linked records`)).on('mouseleave', hideTip)
+      .on('mousemove', (ev, d) => tip(ev, `<b>${esc(d.name)}</b><br>${fmt(facW[d.id] || 0)} linked records`)).on('mouseleave', hideTip)
       .on('click', (ev, d) => { ev.stopPropagation(); if (facW[d.id]) select({ kind: 'fac', id: d.id }); });
-    R2.gFac.selectAll('circle.site').data(facs, d => d.id).join('circle').attr('class', d => 'rm-fac site' + ((facW[d.id] || 0) ? '' : ' zero') + (d.research ? '' : ' small') + (S.sel && S.sel.kind === 'fac' && S.sel.id === d.id ? ' sel' : '') + (S.site === d.id ? ' foc' : ''))
-      .attr('cx', d => R2.facPos[d.id][0]).attr('cy', d => R2.facPos[d.id][1]).attr('r', d => rScale(facW[d.id] || 0) / Math.sqrt(K))
+    R2.gFac.selectAll(LB.star ? 'path.site' : 'circle.site').data(facs, d => d.id).join(LB.star ? 'path' : 'circle').attr('class', d => 'rm-fac site' + ((facW[d.id] || 0) ? '' : ' zero') + (d.research ? '' : ' small') + (S.sel && S.sel.kind === 'fac' && S.sel.id === d.id ? ' sel' : '') + (S.site === d.id ? ' foc' : ''))
+      .call(s => LB.star ? s.attr('transform', d => `translate(${R2.facPos[d.id][0]},${R2.facPos[d.id][1]})`).attr('d', d => d3.symbol().type(d3.symbolStar).size(4.4 * Math.pow(rScale(facW[d.id] || 0) / Math.sqrt(K), 2))()) : s.attr('cx', d => R2.facPos[d.id][0]).attr('cy', d => R2.facPos[d.id][1]).attr('r', d => rScale(facW[d.id] || 0) / Math.sqrt(K)))
       .on('mousemove', (ev, d) => tip(ev, `<b>${esc(d.name)}</b><br>${fmt(facW[d.id] || 0)} linked records (current filters)`))
       .on('mouseleave', hideTip).on('click', (ev, d) => { ev.stopPropagation(); select({ kind: 'fac', id: d.id }); });
     const lab = S.labels ? facs.filter(f => f.research || K > 1.8 || facW[f.id]) : facs.filter(f => S.sel && S.sel.kind === 'fac' && S.sel.id === f.id);
@@ -343,7 +344,7 @@
       .attr('x', d => d.o._p2[0] + 5 / Math.sqrt(K)).attr('y', d => d.o._p2[1] - 4 / Math.sqrt(K)).style('font-size', (9.5 / Math.sqrt(K)) + 'px').text(d => d.o.name.slice(0, 36));
   }
   const CNAME = { JP: 'Japan', KR: 'South Korea', CN: 'China', TW: 'Taiwan', HK: 'Hong Kong', PH: 'Philippines', SG: 'Singapore', IN: 'India', AU: 'Australia', NZ: 'New Zealand', CA: 'Canada', DK: 'Denmark', SE: 'Sweden', NO: 'Norway', FI: 'Finland', IE: 'Ireland', GB: 'United Kingdom', NL: 'Netherlands', BE: 'Belgium', FR: 'France', DE: 'Germany', CH: 'Switzerland', AT: 'Austria', IT: 'Italy', ES: 'Spain', PL: 'Poland', RU: 'Russia', TR: 'Türkiye', IL: 'Israel', SA: 'Saudi Arabia', IR: 'Iran', ZA: 'South Africa', MX: 'Mexico', BR: 'Brazil', AR: 'Argentina', CL: 'Chile', CO: 'Colombia' };
-  const nameOf = b => b.kind === 'fac' ? facName(b.id) : b.kind === 'port' ? (CNAME[b.cc] || b.cc) : b.kind === 'badge' ? (b.key === 'self' ? 'VA-only filings' : 'Released to inventor(s)') : (b.org ? b.org.name : b.key);
+  const nameOf = b => b.kind === 'fac' ? facName(b.id) : b.kind === 'port' ? (CNAME[b.cc] || b.cc) : b.kind === 'badge' ? (b.key === 'self' ? LB.badgeSelf : LB.badgeInv) : (b.org ? b.org.name : b.key);
 
   function init3D() {
     if (G) return true;
@@ -384,7 +385,7 @@
       .pointColor(d => { if (d.kind === 'fac') { if (sel && sel.kind === 'fac' && sel.id === d.id) return cssv('--rm-sel'); return d.region ? (d.w ? cssv('--rm-va') : rgba(cssv('--rm-va'), 0.55)) : rgba(cssv('--ink-3'), d.w ? 0.8 : 0.35); } const o = ORG[d.id]; if (sel && sel.kind === 'org' && sel.id === d.id) return cssv('--rm-sel'); return rgba(kcol(o.kind), o.approx ? 0.55 : 0.95); })
       .pointAltitude(d => d.kind === 'fac' ? (d.w ? Math.min(0.14, 0.004 + 0.0052 * Math.sqrt(d.w)) : (d.region ? 0.004 : 0.0015)) : Math.min(0.01, 0.0015 + 0.001 * Math.sqrt(d.w)))
       .pointRadius(d => d.kind === 'fac' ? (d.region ? Math.min(0.3, 0.11 + 0.008 * Math.sqrt(d.w)) : (d.w ? 0.1 : 0.05)) : Math.min(0.18, 0.05 + 0.01 * Math.sqrt(d.w)))
-      .pointLabel(d => { if (d.kind === 'fac') { const f = SITE[d.id] || VAS[d.id]; return `<div class="rm-gtip"><b>${esc(f.name)}</b>${d.region ? '' : ' (outside the scope)'}<br>Pillar height: ${fmt(d.w)} linked records under the current filters</div>`; } const o = ORG[d.id]; return `<div class="rm-gtip"><b>${esc(o.name)}</b><br>${esc([o.city, o.state, o.country !== 'US' ? (CNAME[o.country] || o.country) : ''].filter(Boolean).join(', '))}${o.approx ? ' (state only)' : ''}<br>${fmt(d.w)} linked records</div>`; })
+      .pointLabel(d => { if (d.kind === 'fac') { const f = SITE[d.id] || VAS[d.id]; return `<div class="rm-gtip"><b>${esc(f.name)}</b><br>Pillar height: ${fmt(d.w)} linked records under the current filters</div>`; } const o = ORG[d.id]; return `<div class="rm-gtip"><b>${esc(o.name)}</b><br>${esc([o.city, o.state, o.country !== 'US' ? (CNAME[o.country] || o.country) : ''].filter(Boolean).join(', '))}${o.approx ? ' (state only)' : ''}<br>${fmt(d.w)} linked records</div>`; })
       .onPointClick(d => { if (d.kind === 'fac' && !SITE[d.id] && !d.w) return; select(d.kind === 'fac' ? { kind: 'fac', id: d.id } : { kind: 'org', id: d.id }); });
     const lbl = (S.labels ? Object.values(SITE).filter(f => f.research || facW[f.id]) : []).map(f => ({ kind: 'fac', id: f.id, lat: f.lat, lng: f.lon, text: f.short, alt: Math.min(0.14, 0.004 + 0.0052 * Math.sqrt(facW[f.id] || 0)) + 0.004 }));
     if (sel && sel.kind === 'org' && ORG[sel.id] && orgLL3(ORG[sel.id])) { const p = orgLL3(ORG[sel.id]); lbl.push({ kind: 'org', id: sel.id, lat: p[0], lng: p[1], text: ORG[sel.id].name.slice(0, 40), alt: 0.014, foc: true }); }
@@ -400,7 +401,7 @@
   function setLayout(l) {
     S.layout = l; stage.classList.toggle('ties', l === 'ties');
     toolbar.querySelectorAll('[data-layout]').forEach(b => b.classList.toggle('on', b.dataset.layout === l));
-    const b3 = toolbar.querySelector('[data-view="3d"]'); if (b3) { b3.disabled = l === 'ties'; b3.title = l === 'ties' ? 'The Ties layout is drawn in 2D for now; a 3D ties view is next' : ''; }
+    const b3 = toolbar.querySelector('[data-view="3d"]'); if (b3) b3.disabled = l === 'ties';
     if (l === 'ties') { if (S.view === '3d') { S.view = '2d'; stage.classList.remove('three'); toolbar.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === '2d')); if (G) G.pauseAnimation(); } TL.sig = ''; }
     toolbar.querySelector('.rm-zoomseg').style.display = (l === 'geo' && S.view === '2d') ? '' : 'none';
     draw();
@@ -442,7 +443,7 @@
     side.querySelectorAll('[data-clear]').forEach(b => b.onclick = () => { S.sel = null; draw(); });
   }
   const chip = t => `<span class="rm-chip" style="--c:${tcol(t)}">${esc(TNAME[t] || t)}</span>`;
-  const recOf = i => { const it = ITEMS[i] || {}; return it.app || String(it.ser || '').replace(/\D/g, '') || i; }, recCount = list => new Set(list.flatMap(e => e.items.map(recOf))).size;   // site
+  const recOf = i => { const it = ITEMS[i] || {}; return it.app || String(it.ser || '').replace(/\D/g, '') || i; }, recCount = list => new Set(list.flatMap(e => e.items.map(recOf))).size;
   function kindTable(list) {
     const c = {}, u = {}; list.forEach(e => e.items.forEach(i => (u[e.type] = u[e.type] || new Set()).add(recOf(i)))); for (const k in u) c[k] = u[k].size;
     const out = [];
@@ -459,10 +460,10 @@
     const s = S.sel; let h = '';
     const close = '<button class="rm-btn sm" data-clear="1">Back</button>';
     if (!s) {
-      const n = recCount(VIS), multi = (() => { const k = {}; VIS.forEach(e => new Set(e.items.map(recOf)).forEach(x => { k[x] = (k[x] || 0) + 1; })); return Object.values(k).filter(x => x > 1).length; })();   // site
-      h = `<div class="rm-head"><h3>VA medical centers at a glance</h3></div><div class="rm-body"><p class="rm-m">${fmt(VIS.length)} lines and ${fmt(n)} records drawn${multi ? `; ${fmt(multi)} ${multi === 1 ? 'record is' : 'records are'} on more than one line` : ''}. Click a center, a partner or a line; every record links to its source.</p>${kindTable(VIS)}<div class="rm-note rm-m"></div><h4>Reading the map</h4><ul class="rm-m"><li>Every line from a center to a partner is a patent record with VA on the title, by how VA came onto it; a record with no partner is counted as a VA-only filing instead. Thickness is the number of records.</li><li>Blue circles are the VA medical centers (size: records drawn). A small loop beside a center is its records with no partner on record.</li><li>A line between two centers marks records drawn from one of them whose inventors public records connect to the other.</li><li>Squares are universities, triangles hospitals, diamonds companies.</li><li>Foreign partners sit on the edge of the 2D map by country.</li><li>The Ties view drops geography: each center sits among its partners, placed by how many records they share, so partners in the same city stop being loops.</li></ul></div>`;
+      const n = recCount(VIS), multi = (() => { const k = {}; VIS.forEach(e => new Set(e.items.map(recOf)).forEach(x => { k[x] = (k[x] || 0) + 1; })); return Object.values(k).filter(x => x > 1).length; })();
+      h = `<div class="rm-head"><h3>${LB.panel}</h3></div><div class="rm-body"><p class="rm-m">${fmt(VIS.length)} lines and ${fmt(n)} records drawn${multi ? `; ${fmt(multi)} ${multi === 1 ? 'record is' : 'records are'} on more than one line` : ''}.</p>${kindTable(VIS)}<div class="rm-note rm-m"></div><h4>Reading the map</h4><ul class="rm-m">${LB.read}</ul></div>`;
     } else if (s.kind === 'fac') {
-      const f = SITE[s.id] || VAS[s.id]; const mine = VIS.filter(e => e.src === s.id && e.type !== 'cross_site'), xs = VIS.filter(e => e.type === 'cross_site' && (e.src === s.id || e.dst === 'f:' + s.id));   // site
+      const f = SITE[s.id] || VAS[s.id]; const mine = VIS.filter(e => e.src === s.id && e.type !== 'cross_site'), xs = VIS.filter(e => e.type === 'cross_site' && (e.src === s.id || e.dst === 'f:' + s.id));
       const partners = {}; mine.forEach(e => { const b = e.src === s.id ? e.b : { kind: 'fac', id: e.src, key: 'f:' + e.src }; const k = b.kind === 'fac' ? b.id : b.key; const x = partners[k] = partners[k] || { b, w: 0, n: 0 }; x.w += e.w; x.n++; });
       const top = Object.values(partners).sort((a, b) => b.w - a.w).slice(0, 25);
       h = `<div class="rm-head"><h3>${esc(f.name)}</h3>${close}</div><div class="rm-body"><p class="rm-m">${esc(f.city)}, ${esc(f.state)}</p>
@@ -470,7 +471,7 @@
         <h4>Records by kind</h4>${kindTable(mine)}<h4>Partners (${fmt(Object.keys(partners).length)})</h4><table class="rm-tbl">${top.map(x => `<tr class="click" ${x.b.kind === 'org' ? `data-org="${esc(x.b.key)}"` : x.b.kind === 'fac' ? `data-fac="${esc(x.b.id)}"` : ''}><td>${esc(nameOf(x.b))}</td><td class="n">${fmt(x.w)}</td></tr>`).join('')}</table>${xs.length ? `<h4>Other VA medical centers on the same records</h4><table class="rm-tbl">${Object.values(xs.reduce((m, e) => { const o = e.src === s.id ? e.b.id : e.src; (m[o] = m[o] || { id: o, w: 0 }).w += e.w; return m; }, {})).sort((a, b) => b.w - a.w).map(x => `<tr class="click" data-fac="${esc(x.id)}"><td>${esc((SITE[x.id] || VAS[x.id] || {}).name || x.id)}</td><td class="n">${fmt(x.w)}</td></tr>`).join('')}</table>` : ''}</div>`;
     } else if (s.kind === 'org') {
       const o = ORG[s.id]; const mine = VIS.filter(e => e.dst === s.id);
-      h = `<div class="rm-head"><h3>${esc(o.name)}</h3>${close}</div><div class="rm-body"><p class="rm-m">${esc([o.city, o.state, o.country !== 'US' ? (CNAME[o.country] || o.country) : ''].filter(Boolean).join(', ') || 'location not known')}${o.approx ? ' (placed by state only)' : ''} · ${esc(o.kind === 'co' ? 'company' : o.kind === 'large' ? 'large company' : o.kind === 'univ' ? 'university' : o.kind === 'hosp' ? 'hospital or health system' : o.kind === 'npc' ? 'VA nonprofit' : o.kind === 'found' ? 'research foundation' : o.kind === 'npo' ? 'nonprofit' : o.kind)}</p><h4>Lines to VA medical centers</h4>${routeTable(mine)}${mine.length === 1 ? recordsBlock(mine[0].items, 'Records') : ''}</div>`;
+      h = `<div class="rm-head"><h3>${esc(o.name)}</h3>${close}</div><div class="rm-body"><p class="rm-m">${esc([o.city, o.state, o.country !== 'US' ? (CNAME[o.country] || o.country) : ''].filter(Boolean).join(', ') || 'location not known')}${o.approx ? ' (placed by state only)' : ''} · ${esc(o.kind === 'co' ? 'company' : o.kind === 'large' ? 'large company' : o.kind === 'univ' ? 'university' : o.kind === 'hosp' ? 'hospital or health system' : o.kind === 'npc' ? 'VA nonprofit' : o.kind === 'found' ? 'research foundation' : o.kind === 'npo' ? (LB.npo || 'nonprofit') : (LB.fed && o.kind === 'fed') ? LB.fed : o.kind)}</p><h4>${LB.linesTo}</h4>${routeTable(mine)}${mine.length === 1 ? recordsBlock(mine[0].items, 'Records') : ''}</div>`;
     } else if (s.kind === 'port') {
       const mine = VIS.filter(e => e.b.kind === 'org' && e.b.org.country === s.cc);
       h = `<div class="rm-head"><h3>${esc(CNAME[s.cc] || s.cc)}</h3>${close}</div><div class="rm-body"><h4>Lines to partners in this country</h4>${routeTable(mine)}</div>`;
@@ -481,7 +482,7 @@
     side.innerHTML = h; bindSide();
   }
   function chipCounts() { host.querySelectorAll('[data-group]').forEach(b => { const gs = (b.dataset.groups || b.dataset.group).split(','); const n = gs.reduce((a, g) => a + (GCOUNT[g] || 0), 0); b.querySelector('.n').textContent = fmt(n); const on = gs.some(g => S.groups.has(g)); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.style.display = !n ? 'none' : ''; }); }
-  function syncSite() { const sel = toolbar.querySelector('#rm-site'); if (sel) sel.value = S.site; }
+  function syncSite() { const sel = toolbar.querySelector('#' + ID('rm-site')); if (sel) sel.value = S.site; }
 
   let globeP = null;
   const globe = then => { if (typeof Globe === 'function') return then(); globeP = globeP || new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'assets/globe.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
@@ -491,173 +492,62 @@
     toolbar = el('div', { class: 'rm-toolbar' });
     const seg = el('div', { class: 'rm-seg rm-viewseg', title: 'How it is drawn' }, el('button', { 'data-view': '2d', class: 'on', onclick: () => setView('2d') }, '2D'), el('button', { 'data-view': '3d', onclick: () => globe(() => setView('3d')) }, '3D'));
     const layseg = el('div', { class: 'rm-seg rm-layseg', title: 'Where things sit: on the map, or by connection' }, el('button', { 'data-layout': 'geo', class: 'on', onclick: () => setLayout('geo') }, 'Geographic'), el('button', { 'data-layout': 'ties', onclick: () => setLayout('ties'), title: 'The same records laid out by connection instead of place: each center among its partners' }, 'Ties'));
-    const zoomseg = el('div', { class: 'rm-seg rm-zoomseg' }, el('button', { onclick: () => zoomTo('region') }, 'Medical centers'), el('button', { onclick: () => zoomTo('us') }, 'United States'), el('button', { onclick: () => zoomTo('world') }, 'World edges'));
+    const zoomseg = el('div', { class: 'rm-seg rm-zoomseg' }, el('button', { onclick: () => zoomTo('region') }, LB.centers), el('button', { onclick: () => zoomTo('us') }, 'United States'), el('button', { onclick: () => zoomTo('world') }, 'World edges'));
     const chips = el('div', { class: 'rm-chips' }, CHIPS.map(([key, gs, label, style]) => el('button', { class: 'rm-gchip' + (gs.some(g => S.groups.has(g)) ? ' on' : ''), 'data-group': key, 'data-groups': gs.join(','), 'aria-pressed': gs.some(g => S.groups.has(g)) ? 'true' : 'false', style: { '--c': cssv('--g-' + GKEY(gs[0])) }, title: TYPES.filter(t => gs.includes(t[2])).map(t => t[1]).join(' · '),
       onclick: () => { const on = gs.some(g => S.groups.has(g)); gs.forEach(g => on ? S.groups.delete(g) : S.groups.add(g)); draw(); } }, el('i', { class: style }), label, ' ', el('span', { class: 'n' }, '0'))));
-    const siteSel = el('select', { id: 'rm-site', 'aria-label': 'Medical center', onchange: e => { S.site = e.target.value; S.sel = S.site ? { kind: 'fac', id: S.site } : null; draw(); if (S.site && S.layout !== 'ties') { if (S.view === '2d') fly2D(S.site); else fly3D(S.site); } } },
+    const siteSel = el('select', { id: ID('rm-site'), 'aria-label': LB.center, onchange: e => { S.site = e.target.value; S.sel = S.site ? { kind: 'fac', id: S.site } : null; draw(); if (S.site && S.layout !== 'ties') { if (S.view === '2d') fly2D(S.site); else fly3D(S.site); } } },
       el('option', { value: '' }, 'All centers'));
     const lblBox = el('label', { class: 'rm-check' }, el('input', { type: 'checkbox', checked: true, onchange: e => { S.labels = e.target.checked; draw(); } }), 'Labels');
-    const full = el('button', { class: 'rm-btn', id: 'rm-full', onclick: toggleFull }, 'Full screen');
+    const full = el('button', { class: 'rm-btn', id: ID('rm-full'), onclick: toggleFull }, 'Full screen');
     const tall = el('button', { class: 'rm-btn', onclick: () => { host.classList.toggle('tall'); resize3D(); } }, 'Taller');
     const opts = el('details', { class: 'rm-opts' }, el('summary', null, 'Map options'), el('div', null, zoomseg, lblBox, tall));
     document.addEventListener('click', e => { if (opts.open && !opts.contains(e.target)) opts.open = false; });
     toolbar.append(siteSel, layseg, seg, opts, el('span', { class: 'rm-sp' }), full);
     stage = el('div', { class: 'rm-stage' });
-    svgEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svgEl.setAttribute('class', 'rm-svg'); svgEl.setAttribute('role', 'img'); svgEl.setAttribute('aria-label', 'Map of the VA medical centers and their partners');
+    svgEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svgEl.setAttribute('class', 'rm-svg'); svgEl.setAttribute('role', 'img'); svgEl.setAttribute('aria-label', LB.title);
     globeEl = el('div', { class: 'rm-globe' });
     tipEl = el('div', { class: 'rm-tip' });
     stage.append(svgEl, globeEl, tipEl);
     side = el('aside', { class: 'rm-side', 'aria-label': 'Map details' });
     host.append(toolbar, chips, el('div', { class: 'rm-main' }, stage, side),
-      el('p', { class: 'hint rm-m' }, 'The same VA medical centers, partners and records as the full map on the Map tab (USPTO assignment records), on a lighter map. Every record links to its source.'));
+      el('p', { class: 'hint rm-m' }, LB.sub));
     document.addEventListener('fullscreenchange', () => { host.classList.toggle('full', document.fullscreenElement === host); full.textContent = document.fullscreenElement === host ? 'Exit full screen' : 'Full screen'; setTimeout(resize3D, 60); });
     new ResizeObserver(() => resize3D()).observe(stage);
     const mo = new MutationObserver(() => { theme3D(); draw(); }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { theme3D(); draw(); });
     document.addEventListener('fx-change', () => { if (D) draw(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.sel) { S.sel = null; draw(); } });
-    window.addEventListener('hashchange', () => { if (!G) return; const on = document.getElementById('view-overview').classList.contains('on'); if (on && S.view === '3d') G.resumeAnimation(); else G.pauseAnimation(); });
+    window.addEventListener('hashchange', () => { if (!G) return; const on = document.getElementById(ID('view-overview')).classList.contains('on'); if (on && S.view === '3d') G.resumeAnimation(); else G.pauseAnimation(); });
   }
   function toggleFull() { if (document.fullscreenElement === host) document.exitFullscreen(); else if (host.requestFullscreen) host.requestFullscreen().catch(() => host.classList.toggle('tall')); else host.classList.toggle('tall'); }
 
   async function start() {
     build();
     try { await load(); } catch (e) { host.append(el('p', { class: 'err' }, 'The map data could not be opened: ' + e.message)); return; }
-    const ss = host.querySelector('#rm-site'), SEL = Object.values(SITE).filter(x => x.research); ss.firstChild.textContent = `All ${SEL.length} centers`; SEL.sort((a, b) => a.short.localeCompare(b.short)).forEach(x => ss.append(el('option', { value: x.id }, x.short)));
+    const ss = host.querySelector('#' + ID('rm-site')), SEL = Object.values(SITE).filter(x => x.research); ss.firstChild.textContent = `All ${SEL.length} centers`; SEL.sort((a, b) => a.short.localeCompare(b.short)).forEach(x => ss.append(el('option', { value: x.id }, x.short)));
     init2D();
     draw();
     zoomTo('region', 0);
-    window.REGIONMAP = { S, get VIS() { return VIS; }, get VAS() { return VAS; }, draw, setView, setLayout, zoomTo, select, ITEMS, ORG, get SITE() { return SITE; }, compute, setScope, TGROUP, GKEY, TNAME, TDESC };
+    (window.REGIONMAPS = window.REGIONMAPS || {})[O.key] = { S, get VIS() { return VIS; }, get VAS() { return VAS; }, draw, setView, setLayout, zoomTo, select, ITEMS, ORG, get SITE() { return SITE; }, compute, setScope, TGROUP, GKEY, TNAME, TDESC };
     pairsTable();
-    const showBtn = document.getElementById('rm-show');
+    const showBtn = document.getElementById(ID('rm-show'));
     if (showBtn) showBtn.onclick = () => { const open = host.classList.toggle('rm-collapsed'); showBtn.textContent = open ? 'Show the overview map' : 'Hide the overview map'; showBtn.setAttribute('aria-expanded', open ? 'false' : 'true'); if (!open) { draw(); if (S.layout !== 'ties' && S.view === '2d') zoomTo('region', 0); resize3D(); } };
     document.addEventListener('fx-change', () => { if (D) pairsTable(); });
   }
   function pairsTable() {
-    const box = document.getElementById('rm-pairs'); if (!box || !D) return;
+    const box = document.getElementById(ID('rm-pairs')); if (!box || !D) return;
     const keep = { site: S.site, groups: new Set(S.groups) }; S.site = ''; compute();
     const agg = new Map();
     const sc38 = window.SCOPE && window.SCOPE.current, in38 = sc38 && sc38.kind !== 'all' && sc38.sites ? new Set(sc38.sites) : null;
     for (const e of VIS) { if (e.b.kind !== 'org' || (in38 && !in38.has(e.src))) continue; const k = e.src + '|' + e.b.key; let o = agg.get(k); if (!o) { o = { src: e.src, org: e.b.org, id: e.b.key, w: 0, kinds: {} }; agg.set(k, o); } o.w += e.w; const g = e.type; o.kinds[g] = (o.kinds[g] || 0) + e.w; }
     S.site = keep.site; compute();
-    const GN = {"joint":"assigned by the inventors","affil_to_va":"transferred by the partner","late_add":"VA added after issue","later_va":"VA recorded later","va_owned":"VA only","cross_site":"tied to two VA sites","applicant":"VA named as applicant"};
+    const GN = LB.pairn || {"joint":"assigned by the inventors","affil_to_va":"transferred by the partner","late_add":"VA added after issue","later_va":"VA recorded later","va_owned":"VA only","cross_site":"tied to two VA sites","applicant":"VA named as applicant"};
     const rows = [...agg.values()].sort((a, b) => b.w - a.w).slice(0, 12);
     if (!rows.length) { box.replaceChildren(el('p', { class: 'small muted' }, 'No center-to-partner lines under the current scope and filters.')); return; }
-    const t = el('table', { class: 'sortable' }, el('thead', null, el('tr', null, el('th', null, 'Medical center'), el('th', null, 'Partner'), el('th', null, 'Kinds of record'), el('th', { class: 'num' }, 'Records'))),
-      el('tbody', null, rows.map(r => el('tr', { class: 'click', title: 'Show on the overview map', onclick: () => { host.classList.remove('rm-collapsed'); const b = document.getElementById('rm-show'); if (b) { b.textContent = 'Hide the overview map'; b.setAttribute('aria-expanded', 'true'); } S.site = r.src; const ss = host.querySelector('#rm-site'); if (ss) ss.value = r.src; select({ kind: 'org', id: r.id }); if (S.layout !== 'ties' && S.view === '2d') fly2D(r.src); host.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
+    const t = el('table', { class: 'sortable' }, el('thead', null, el('tr', null, el('th', null, LB.center), el('th', null, 'Partner'), el('th', null, 'Kinds of record'), el('th', { class: 'num' }, 'Records'))),
+      el('tbody', null, rows.map(r => el('tr', { class: 'click', title: 'Show on the overview map', onclick: () => { host.classList.remove('rm-collapsed'); const b = document.getElementById(ID('rm-show')); if (b) { b.textContent = 'Hide the overview map'; b.setAttribute('aria-expanded', 'true'); } S.site = r.src; const ss = host.querySelector('#' + ID('rm-site')); if (ss) ss.value = r.src; select({ kind: 'org', id: r.id }); if (S.layout !== 'ties' && S.view === '2d') fly2D(r.src); host.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
         el('td', null, el('button', { type: 'button', class: 'rm-rowbtn', title: 'Show on the overview map' }, (SITE[r.src] || VAS[r.src] || {}).short || r.src)), el('td', null, r.org.name), el('td', { class: 'k' }, Object.entries(r.kinds).sort((a, b) => b[1] - a[1]).map(([g, n]) => `${fmt(n)} ${GN[g] || g}`).join(' · ')), el('td', { class: 'num' }, fmt(r.w))))));
-    box.replaceChildren(t, el('p', { class: 'small muted', style: 'margin:6px 0 0' }, 'Summed across kinds of record under the map\'s current filters; a row opens the overview map on that pair, with the records in its side panel.'));
+    box.replaceChildren(t, el('p', { class: 'small muted', style: 'margin:6px 0 0' }, 'Summed across kinds of record under the map\'s current filters.'));
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-})();
-(function () {
-  'use strict';
-  const SH = JSON.parse(document.getElementById('site-hero').textContent);
-  const $ = (s, r) => (r || document).querySelector(s);
-  const fmt = n => Number(n || 0).toLocaleString('en-US');
-  const moneyM = n => { n = Number(n || 0); return n >= 1e5 ? '$' + (n / 1e6).toFixed(n >= 1e7 ? 1 : 2) + 'M' : '$' + Math.round(n).toLocaleString('en-US'); };
-  function el(tag, attrs, ...kids) {
-    const e = document.createElement(tag);
-    if (attrs) for (const [k, v] of Object.entries(attrs)) { if (v === null || v === undefined || v === false) continue; if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v); else if (k === 'style' && typeof v === 'object') Object.assign(e.style, v); else e.setAttribute(k, v === true ? '' : v); }
-    for (const k of kids.flat(Infinity)) if (k !== null && k !== undefined && k !== false) e.append(k instanceof Node ? k : document.createTextNode(String(k)));
-    return e;
-  }
-  const TGROUP = new Proxy({}, { get: (_, k) => (window.REGIONMAP && window.REGIONMAP.TGROUP || {})[k] }), GKEY = g => (window.REGIONMAP && window.REGIONMAP.GKEY) ? window.REGIONMAP.GKEY(g) : g;
-  const HERO = { nodes: [], links: [], yaw: -0.6, pitch: 0.3, dist: 2.9, raf: 0, sig: '' };
-  const heroHash = str => { let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0; return Math.abs(h); };
-  function heroGraph() {   // the overview map's own lines (VIS), capped for the layout
-    const RM = window.REGIONMAP; if (!RM || !RM.VIS) return null;
-    const keep = RM.S.site; RM.S.site = ''; RM.compute(); const VIS = RM.VIS; RM.S.site = keep; RM.compute();
-    const SITE = RM.SITE || {}, ORG = RM.ORG || {}; const nodes = {}, links = [];
-    for (const e of VIS) { if (!SITE[e.src] || (e.b.kind === 'fac' && !(SITE[e.b.id] || {}).research)) continue; const a = 'f:' + e.src; nodes[a] = nodes[a] || { id: a, hub: !!SITE[e.src], vas: !SITE[e.src], name: (SITE[e.src] || {}).short || '', lat: (SITE[e.src] || {}).lat, lon: (SITE[e.src] || {}).lon, w: 0 }; nodes[a].w += e.w; if (e.b.kind === 'badge') continue;
-      const bk = SH.same[e.b.key] || e.b.key; nodes[bk] = nodes[bk] || { id: bk, hub: e.b.kind === 'fac' && !!SITE[e.b.id], vas: e.b.kind === 'fac' && !SITE[e.b.id], okind: e.b.kind === 'org' ? (e.b.org || {}).kind : '', name: e.b.kind === 'fac' ? ((SITE[e.b.id] || {}).short || '') : (SH.oname[bk] || (e.b.org || {}).name), lat: e.b.kind === 'fac' ? (SITE[e.b.id] || {}).lat : undefined, lon: e.b.kind === 'fac' ? (SITE[e.b.id] || {}).lon : undefined, w: 0 }; nodes[bk].w += e.w;
-      links.push({ a, b: bk, g: GKEY(TGROUP[e.type] || 'ctx'), w: e.w, t: e.type }); }
-    for (const sid of Object.keys(SITE)) { const a = 'f:' + sid; if (!nodes[a] && SITE[sid].research) nodes[a] = { id: a, hub: true, vas: false, name: SITE[sid].short || '', lat: SITE[sid].lat, lon: SITE[sid].lon, w: 0 }; }
-    let N = Object.values(nodes); const CAP = Math.min(420, N.filter(n => n.hub).length + 260); if (N.length > CAP) { const keepN = new Set(N.filter(n => n.hub).map(n => n.id)); N.filter(n => !n.hub).sort((x, y) => y.w - x.w).slice(0, Math.max(0, CAP - keepN.size)).forEach(n => keepN.add(n.id)); N = N.filter(n => keepN.has(n.id)); }
-    const ids = new Set(N.map(n => n.id)); return { nodes: N, links: links.filter(l => ids.has(l.a) && ids.has(l.b)) };
-  }
-  function heroLayout(G) {   // a free three-dimensional layout: centers as hubs, partners pulled in by shared records
-    const N = G.nodes, L = G.links, idx = new Map(N.map((n, i) => [n.id, i])); const n = N.length;
-    const X = new Float64Array(n), Y = new Float64Array(n), Z = new Float64Array(n), VX = new Float64Array(n), VY = new Float64Array(n), VZ = new Float64Array(n);
-    N.forEach((d, i) => { const h = heroHash(d.id); X[i] = ((h % 1000) / 500 - 1) * .9; Y[i] = (((h >> 10) % 1000) / 500 - 1) * .9; Z[i] = (((h >> 20) % 1000) / 500 - 1) * .9; });
-    const LA = L.map(l => idx.get(l.a)), LB = L.map(l => idx.get(l.b)), LD = L.map(l => .3 + .6 / (1 + Math.log2(1 + l.w))), LS = L.map(l => Math.min(1, .2 + .1 * Math.log2(1 + l.w))), rep = N.map(d => d.hub ? .012 : .0022);
-    for (let it = 0; it < 220; it++) { const a = 1 - it / 220, cool = .08 + .5 * a; for (let i = 0; i < n; i++) { VX[i] *= .4; VY[i] *= .4; VZ[i] *= .4; }
-      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { let dx = X[j] - X[i], dy = Y[j] - Y[i], dz = Z[j] - Z[i]; let d2 = dx * dx + dy * dy + dz * dz; if (d2 < 1e-4) { dx = 1e-3; dy = 1e-3; dz = -1e-3; d2 = 3e-6; } if (d2 > 1.2) continue; const f = (rep[i] + rep[j]) / (d2 + .002), dd = Math.sqrt(d2); dx /= dd; dy /= dd; dz /= dd; VX[i] -= dx * f; VY[i] -= dy * f; VZ[i] -= dz * f; VX[j] += dx * f; VY[j] += dy * f; VZ[j] += dz * f; }
-      for (let k = 0; k < LA.length; k++) { const i = LA[k], j = LB[k]; const dx = X[j] - X[i], dy = Y[j] - Y[i], dz = Z[j] - Z[i]; const dd = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6; const f = (dd - LD[k]) * LS[k] * .5 / dd, wi = N[i].hub ? .25 : 1, wj = N[j].hub ? .25 : 1; VX[i] += dx * f * wi; VY[i] += dy * f * wi; VZ[i] += dz * f * wi; VX[j] -= dx * f * wj; VY[j] -= dy * f * wj; VZ[j] -= dz * f * wj; }
-      for (let i = 0; i < n; i++) { VX[i] -= X[i] * .02; VY[i] -= Y[i] * .02; VZ[i] -= Z[i] * .02; const v = Math.hypot(VX[i], VY[i], VZ[i]), m = v > cool ? cool / v : 1; X[i] += VX[i] * m; Y[i] += VY[i] * m; Z[i] += VZ[i] * m; } }
-    { let mx = 0, my = 0, mz = 0; for (let i = 0; i < n; i++) { mx += X[i]; my += Y[i]; mz += Z[i]; } mx /= n || 1; my /= n || 1; mz /= n || 1; for (let i = 0; i < n; i++) { X[i] -= mx; Y[i] -= my; Z[i] -= mz; } }
-    const rs = N.map((d, i) => Math.hypot(X[i], Y[i], Z[i])), r90 = rs.slice().sort((a, b) => a - b)[Math.round(.9 * (n - 1))] || 1, kk = .8 / r90;
-    N.forEach((d, i) => { let m = kk; const r = rs[i] * kk; if (r > 1) m = kk * (1 + Math.log(r)) / r; d.x = X[i] * m; d.y = Y[i] * m; d.z = Z[i] * m; });
-    { const ex = N.map(() => 0), cp = Math.cos(HERO.pitch), sp = Math.sin(HERO.pitch);   // its drawn extent over a full turn, so it is sized once and stays inside the box
-      for (let k = 0; k < 24; k++) { const yw = k * Math.PI / 12, c1 = Math.cos(yw), s1 = Math.sin(yw); N.forEach((d, i) => { const x1 = d.x * c1 - d.z * s1, z1 = d.x * s1 + d.z * c1, y2 = d.y * cp - z1 * sp, z2 = d.y * sp + z1 * cp; ex[i] = Math.max(ex[i], Math.hypot(x1, y2) * HERO.dist / (HERO.dist - z2)); }); }
-      ex.sort((a, b) => a - b); HERO.ext = ex[Math.round(.97 * (ex.length - 1))] || 1; }
-    HERO.nodes = N; HERO.links = L; HERO.LA = LA; HERO.LB = LB;
-  }
-  function heroGlow(e, W, Hh, x, y, R) {   // the glow behind the graph follows its centre and size
-    const k = W + 'x' + Hh; if (!e || HERO.gk === k) return; HERO.gk = k;
-    e.style.setProperty('--hx', Math.round(x) + 'px'); e.style.setProperty('--hy', Math.round(y) + 'px'); e.style.setProperty('--hgr', Math.round(R * 1.9) + 'px'); }
-  function heroDraw() {
-    const cv = $('#ov-hero-c'); if (!cv || !HERO.nodes.length) return; const dpr = devicePixelRatio || 1, W = cv.clientWidth, Hh = cv.clientHeight; if (!W || !Hh) return; if (HERO.cw !== W) { HERO.cw = W; HERO.cxf = parseFloat(getComputedStyle(cv).getPropertyValue('--hero-cx')) || .72; }
-    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(Hh * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); }
-    const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, Hh);
-    const cy = Math.cos(HERO.yaw), sy = Math.sin(HERO.yaw), cp = Math.cos(HERO.pitch), sp = Math.sin(HERO.pitch), hx0 = W * (HERO.cxf || .72), hy0 = Hh * .45, hR = Math.max(80, Math.min(W - hx0, hy0, Hh - hy0) - 20), sc = hR / (HERO.ext || 1); HERO.cx = hx0; HERO.cy = hy0; HERO.cr = hR; heroGlow(cv.parentElement, W, Hh, hx0, hy0, hR); const nH = HERO.nodes.filter(d => d.hub).length, kR = Math.min(1, Math.sqrt(36 / Math.max(1, nH))), kL = Math.max(.3, Math.min(1, 500 / Math.max(1, HERO.links.length)));
-    const P = HERO.nodes.map(d => { const x1 = d.x * cy - d.z * sy, z1 = d.x * sy + d.z * cy; const y2 = d.y * cp - z1 * sp, z2 = d.y * sp + z1 * cp; const per = HERO.dist / (HERO.dist - z2); return { x: hx0 + x1 * sc * per, y: hy0 - y2 * sc * per, z: z2, per }; });
-    const GC = { patent: '#4cc9f0', emph: '#ff7a3d', tie: '#c77dff', ctx: '#7c8aa5', crada: '#3ddc97' };
-    for (let k = 0; k < HERO.links.length; k++) { const a = P[HERO.LA[k]], b = P[HERO.LB[k]]; const z = (a.z + b.z) / 2; c.strokeStyle = GC[HERO.links[k].g] || GC.ctx; c.globalAlpha = .5 * kL * (.35 + .65 * (z + 1) / 2); c.lineWidth = Math.max(.5, Math.min(4, .6 + Math.log2(1 + HERO.links[k].w) * .9)) * (a.per + b.per) / 2 * .6 * (.5 + .5 * kR); c.shadowBlur = 6; c.shadowColor = c.strokeStyle; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); }
-    HERO.P = P; if (HERO.hot != null && HERO.links[HERO.hot]) { const k = HERO.hot, a = P[HERO.LA[k]], b = P[HERO.LB[k]]; c.globalAlpha = 1; c.strokeStyle = '#ffffff'; c.lineWidth = 2.6; c.shadowBlur = 12; c.shadowColor = GC[HERO.links[k].g] || GC.ctx; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke(); }
-    c.shadowBlur = 0; const ord = HERO.nodes.map((d, i) => i).sort((i, j) => P[i].z - P[j].z);
-    for (const i of ord) { const d = HERO.nodes[i], p = P[i]; const r = (d.hub ? Math.max(4, Math.min(26, 3 + 2.2 * Math.sqrt(d.w)) * kR) : Math.max(2, Math.min(11, 1.5 + 1.2 * Math.sqrt(d.w)) * (.6 + .4 * kR))) * p.per * .8; (HERO.R || (HERO.R = []))[i] = r; c.globalAlpha = .5 + .5 * (p.z + 1) / 2; c.fillStyle = d.hub ? '#e9eef6' : d.vas ? GC.ctx : ((d.okind === 'univ' || d.okind === 'hosp') ? GC.patent : (d.okind === 'co' || d.okind === 'large') ? GC.tie : d.okind === 'npc' ? GC.crada : GC.ctx); if (d.hub) { c.shadowBlur = 18 * kR; c.shadowColor = '#4cc9f0'; } c.beginPath(); c.arc(p.x, p.y, r, 0, Math.PI * 2); c.fill(); c.shadowBlur = 0; }
-    c.globalAlpha = 1;
-    if (HERO.hotN != null && P[HERO.hotN]) { const p = P[HERO.hotN]; c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.beginPath(); c.arc(p.x, p.y, ((HERO.R || [])[HERO.hotN] || 3) + 3, 0, Math.PI * 2); c.stroke(); }
-  }
-  function heroSpin() { cancelAnimationFrame(HERO.raf); const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!HERO.io && window.IntersectionObserver) { HERO.io = new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; HERO.off = !v; if (v && !HERO.raf) heroSpin(); }); HERO.io.observe(document.getElementById('ov-hero')); }   // site
-    const step = () => { if (HERO.off) { HERO.raf = 0; return; } const on = document.getElementById('view-overview').classList.contains('on'); if (on && !document.hidden) { if (!HERO.hold) HERO.yaw += .0022; heroDraw(); } HERO.raf = requestAnimationFrame(step); };
-    if (still) heroDraw(); else HERO.raf = requestAnimationFrame(step); }
-  function heroCount(el, target, text) { const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (still || !(target > 0)) { el.textContent = text; return; }
-    const m = /^([^0-9]*)([0-9.,]+)(.*)$/.exec(text); if (!m) { el.textContent = text; return; } const dec = m[2].includes('.') ? 1 : 0, t0 = performance.now();
-    (function step(t) { const k = Math.min(1, (t - t0) / 1100), q = 1 - Math.pow(1 - k, 3); const v = target * q; el.textContent = m[1] + (dec ? v.toFixed(1) : Math.round(v).toLocaleString('en-US')) + m[3]; if (k < 1) requestAnimationFrame(step); else el.textContent = text; })(t0); }
-  function renderHero(d, SH) {
-    const hero = $('#ov-hero'); if (!hero) return; hero.hidden = false; document.getElementById('view-overview').classList.add('has-hero');
-    $('#ov-hero-eyebrow').textContent = SH.eyebrow;
-    const kh = $('#ov-hero-k'); kh.replaceChildren();
-    { const hh = $('#ov-hero-h'); if (hh) hh.replaceChildren(el('em', null, SH.em), SH.rest);
-      const cue = $('#ov-hero-cue'); if (cue) cue.textContent = SH.cue; }
-    const items = SH.k.map(k => [k[0], fmt(k[0]), k[1], k[2] || '']);
-    for (const [n, txt, l, sb] of items) { const v = el('div', { class: 'v' }, txt); kh.append(el('div', { class: 'k' }, v, el('div', { class: 'l' }, l, sb ? el('span', { class: 'sub' }, ' · ' + sb) : ''))); heroCount(v, typeof n === 'number' ? (txt.startsWith('$') ? parseFloat(txt.replace(/[^0-9.]/g, '')) : n) : 0, txt); }
-    const rows = SH.firsts;
-    const fh = $('#ov-hero-first'); fh.replaceChildren();
-    for (const r of rows) fh.append(el('a', { class: 'fc', href: r.href }, el('b', null, r.site), el('span', null, r.line), el('i', null, r.with)));
-    const tryGraph = (n) => { const G = heroGraph(); if (!G || !G.nodes.length) { if (n < 60) setTimeout(() => tryGraph(n + 1), 500); return; } const sig = d.kind + ':' + (d.id || '') + ':' + G.nodes.length; if (sig !== HERO.sig) { HERO.sig = sig; heroLayout(G); } heroSpin(); };
-    tryGraph(0);
-  }
-  window.addEventListener('resize', () => heroDraw());
-  { const box = $('#ov-hero'), cv = $('#ov-hero-c'); if (box && cv) {
-    const tip = document.createElement('div'); tip.id = 'ov-hero-tip'; tip.setAttribute('role', 'status'); tip.hidden = true; box.append(tip);
-    const KIND = { univ: 'University', hosp: 'Hospital or institute', co: 'Company', large: 'Company', npc: 'VA nonprofit or research foundation', fed: 'Federal agency' };
-    const seg = (px, py, a, b) => { const dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy || 1e-6; let t = ((px - a.x) * dx + (py - a.y) * dy) / l2; t = t < 0 ? 0 : t > 1 ? 1 : t; return Math.hypot(px - (a.x + t * dx), py - (a.y + t * dy)); };
-    const pick = (px, py, slack) => { const P = HERO.P; if (!P) return null; let bn = -1, bd = 1e9;   // a dot first, then the nearest line; the one nearer the viewer wins a tie
-      for (let i = 0; i < P.length; i++) { const r = ((HERO.R || [])[i] || 3) + 2 + slack / 2, d = Math.hypot(px - P[i].x, py - P[i].y); if (d <= r && d - P[i].z * 2 < bd) { bd = d - P[i].z * 2; bn = i; } }
-      if (bn >= 0) return { node: bn };
-      let bl = -1; bd = 1e9; for (let k = 0; k < HERO.links.length; k++) { const a = P[HERO.LA[k]], b = P[HERO.LB[k]], d = seg(px, py, a, b); if (d <= 5 + slack) { const sc = d - (a.z + b.z) * 1.5; if (sc < bd) { bd = sc; bl = k; } } }
-      return bl >= 0 ? { link: bl } : null; };
-    const line = (cls, t) => { const d = document.createElement(cls === 'b' ? 'b' : 'div'); if (cls && cls !== 'b') d.className = cls; d.textContent = t; return d; };
-    const show = (h, px, py) => { const N = HERO.nodes, kids = [];
-      if (h.link != null) { const i = HERO.LA[h.link], j = HERO.LB[h.link], a = N[i], b = N[j], n = HERO.links.reduce((s, m, k) => s + ((HERO.LA[k] === i && HERO.LB[k] === j) || (HERO.LA[k] === j && HERO.LB[k] === i) ? m.w : 0), 0);
-        kids.push(line('b', `${a.name || 'VA medical center'} ↔ ${b.name || 'partner'}`), line('m', `${fmt(n)} ${n === 1 ? 'record' : 'records'} on this line`)); }
-      else { const d = N[h.node]; kids.push(line('b', d.name || 'Unnamed'), line('m', d.hub ? 'VA medical center' : d.vas ? 'VA medical center outside this scope' : (KIND[d.okind] || 'Partner organization'))); }
-      tip.replaceChildren(...kids); tip.hidden = false; const bw = box.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
-      tip.style.left = Math.max(8, Math.min(bw - tw - 8, px + 14)) + 'px'; tip.style.top = (py - th - 12 < 8 ? py + 18 : py - th - 12) + 'px'; };
-    const clear = hold => { const ch = HERO.hot != null || HERO.hotN != null; HERO.hot = null; HERO.hotN = null; HERO.hold = !!hold; tip.hidden = true; if (ch) heroDraw(); };
-    const move = (e, slack) => { if (e.target && e.target.closest && e.target.closest('a, button')) { clear(false); return; }
-      const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top, small = window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
-      if (small ? py < r.height * .45 : px < r.width * ((HERO.cxf || .72) - .3)) { clear(false); return; }   // the faded part of the picture does not answer
-      const inDisk = HERO.cr ? Math.hypot(px - HERO.cx, py - HERO.cy) <= HERO.cr + 24 : false, h = pick(px, py, slack);
-      if (!h) { clear(inDisk); return; } HERO.hold = true; const hot = h.link != null ? h.link : null, hn = h.node != null ? h.node : null;
-      if (hot !== HERO.hot || hn !== HERO.hotN) { HERO.hot = hot; HERO.hotN = hn; heroDraw(); } show(h, px, py); };
-    box.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') move(e, 0); }); box.addEventListener('pointerleave', () => clear(false));
-    box.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') move(e, 9); });
-  } }
-
-  renderHero(SH.d, SH);
-})();
+  start();
+};

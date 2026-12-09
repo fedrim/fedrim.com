@@ -85,7 +85,7 @@
     document.addEventListener('click', e => {
       const th = e.target && e.target.closest ? e.target.closest('table.sortable > thead > tr > th') : null; if (!th) return;
       const tr = th.parentElement, thead = tr.parentElement, t = thead.parentElement, body = t.tBodies[0];
-      if (!body || tr !== thead.rows[thead.rows.length - 1] || !th.textContent.trim() || t.dataset.ownsort) return;   // the column-name row only
+      if (!body || tr !== thead.rows[thead.rows.length - 1] || !th.textContent.trim() || t.dataset.ownsort) return;
       const ths = Array.from(tr.cells), i = ths.indexOf(th);
       const dir = th.classList.contains('asc') ? -1 : 1;
       ths.forEach(x => { x.classList.remove('asc', 'desc'); x.removeAttribute('aria-sort'); });
@@ -93,9 +93,9 @@
       const val = r => { const c = r.cells[i]; return c ? key(c.dataset.v != null ? c.dataset.v : c.textContent) : null; };
       const all = Array.from(body.rows), keep = all.filter(r => r.classList.contains('total'));
       const rows = all.filter(r => !r.classList.contains('total')).map(r => [r, val(r)]).sort(([, x], [, y]) => {
-        if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;   // blanks last either way
-        const c = x[0] !== null && y[0] !== null ? (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0) || coll.compare(x[1], y[1])   // numbers in order, ties in reading order
-          : x[0] === null && y[0] === null ? coll.compare(x[1], y[1]) : x[0] !== null ? -1 : 1;   // numbers before words
+        if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
+        const c = x[0] !== null && y[0] !== null ? (x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0) || coll.compare(x[1], y[1])
+          : x[0] === null && y[0] === null ? coll.compare(x[1], y[1]) : x[0] !== null ? -1 : 1;
         return c * dir; }).map(([r]) => r);
       body.append(...rows, ...keep);
     });
@@ -124,5 +124,5 @@
   }
   sortableTables();
   window.SITEBARS = { stacked, hbars, contracts: contractsChart };
-  { const h = document.getElementById('ov-contracts'); if (h && (window.SITEVIZ || {}).con) contractsChart(h, 10, false); }   // its fuller table is under it
+  { const h = document.getElementById('ov-contracts'); if (h && (window.SITEVIZ || {}).con) contractsChart(h, 10, false); }
 })();

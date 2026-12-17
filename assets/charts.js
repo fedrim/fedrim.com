@@ -15,7 +15,7 @@
     return e;
   }
   const BYS = Object.fromEntries(META.centersAll.map(c => [c.site, c]));
-  const TR38 = {"joint":0,"affil_to_va":1,"late_add":2,"applicant":3,"none":4};
+  const TR38 = {"joint":0,"affil_to_va":1,"late_add":2,"applicant":3,"applicant_conveyed:Regents of the University of Minnesota":4,"applicant_conveyed:Regents of the University of California":5,"applicant_conveyed:University of South Florida":6,"none":7};
   const own38 = a => { const s = String(a || '').toUpperCase(), co = /\b(INC|LLC|CORP|LTD|L\.L\.C|CORPORATION|COMPANY|GMBH|PHARMA|THERAPEUTICS)\b/;
     if (!s.trim() || s.includes('NONE LISTED')) return 'VA alone';
     if (/VETERANS AFFAIRS|VETERANS ADMIN/.test(s)) return 'VA named with others';
@@ -32,7 +32,7 @@
     const card = tgt ? null : $('#ov-flow'), host = tgt ? tgt.host : $('#ov-flow-c'); if ((!tgt && !card) || !host || !window.d3 || !d3.sankey) return; host.classList.add('n38');
     const m = new Map(); for (const l of recs) { const k = l.app || l.number; if (!k || TR38[l.tier] == null) continue; const p = m.get(k); if (!p || TR38[l.tier] < TR38[p.tier]) m.set(k, l); }
     const F = [...m.values()].map(l => [l.tier, own38(l.applicant), l.status]); if (card) card.hidden = !F.length; if (!F.length) { if (tgt) host.textContent = 'No records.'; return; }
-    const TIER = [["joint","Assigned to VA by the inventors","#2563eb"],["affil_to_va","Transferred to VA by an organization","#60a5fa"],["late_add","VA added after the patent issued","#7c3aed"],["applicant","VA named as applicant","#c026d3"],["none","No assignment to VA recorded","#a8a29e"]], TC = Object.fromEntries(TIER.map(x => [x[0], x[2]]));
+    const TIER = [["joint","Assigned to VA by the inventors","#2563eb"],["affil_to_va","Transferred to VA by an organization","#60a5fa"],["late_add","VA added after the patent issued","#7c3aed"],["applicant","VA named as applicant","#c026d3"],["applicant_conveyed:Regents of the University of Minnesota","VA named as applicant; interest later assigned to Regents of the University of Minnesota","#0891b2"],["applicant_conveyed:Regents of the University of California","VA named as applicant; interest later assigned to Regents of the University of California","#0891b2"],["applicant_conveyed:University of South Florida","VA named as applicant; interest later assigned to University of South Florida","#0891b2"],["none","No assignment to VA recorded","#a8a29e"]], TC = Object.fromEntries(TIER.map(x => [x[0], x[2]]));
     const OWN = ['University', 'Hospital or institute', 'Company', 'Other federal agency', 'VA named with others', 'Other organization', 'VA alone'], OUT = ["In force","Pending application","Expired (fees not paid)","Expired (end of term)","Expired","Claim cancelled","Abandoned application","Statutory invention registration"];
     const cnt = new Map(); for (const f of F) { const k = f.join('|'); cnt.set(k, (cnt.get(k) || 0) + 1); }
     const nodes = [...TIER.map(x => ({ id: 't:' + x[0], name: x[1], tier: x[0] })), ...OWN.map(o => ({ id: 'o:' + o, name: o })), ...OUT.map(o => ({ id: 'u:' + o, name: o }))], l1 = new Map(), links = [];
@@ -117,7 +117,7 @@
         el('div', { class: 'n38-stats' }, [0, 1, 2, 3, 4, 6].map(stat)),
         el('div', { class: 'n38-pfg' }, el('div', null, el('h4', null, `Where it stands among the ${S.length} centers`), el('div', { class: 'n38-leg' }, el('span', null, el('i', { style: { background: 'var(--s1)' } }), nm40(a)), Bv ? el('span', null, el('i', { style: { background: 'var(--surface)', border: '3px solid var(--s2)' } }), nm40(b) + ' (ring)') : null, el('span', null, el('i', { style: { width: '1px', background: 'var(--ink-2)', borderRadius: '0' } }), 'every other center')), el('div', { class: 'n38-scroll', html: svg }), spark ? el('h4', { style: { marginTop: '10px' } }, 'Records by filing year') : null, spark ? el('div', { html: spark }) : null),
           el('div', null, el('h4', null, 'Owners with VA (records)'), list(P40.filers[a] || [], 'VA is the only organization that owns these records.'), el('h4', null, 'Technology areas (records)'), list((P40.tech || {})[a] || [], 'Not classified.'))),
-        el('p', { class: 'hint' }, `Rank 1 is the highest figure among the ${S.length} VA medical centers with records. From USPTO assignment records and Google Patents; research-support contracts are USAspending contract awards picked by keywords in their descriptions, totaled by medical center (obligations to date); 5 centers with such awards and no records are not in the profile.`)); }
+        el('p', { class: 'hint' }, `Rank 1 is the highest figure among the ${S.length} VA medical centers with records. From USPTO assignment records and Google Patents; research-support contracts are USAspending contract awards picked by keywords in their descriptions, totaled by medical center (obligations to date); 4 centers with such awards and no records are not in the profile.`)); }
     host.replaceChildren(...(o.mini ? [] : [el('div', { class: 'n38-bar no-print' }, el('label', null, 'Center ', sa), el('label', null, 'Compare with ', sb))]), body); draw();
   }
   Object.assign(window.FRONT38 = window.FRONT38 || {}, { tiles: tiles38, tmap: tmap38, prof: prof38 });
@@ -404,7 +404,7 @@
       usmap(host, Object.assign({}, o, { mode: 'states', stateVals: sv, metricName: name, fit: G.all ? null : new Set(Object.keys(n)), scoped: new Set(Object.keys(n)), stateTip: s => n[s] ? `<br>${n[s]} VA medical center${n[s] === 1 ? '' : 's'} with records` : '' }));
     } });
 
-  add({ id: 'pl-status', group: 'records', title: 'What happened to the records: status by how VA came onto the title', note: 'Each record once, by its status (Google Patents, read Nov 24 and Nov 27, 2026, with newer USPTO grants and each expiration date), stacked by how VA came onto the title. One patent whose only claim was cancelled is drawn as cancelled.',
+  add({ id: 'pl-status', group: 'records', title: 'What happened to the records: status by how VA came onto the title', note: 'Each record once, by its status (Google Patents, read Nov 24, Nov 27 and Dec 11, 2026, with newer USPTO grants and each expiration date), stacked by how VA came onto the title. One patent whose only claim was cancelled is drawn as cancelled.',
     draw(host, o, G) {
       const c = C(), order = G.V.status.order, by = G.V.status.by;
       hbar(host, Object.assign({}, o, { rows: order.map(k => ({ label: k, vals: by[k] })).filter(r => d3.sum(r.vals)), keys: G.V.status.keys, labW: 190 }));
@@ -426,7 +426,7 @@
       draw(host, o, G) { if (need(host, F38().tiles)) F38().tiles(host, G.V.tiles, o); } });
     add({ id: 'map-lapse38', group: 'map', title: 'Records naming VA as an applicant or owner, state by state, as they accumulated', note: 'Every state the same size. Records filed through the year shown, by the state of their VA medical center, each record once per state (USPTO application and assignment records).',
       draw(host, o, G) { if (need(host, F38().tmap)) F38().tmap(host, G.V.tmap, o); } });
-    add({ id: 'ov-prof38', group: 'centers', title: 'Center profile: one VA medical center against the other 77', note: 'Pick a center, and a second one to lay over it: eight measures (seven from the records, plus its research-support contracts from USAspending) with the center\'s rank, its owners with VA, its technology areas and its records by filing year. A rank says how large a figure is.',
+    add({ id: 'ov-prof38', group: 'centers', title: 'Center profile: one VA medical center against the other 83', note: 'Pick a center, and a second one to lay over it: eight measures (seven from the records, plus its research-support contracts from USAspending) with the center\'s rank, its owners with VA, its technology areas and its records by filing year. A rank says how large a figure is.',
       draw(host, o, G) { if (need(host, F38().prof)) F38().prof(host, o, null); } });
     const VD = (META.funds || {}).vend;
     if (VD) { const yv = VD.years[VD.years.length - 1], b2 = v => Math.round(v / 1e7) / 100;
